@@ -1,0 +1,62 @@
+{
+  "info": {
+    "username": "ac51-p2-mw78waik"
+  },
+  "results": [
+    {
+      "id": "T0 laptop: tài khoản có dữ liệu, đăng ký",
+      "ok": true,
+      "detail": "đăng ký xong"
+    },
+    {
+      "id": "T1 Android: tài khoản cục bộ chưa đăng ký -> \"Chỉ trên máy này\"; đăng nhập tài khoản khác bị hỏi, Huỷ giữ nguyên, Thay thế cần gõ XOÁ",
+      "ok": false,
+      "detail": "Timed out waiting for: Tất cả 3 item\nPage text: ✓\nVault mặc định\nTất cả\n2\nChưa gán\n1\nSắp hết hạn\n0\nDỰ ÁN\nPaymentGW\n1"
+    },
+    {
+      "id": "T2 (S5a làm lại) cùng Password: lịch sử Android chứa cả hai bản",
+      "ok": true,
+      "detail": "lịch sử Android có cả pw-from-A và pw-from-B"
+    },
+    {
+      "id": "T3 Android chạy nền thật: ở nền 0 request /api; về foreground ≤ 10 s thấy thay đổi mới",
+      "ok": false,
+      "detail": "2 request khi ở nền"
+    },
+    {
+      "id": "T4 giới hạn 3 lần chạm tới copy (NFR12): mở khoá → chạm item ở Gần đây → copy",
+      "ok": true,
+      "detail": "3 lần chạm (mở khoá, item \"Conflict Y\", copy Password); thông báo sau copy: \"Đã đồng bộ · vừa xong |  | Đã copy. Sẽ xoá khỏi clipboard sau 30 giây nếu trình \""
+    },
+    {
+      "id": "T5b trạng thái liên tiếp trên Android: Offline, Offline – 2, Lỗi đồng bộ, Đang đồng bộ…, N thay đổi chờ, chi tiết + Đồng bộ ngay, Cần đăng nhập lại",
+      "ok": true,
+      "detail": "{\"offline0\":\"Offline\",\"offline2\":\"Offline – 2 thay đổi chờ\",\"error\":\"Lỗi đồng bộ\",\"detailsError\":\"Đồng bộ | ⚠ Lỗi đồng bộ | Server đang gặp lỗi. Sẽ tự thử lại. | Vault mặc định | ✓ Đã đồng bộ | Lần thành công gần nhất: vừa xong | Đóng | Đăng xuất | Đồng bộ ngay\",\"afterSyncNow\":\"Đã đồng bộ · vừa xong\",\"syncing\":\"Đang đồng bộ…\",\"pending\":\"1 thay đổi chờ\",\"needsLogin\":\"Cần đăng nhập lại\",\"needsLoginDetail\":\"Đồng bộ | ⚠ Cần đăng nhập lại | Phiên đăng nhập đã hết. Dữ liệu và thay đổi vẫn giữ trên máy; đăng nhập lại để đồng bộ tiếp. | Vault mặc định | ✓ Đã đồng bộ | Lần thành công gần nhất: vừa xong | Đóng | Đăng nhập lại\",\"afterRelogin\":\"Đã đồng bộ · vừa xong\"}"
+    },
+    {
+      "id": "T6 server tắt rồi bật lại: đọc/sửa vẫn chạy, bật lại tự đồng bộ, không mất thay đổi",
+      "ok": true,
+      "detail": "server tắt (fetch lên được=false): sửa vẫn chạy, status \"Offline – 1 thay đổi chờ\"; server bật lại: Android \"Đã đồng bộ\", item \"While server down\" tới laptop"
+    },
+    {
+      "id": "T7 không mất âm thầm (b): đăng xuất xoá khi còn thay đổi chưa đẩy lên -> cảnh báo số thay đổi, Huỷ không mất gì",
+      "ok": true,
+      "detail": "cảnh báo nêu 2 thay đổi, nút xoá bị khoá=true; Huỷ: 2 item còn nguyên; bật mạng: đồng bộ không mất"
+    },
+    {
+      "id": "T8 thiết bị mới offline: đăng nhập không có server báo lỗi rõ, bật lại thì đăng nhập được",
+      "ok": true,
+      "detail": "lỗi khi offline: \"Không kết nối được tới server. Kiểm tra mạng rồi thử lại; dữ liệu trên máy không đổi.\"; bật mạng thì đăng nhập vào được"
+    },
+    {
+      "id": "T9 vault lớn: laptop ghi vault ≥ 1 000 000 byte, Android hiện cảnh báo dung lượng và vẫn đồng bộ",
+      "ok": false,
+      "detail": "Timed out waiting for: large warning on Android\nPage text: ✓\nVault mặc định\n\n⚠ 1 item có xung đột\n\nTất cả\n11\nChưa gán\n10\nSắp hết hạn\n0\nDỰ ÁN\nPaymentGW\n1"
+    },
+    {
+      "id": "T10 server không đọc được gì (NFR01): dò SQLite server cục bộ",
+      "ok": true,
+      "detail": "2 tệp (9090541aa5a772b30e2b3228ac4b25da3e085292122ec969b1e499d166ade3e7.sqlite, metadata.sqlite-wal); 14 chuỗi × 3 dạng = 0 trùng"
+    }
+  ]
+}

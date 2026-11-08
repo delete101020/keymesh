@@ -1,0 +1,29 @@
+PASS S1 đăng ký tài khoản đang có (giữ dữ liệu) status="Đã đồng bộ · vừa xong"; khoá rồi mở lại bằng mật khẩu cũ vẫn thấy Existing One
+PASS S2 Android trống: đăng nhập, thấy đủ dữ liệu (đo thời gian, NFR09) đăng nhập tới lúc thấy dữ liệu: 34.6 s trên giả lập (chỉ đo)
+PASS S2b Android offline: khoá, mở khoá bằng mật khẩu, xem và sửa; bật mạng thì tự đồng bộ offline status="Offline – 1 thay đổi chờ" -> "Đã đồng bộ · vừa xong"
+PASS S3 tiêu chí 1: laptop tạo Partner X ở uat+staging, Android hiện ≤ 60 s, không cần thao tác 47.8 s, cả hai env có trong chi tiết
+PASS S4 tiêu chí 2: Android offline đổi mật khẩu, bật lại; laptop nhận, lịch sử có bản cũ "Offline – 1 thay đổi chờ" -> Đã đồng bộ; laptop thấy pw-new-and, lịch sử có pw-base
+FAIL S5a tiêu chí 3: cùng Password -> một bản, badge ⚠ ở Password, lịch sử có bản thua lịch sử thiếu bản thua: Lịch sử
+09:51:54 8/11/2026
+Sửa
+Khôi phục bản này
+Password
+pw-new-and
+pw-from-B
+09:51:41 8/11/2026
+Xung đột
+Khôi phục bản này
+Password
+••••••••
+Hiện
+09:51:41 8/11/2026
+Sửa
+Khôi phục bản này
+Password
+••
+PASS S6 "Đã xử lý" ở Android: đánh dấu mất ở cả hai máy bấm ở Android, đánh dấu mất ở cả laptop và Android
+PASS S5b tiêu chí 3 ý con: Password (laptop) + Ghi chú (Android) -> giữ cả hai, không badge cả hai thay đổi có mặt ở hai máy, không badge
+PASS S5c tiêu chí 3 ý con: gán thêm env khác nhau offline -> nằm ở cả bốn env item ở PaymentGW uat/staging/prod và CRM uat trên cả hai máy
+PASS S7a đăng xuất giữ dữ liệu: khoá, dữ liệu còn, mở khoá offline được, không còn đồng bộ; laptop không bị ảnh hưởng status="Đã đăng xuất", 0 request /api, dữ liệu còn và mở khoá offline được; laptop vẫn đồng bộ
+PASS S7b đăng xuất xoá dữ liệu: về màn trống, bộ nhớ app sạch; laptop không bị ảnh hưởng bộ nhớ Android: {"out":["keymesh/meta=0","keymesh/vaults=0"],"ls":[],"ss":[]}; {"text":false,"caches":["keymesh-shell-11bdb4d2c56d01ed"]}; laptop vẫn sửa và đồng bộ được
+SO FAR 10 / 11

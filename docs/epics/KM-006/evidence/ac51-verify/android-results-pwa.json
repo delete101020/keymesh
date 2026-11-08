@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "id": "P1 app đã cài (WebappActivity, standalone): mở khoá, thấy dữ liệu, đồng bộ",
+      "ok": true,
+      "detail": "{\"standalone\":true,\"secure\":true,\"sw\":true,\"url\":\"http://127.0.0.1:8788/\"}; mCurrentFocus=Window{fd679c3 u0 com.android.chrome/org.chromium.chrome.browser.webapps.WebappActivity}; status \"Đã đồng bộ · vừa xong\""
+    },
+    {
+      "id": "P2 laptop đăng nhập cùng tài khoản; item laptop tạo hiện trong app đã cài ≤ 60 s",
+      "ok": true,
+      "detail": "49.3 s"
+    },
+    {
+      "id": "P3 app đã cài offline: sửa, \"Offline – 1 thay đổi chờ\", bật mạng thì laptop nhận",
+      "ok": true,
+      "detail": "\"Offline – 1 thay đổi chờ\" -> Đã đồng bộ; laptop thấy pw-pwa-offline"
+    },
+    {
+      "id": "P4 app đã cài: đăng xuất giữ dữ liệu rồi mở khoá offline",
+      "ok": true,
+      "detail": "status=\"Đã đăng xuất\", dữ liệu còn, mở khoá offline được"
+    }
+  ]
+}

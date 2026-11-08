@@ -1,0 +1,41 @@
+PASS T0 laptop: tài khoản có dữ liệu, đăng ký đăng ký xong
+FAIL T1 Android: tài khoản cục bộ chưa đăng ký -> "Chỉ trên máy này"; đăng nhập tài khoản khác bị hỏi, Huỷ giữ nguyên, Thay thế cần gõ XOÁ Timed out waiting for: Tất cả 3 item
+Page text: ✓
+Vault mặc định
+Tất cả
+2
+Chưa gán
+1
+Sắp hết hạn
+0
+DỰ ÁN
+PaymentGW
+1
+PASS T2 (S5a làm lại) cùng Password: lịch sử Android chứa cả hai bản lịch sử Android có cả pw-from-A và pw-from-B
+Warning: Activity not started, its current task has been brought to the front
+FAIL T3 Android chạy nền thật: ở nền 0 request /api; về foreground ≤ 10 s thấy thay đổi mới 2 request khi ở nền
+PASS T4 giới hạn 3 lần chạm tới copy (NFR12): mở khoá → chạm item ở Gần đây → copy 3 lần chạm (mở khoá, item "Conflict Y", copy Password); thông báo sau copy: "Đã đồng bộ · vừa xong |  | Đã copy. Sẽ xoá khỏi clipboard sau 30 giây nếu trình "
+Warning: Activity not started, its current task has been brought to the front
+Warning: Activity not started, its current task has been brought to the front
+Warning: Activity not started, its current task has been brought to the front
+PASS T5b trạng thái liên tiếp trên Android: Offline, Offline – 2, Lỗi đồng bộ, Đang đồng bộ…, N thay đổi chờ, chi tiết + Đồng bộ ngay, Cần đăng nhập lại {"offline0":"Offline","offline2":"Offline – 2 thay đổi chờ","error":"Lỗi đồng bộ","detailsError":"Đồng bộ | ⚠ Lỗi đồng bộ | Server đang gặp lỗi. Sẽ tự thử lại. | Vault mặc định | ✓ Đã đồng bộ | Lần thành công gần nhất: vừa xong | Đóng | Đăng xuất | Đồng bộ ngay","afterSyncNow":"Đã đồng bộ · vừa xong","syncing":"Đang đồng bộ…","pending":"1 thay đổi chờ","needsLogin":"Cần đăng nhập lại","needsLoginDetail":"Đồng bộ | ⚠ Cần đăng nhập lại | Phiên đăng nhập đã hết. Dữ liệu và thay đổi vẫn giữ trên máy; đăng nhập lại để đồng bộ tiếp. | Vault mặc định | ✓ Đã đồng bộ | Lần thành công gần nhất: vừa xong | Đóng | Đăng nhập lại","afterRelogin":"Đã đồng bộ · vừa xong"}
+PASS T6 server tắt rồi bật lại: đọc/sửa vẫn chạy, bật lại tự đồng bộ, không mất thay đổi server tắt (fetch lên được=false): sửa vẫn chạy, status "Offline – 1 thay đổi chờ"; server bật lại: Android "Đã đồng bộ", item "While server down" tới laptop
+PASS T7 không mất âm thầm (b): đăng xuất xoá khi còn thay đổi chưa đẩy lên -> cảnh báo số thay đổi, Huỷ không mất gì cảnh báo nêu 2 thay đổi, nút xoá bị khoá=true; Huỷ: 2 item còn nguyên; bật mạng: đồng bộ không mất
+PASS T8 thiết bị mới offline: đăng nhập không có server báo lỗi rõ, bật lại thì đăng nhập được lỗi khi offline: "Không kết nối được tới server. Kiểm tra mạng rồi thử lại; dữ liệu trên máy không đổi."; bật mạng thì đăng nhập vào được
+FAIL T9 vault lớn: laptop ghi vault ≥ 1 000 000 byte, Android hiện cảnh báo dung lượng và vẫn đồng bộ Timed out waiting for: large warning on Android
+Page text: ✓
+Vault mặc định
+
+⚠ 1 item có xung đột
+
+Tất cả
+11
+Chưa gán
+10
+Sắp hết hạn
+0
+DỰ ÁN
+PaymentGW
+1
+PASS T10 server không đọc được gì (NFR01): dò SQLite server cục bộ 2 tệp (9090541aa5a772b30e2b3228ac4b25da3e085292122ec969b1e499d166ade3e7.sqlite, metadata.sqlite-wal); 14 chuỗi × 3 dạng = 0 trùng
+SO FAR 8 / 11

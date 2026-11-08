@@ -1,0 +1,7 @@
+PASS T0 laptop: tài khoản có dữ liệu, đăng ký đăng ký xong
+PASS T1 Android đăng nhập (máy trống) đăng nhập xong, 2 item
+Warning: Activity not started, its current task has been brought to the front
+PASS T3 Android chạy nền thật (HOME): 0 request /api khi hidden; về foreground ≤ 10 s thấy thay đổi mới HOME -> hidden sau 5.9 s; 65 s ở nền (vẫn hidden) không có request /api; app tự khoá sau 60 s ở nền=true (mở khoá mất 11.5 s trên giả lập); item mới hiện sau 2.3 s kể từ lúc vào lại màn hình chính
+Warning: Activity not started, its current task has been brought to the front
+PASS T9 vault lớn (2 ghi chú như test AC44): Android hiện cảnh báo dung lượng và vẫn đồng bộ size trên server 1107074 byte; nhãn Android: "Trạng thái đồng bộ: Đã đồng bộ · vừa xong, vault gần giới hạn dung lượng. Mở chi tiết"
+SO FAR 4 / 4
