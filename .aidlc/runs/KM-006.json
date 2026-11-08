@@ -6,9 +6,9 @@
     "epic": "KM-006"
   },
   "startedAt": "2026-10-30T04:44:57.000Z",
-  "updatedAt": "2026-11-02T02:13:35.620Z",
-  "currentStepIdx": 3,
-  "status": "running",
+  "updatedAt": "2026-11-08T13:23:32.649Z",
+  "currentStepIdx": 5,
+  "status": "completed",
   "steps": [
     {
       "stepIdx": 0,
@@ -72,25 +72,57 @@
       "agent": "aidlc-native-engineer",
       "name": "implement",
       "revision": 1,
-      "status": "awaiting_work",
-      "artifactsProduced": [],
-      "startedAt": "2026-11-02T02:13:35.620Z"
+      "status": "approved",
+      "artifactsProduced": [
+        "docs/epics/KM-006/artifacts/implement.md"
+      ],
+      "startedAt": "2026-11-02T02:13:35.620Z",
+      "finishedAt": "2026-11-07T18:58:30.794Z",
+      "history": [
+        {
+          "kind": "approve",
+          "at": "2026-11-07T18:58:30.794Z",
+          "revision": 1
+        }
+      ]
     },
     {
       "stepIdx": 4,
       "agent": "aidlc-native-verifier",
       "name": "verify",
       "revision": 1,
-      "status": "pending",
-      "artifactsProduced": []
+      "status": "approved",
+      "artifactsProduced": [
+        "docs/epics/KM-006/artifacts/verify.md"
+      ],
+      "startedAt": "2026-11-07T18:58:30.794Z",
+      "finishedAt": "2026-11-08T03:49:23.519Z",
+      "history": [
+        {
+          "kind": "approve",
+          "at": "2026-11-08T03:49:23.519Z",
+          "revision": 1
+        }
+      ]
     },
     {
       "stepIdx": 5,
       "agent": "aidlc-native-reviewer",
       "name": "review",
       "revision": 1,
-      "status": "pending",
-      "artifactsProduced": []
+      "status": "approved",
+      "artifactsProduced": [
+        "docs/epics/KM-006/artifacts/review.md"
+      ],
+      "startedAt": "2026-11-08T03:49:23.519Z",
+      "finishedAt": "2026-11-08T13:23:32.649Z",
+      "history": [
+        {
+          "kind": "approve",
+          "at": "2026-11-08T13:23:32.649Z",
+          "revision": 1
+        }
+      ]
     }
   ]
 }

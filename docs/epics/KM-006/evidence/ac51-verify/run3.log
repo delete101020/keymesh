@@ -1,0 +1,18 @@
+PASS T0 laptop: tài khoản có dữ liệu, đăng ký đăng ký xong
+PASS T1 Android: tài khoản cục bộ chưa đăng ký -> "Chỉ trên máy này"; đăng nhập tài khoản khác bị hỏi, Huỷ giữ nguyên, Thay thế cần gõ XOÁ status="Chỉ trên máy này"; hộp thoại: "Máy này đang có tài khoản khác | Máy này đang giữ một tài khoản chưa đăng ký. Thay thế sẽ xoá toàn bộ dữ liệu của tài khoản đó trên máy này, rồi tải tài khoản vừa đăng nhập về. | Tài khoản đó có dữ liệu chưa lên server. "; nút Thay thế bị khoá khi chưa gõ XOÁ=true; Huỷ -> 'Local only B' vẫn còn; Thay thế -> đăng nhập xong, có 2 item của tài khoản
+Warning: Activity not started, its current task has been brought to the front
+PASS T3 Android chạy nền thật (có mốc thời gian từng request) vis=visible; ve foreground sau 0.4 s; mốc (0 = lúc bấm HOME): visibilitychange ; foreground tại 67.8s; request /api: 39.3s GET /api/vaults | 39.4s GET /api/vaults/5279dc090d5a50be
+Warning: Activity not started, its current task has been brought to the front
+FAIL T9 vault lớn (2 ghi chú như test AC44): Android hiện cảnh báo dung lượng và vẫn đồng bộ Timed out waiting for: large warning on Android
+Page text: ✓
+Vault mặc định
+Tất cả
+5
+Chưa gán
+4
+Sắp hết hạn
+0
+DỰ ÁN
+PaymentGW
+1
+SO FAR 3 / 4

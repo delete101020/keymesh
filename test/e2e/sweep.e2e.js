@@ -225,11 +225,11 @@ for (const width of [899, 360]) {
 
 test('KM-003 AC44 FR47 no screen offers an out-of-scope feature', async () => {
   await page.viewport(1280);
-  const banned = /thùng rác|đăng nhập|đăng xuất|đồng bộ|backup|sao lưu|import|export|passkey|vân tay|đổi mật khẩu|chọn vault|^tag$|^xoá item$/i; // KM-004 brought favourites and settings into scope.
+  const banned = /thùng rác|backup|sao lưu|import|export|passkey|vân tay|đổi mật khẩu|chọn vault|^tag$|^xoá item$/i; // KM-004 brought favourites and settings into scope, KM-006 login, logout and sync.
   const names = async (where) => {
     const list = await page.eval(`window.__names()`);
     for (const n of list) assert.doesNotMatch(n, banned, `${where}: ${n}`);
-    assert.doesNotMatch(await page.text(), /thùng rác|đồng bộ|đăng nhập/i, where);
+    assert.doesNotMatch(await page.text(), /thùng rác/i, where);
   };
   await names('main');
   await page.click('Tất cả', { exact: false });
@@ -334,7 +334,7 @@ test('KM-003 AC46 NFR02 NFR03 markers in every input: after locking, nothing rea
   assert.equal(stored.names.length, 1);
   assert.match(stored.names[0], /^keymesh-shell-[0-9a-f]{16}$/);
   assert.ok(stored.cached.length > 0);
-  assert.deepEqual(Object.keys(stored.db.account).sort(), ['deviceId', 'kdf', 'userId', 'username', 'wrappedAccountKey']);
+  assert.deepEqual(Object.keys(stored.db.account).sort(), ['activeVaultId', 'deviceId', 'kdf', 'userId', 'username', 'wrappedAccountKey']);
   for (const line of [...page.console, ...page.errors, ...page.requests]) {
     assert.ok(!line.includes(MARK), `output: ${line.slice(0, 80)}`);
     assert.ok(!line.includes(PASSWORD));
