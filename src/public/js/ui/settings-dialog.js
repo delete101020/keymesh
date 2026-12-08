@@ -2,6 +2,7 @@
 import { h, openDialog } from './dom.js';
 import { BACKGROUND_CHOICES, IDLE_CHOICES } from '../settings.js';
 import { openLogout, openRegister } from './account-dialogs.js';
+import { passkeySection } from './passkey-settings.js';
 
 export function openSettings(app) {
   const d = openDialog(app, { title: 'Cài đặt' });
@@ -23,6 +24,8 @@ export function openSettings(app) {
   d.setBody(
     h('label', { class: 'f' }, label, select),
     h('p', { class: 'hint' }, 'Chỉ áp dụng trên thiết bị này.'),
+    h('h3', null, 'Passkey'),
+    passkeySection(app),
     h('h3', null, 'Tài khoản'),
     accountRow);
   d.setFoot(h('button', { class: 'primary', on: { click: d.close } }, 'Đóng'));
