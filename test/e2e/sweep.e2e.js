@@ -225,7 +225,7 @@ for (const width of [899, 360]) {
 
 test('KM-003 AC44 FR47 no screen offers an out-of-scope feature', async () => {
   await page.viewport(1280);
-  const banned = /thùng rác|backup|sao lưu|import|export|passkey|vân tay|đổi mật khẩu|chọn vault|^tag$|^xoá item$/i; // KM-004 brought favourites and settings into scope, KM-006 login, logout and sync.
+  const banned = /thùng rác|backup|sao lưu|import|export|vân tay|đổi mật khẩu|chọn vault|^tag$|^xoá item$/i; // KM-004 brought favourites and settings into scope, KM-006 login, logout and sync, KM-007 passkey.
   const names = async (where) => {
     const list = await page.eval(`window.__names()`);
     for (const n of list) assert.doesNotMatch(n, banned, `${where}: ${n}`);
