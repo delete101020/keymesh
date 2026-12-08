@@ -30,18 +30,19 @@ const FIND = `(() => {
 })();`;
 
 // KM-007: every WebAuthn call the app makes, with what it asked for and the PRF output it got (base64),
-// so a test can count prompts and search for the output afterwards. `hold` keeps an answer back until
-// release() (a prompt left open); `tamper` drops or changes the PRF output of the next answers. An answer
-// held past an abort still arrives: the worst a platform could do.
+// so a test can count prompts and search for the output afterwards. `hold` ('create', 'get' or true)
+// keeps those answers back until release(), as a prompt left open; an answer held past an abort still
+// arrives, the worst a platform could do. `fail` ('create' or 'get') makes that call end as a dismissed
+// prompt does. `tamper` ('drop' or 'change') does that to the PRF output of the next get answers.
 const WEBAUTHN = `(() => {
   const c = navigator.credentials;
   if (!c) return;
   const bytes = (x) => (ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x));
   const b64 = (x) => btoa(String.fromCharCode(...bytes(x)));
-  const w = (window.__webauthn = { create: [], get: [], prf: [], hold: false, tamper: null, waiting: [] });
+  const w = (window.__webauthn = { create: [], get: [], prf: [], hold: null, fail: null, tamper: null, waiting: [], errors: [] });
   w.release = () => { const list = w.waiting; w.waiting = []; for (const go of list) go(); return list.length; };
   const answer = async (kind, cred) => {
-    if (w.hold) await new Promise((go) => w.waiting.push(go));
+    if (w.hold === true || w.hold === kind) await new Promise((go) => w.waiting.push(go));
     if (!cred) return cred;
     const ext = cred.getClientExtensionResults();
     const first = ext.prf?.results?.first;
@@ -57,12 +58,14 @@ const WEBAUTHN = `(() => {
   c.create = async (o) => {
     const p = o.publicKey;
     w.create.push({ userId: b64(p.user.id), userName: p.user.name, attachment: p.authenticatorSelection?.authenticatorAttachment, uv: p.authenticatorSelection?.userVerification, rpId: p.rp.id ?? null });
-    return answer('create', await create(o));
+    if (w.fail === 'create') throw new DOMException('The operation either timed out or was not allowed.', 'NotAllowedError');
+    return answer('create', await create(o).catch((e) => { w.errors.push('create ' + e.name); throw e; }));
   };
   c.get = async (o) => {
     const p = o.publicKey;
     w.get.push({ allow: (p.allowCredentials ?? []).map((x) => b64(x.id)), uv: p.userVerification });
-    return answer('get', await get(o));
+    if (w.fail === 'get') throw new DOMException('The operation either timed out or was not allowed.', 'NotAllowedError');
+    return answer('get', await get(o).catch((e) => { w.errors.push('get ' + e.name); throw e; }));
   };
 })();`;
 
@@ -322,6 +325,11 @@ export class Page {
     return (await this.send('WebAuthn.getCredentials', { authenticatorId: this.authenticatorId })).credentials;
   }
 
+  // Chrome's virtual authenticator keeps at most three discoverable credentials; tests drop unused ones.
+  removeCredential(credentialId) {
+    return this.send('WebAuthn.removeCredential', { authenticatorId: this.authenticatorId, credentialId });
+  }
+
   clearCredentials() {
     return this.send('WebAuthn.clearCredentials', { authenticatorId: this.authenticatorId });
   }
@@ -331,7 +339,7 @@ export class Page {
   }
 
   webauthn() {
-    return this.eval(`({ create: window.__webauthn.create, get: window.__webauthn.get, prf: window.__webauthn.prf, waiting: window.__webauthn.waiting.length })`);
+    return this.eval(`({ create: window.__webauthn.create, get: window.__webauthn.get, prf: window.__webauthn.prf, waiting: window.__webauthn.waiting.length, errors: window.__webauthn.errors })`);
   }
 
   async colorScheme(value) {

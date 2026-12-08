@@ -229,8 +229,11 @@ test('KM-007 AC30 NFR02 the PRF output is wiped once used; passkey.js errors nev
   const { store, session, fake, webauthn } = await ready();
   await session.enablePasskey(PW, webauthn);
   session.lock();
-  const { prf } = await unlockByPasskey(store, fake);
+  const { again, prf } = await unlockByPasskey(store, fake);
   assert.ok(prf.every((b) => b === 0));
+  // NFR02: the open session holds no account key, under any name.
+  assert.ok(!Object.keys(again).some((k) => /accountkey/i.test(k)));
+  assert.equal(again.accountKey, undefined);
   for (const name of ['NotAllowedError', 'AbortError', 'SecurityError', 'NotSupportedError', 'InvalidStateError', 'TypeError']) {
     fake.rejectGet = name;
     const err = await getPrf({ credentialId: new Uint8Array(16), salt: new Uint8Array(32), credentials: fake }).catch((e) => e);
