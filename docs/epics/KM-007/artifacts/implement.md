@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | Branch | `feat/KM-007-passkey` |
-| PR | PR_LINK |
+| PR | Chưa mở: máy chạy bước này không có `gh`. Nhánh đã push; mở tại https://github.com/delete101020/keymesh/compare/master...feat/KM-007-passkey (nội dung đề xuất cho PR ở cuối phiên) |
 
 ## 2. Progress
 
