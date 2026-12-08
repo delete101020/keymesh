@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passkey probe</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="probe.css">
+</head>
+<body>
+<h1>Passkey probe (KM-007)</h1>
+<p id="origin"></p>
+<div class="row">
+  <button id="create" type="button">Tạo</button>
+  <button id="get" type="button">Lấy</button>
+  <button id="get2" type="button">Lấy đúp</button>
+</div>
+<div class="row">
+  <button id="abort" type="button">Huỷ treo</button>
+  <button id="flush" type="button">Gửi log</button>
+  <button id="reset" type="button">Xoá</button>
+</div>
+<pre id="log" aria-live="polite"></pre>
+<script type="module" src="probe.js"></script>
+</body>
+</html>
