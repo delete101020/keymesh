@@ -5,16 +5,20 @@ import {
   createAccount as coreCreateAccount,
   decryptVault,
   deriveFromPassword,
+  deriveFromPrf,
   encryptVault,
   unlockWithAccountKey,
   unwrapAccountKey,
+  unwrapVaultKey,
+  wrapAccountKey,
 } from './core/crypto.js';
 import { KeymeshError } from './core/errors.js';
-import { zeroize } from './core/bytes.js';
+import { fromBase64, randomBytes, toBase64, zeroize } from './core/bytes.js';
 import { merge } from './core/merge.js';
 import { newId, validateVault } from './core/model.js';
 import { newVaultRow, syncedVaultRow, toRecord } from './store.js';
 import { countPending, sameVault } from './vault-diff.js';
+import { PasskeyError } from './passkey.js';
 
 export const DEFAULT_VAULT_NAME = 'Vault mặc định';
 
@@ -35,6 +39,24 @@ export class VaultError extends Error {
 }
 
 const opened = (r) => r.ok && validateVault(r.vault).ok;
+
+const PRF_SALT_LEN = 32;
+
+// The record of docs/03 §3 with its bytes decoded, or null when it is missing or not that shape: a
+// broken record leaves only the password on the lock screen (spec §3.2).
+export function readPasskeyRecord(r) {
+  if (!r || typeof r !== 'object') return null;
+  const w = r.wrappedAccountKey;
+  if (!w || typeof w !== 'object' || typeof w.iv !== 'string' || typeof w.ct !== 'string') return null;
+  try {
+    const credentialId = fromBase64(r.credentialId);
+    const prfSalt = fromBase64(r.prfSalt);
+    if (credentialId.length === 0 || prfSalt.length !== PRF_SALT_LEN) return null;
+    return { credentialId, prfSalt, wrappedAccountKey: { iv: w.iv, ct: w.ct } };
+  } catch {
+    return null;
+  }
+}
 
 // The vault shown when there is no saved choice: the oldest on the server, ties by id (FR28). Rows have
 // no createdAt, so a caller that knows one passes it; otherwise id order, as KM-003 did.
@@ -164,6 +186,84 @@ export function createSession({ store, now = () => Date.now() }) {
       if (!account) throw new KeymeshError('format', 'account');
       await openAll(accountKey, account);
     },
+
+    // --- passkey (KM-007) -------------------------------------------------------------------------
+
+    // Read from the disk every time, so a passkey turned off in another tab is seen as off here (FR22).
+    passkeyRecord: async () => readPasskeyRecord(await store.readPasskey()),
+
+    // FR02, FR03, FR05, FR10: the password first, then at most two device checks, and only a wrap the
+    // real use has opened again is written. `create` and `get` are passkey.js's calls, passed in so
+    // this runs on Node. The account key stays in this call: nothing new is kept in `state`.
+    async enablePasskey(password, { createCredential, getPrf, signal }) {
+      if (!state) throw new LockedError();
+      const mine = epoch;
+      const alive = () => {
+        if (!state || mine !== epoch) throw new LockedError();
+      };
+      const account = await store.readAccount();
+      if (!account) throw new KeymeshError('format', 'account');
+      const { encKey, authKey } = await deriveFromPassword(password, account.kdf);
+      zeroize(authKey);
+      const accountKey = await unwrapAccountKey(account.wrappedAccountKey, encKey);
+      alive();
+      const salt = randomBytes(PRF_SALT_LEN);
+      const created = await createCredential({ salt, signal });
+      let checked = null;
+      try {
+        alive();
+        if (!created.prfEnabled) throw new PasskeyError('unsupported');
+        checked = await getPrf({ credentialId: created.credentialId, salt, signal });
+        alive();
+        if (!checked) throw new PasskeyError('unsupported');
+        let wrappedAccountKey;
+        try {
+          wrappedAccountKey = await wrapAccountKey(accountKey, await deriveFromPrf(created.prf ?? checked));
+          await unwrapAccountKey(wrappedAccountKey, await deriveFromPrf(checked));
+        } catch (e) {
+          // Two outputs for one credential and salt: this platform's PRF cannot be relied on (Concern 5).
+          if (e instanceof KeymeshError) throw new PasskeyError('unsupported');
+          throw e;
+        }
+        alive();
+        await store.writePasskey({ credentialId: toBase64(created.credentialId), prfSalt: toBase64(salt), wrappedAccountKey });
+      } finally {
+        if (created.prf) zeroize(created.prf);
+        if (checked) zeroize(checked);
+      }
+    },
+
+    // FR12: from here on the same road as the password. `prf` is wiped once the key is derived. A wrap that
+    // does not open, or opens a key that fits no vault here, is a passkey failure, not a damaged vault (AC19).
+    async unlockWithPrf(record, prf) {
+      const account = await store.readAccount();
+      if (!account) throw new KeymeshError('format', 'account');
+      let accountKey;
+      try {
+        accountKey = await unwrapAccountKey(record.wrappedAccountKey, await deriveFromPrf(prf));
+      } catch (e) {
+        if (e instanceof KeymeshError) throw new PasskeyError('unusable');
+        throw e;
+      } finally {
+        zeroize(prf);
+      }
+      const rows = await store.readVaultRows();
+      let fits = rows.length === 0;
+      for (const row of rows) {
+        try {
+          await unwrapVaultKey(row.wrappedVaultKey, accountKey, row.id);
+          fits = true;
+          break;
+        } catch {
+          // Another row may still fit.
+        }
+      }
+      if (!fits) throw new PasskeyError('unusable');
+      await openAll(accountKey, account);
+    },
+
+    // FR16: no device check needed; the credential stays in the OS but has nothing left to open.
+    disablePasskey: () => store.deletePasskey(),
 
     // Runs fn on a copy of the vault on screen, encrypts, writes, and only then replaces it in memory.
     mutate(fn) {

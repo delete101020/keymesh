@@ -50,6 +50,15 @@ export function memoryStore() {
       session = null;
     },
     hasPasskey: async () => passkey !== null,
+    readPasskey: async () => clone(passkey),
+    async writePasskey(x) {
+      s.check('writePasskey');
+      passkey = clone(x);
+    },
+    async deletePasskey() {
+      s.check('deletePasskey');
+      passkey = null;
+    },
     async updateAccount(patch, sess) {
       s.check('updateAccount');
       if (!account) throw new Error('missing');

@@ -208,3 +208,21 @@ test('KM-006 FR09 replaceAccount swaps the account in one transaction; a failure
   store.close();
   await wipe();
 });
+
+test('KM-007 FR08 FR10 the passkey record is read, written and deleted on its own; account and settings stay', { skip }, async () => {
+  const { store } = await registeredStore();
+  await store.writeSettings({ idleMs: 60000, backgroundMs: 0, recents: [] });
+  const account = await store.readAccount();
+  assert.equal(await store.readPasskey(), null);
+  const record = { credentialId: 'AQID', prfSalt: 'c2FsdA==', wrappedAccountKey: { iv: 'aXY=', ct: 'Y3Q=' } };
+  await store.writePasskey(record);
+  assert.deepEqual(await store.readPasskey(), record);
+  assert.equal(await store.hasPasskey(), true);
+  await store.deletePasskey();
+  assert.equal(await store.readPasskey(), null);
+  assert.equal(await store.hasPasskey(), false);
+  assert.deepEqual(await store.readAccount(), account);
+  assert.deepEqual((await store.readSettings()).idleMs, 60000);
+  store.close();
+  await wipe();
+});

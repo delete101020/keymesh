@@ -1,6 +1,6 @@
 // App shell only: a fixed list cached at install, nothing cached at runtime, /api/* never touched.
 // What is not cached cannot leak. VERSION and SHELL are written by `npm run sw-version`; npm test fails if they are stale.
-const VERSION = '11bdb4d2c56d01ed';
+const VERSION = 'b8e6566452b365ca';
 const SHELL = [
   './',
   'icons/apple-touch-icon-180.png',
@@ -21,6 +21,7 @@ const SHELL = [
   'js/idle.js',
   'js/otp.js',
   'js/passgen.js',
+  'js/passkey.js',
   'js/password-strength.js',
   'js/pwa.js',
   'js/remote.js',

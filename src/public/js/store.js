@@ -136,6 +136,19 @@ export async function openStore(idb = globalThis.indexedDB) {
     // Only whether one exists: the record itself never leaves this store (KM-006 FR14).
     hasPasskey: () => inTx(META, 'readonly', (tx) => result(tx.objectStore(META).count(PASSKEY_KEY))).then((n) => n > 0),
 
+    // { credentialId, prfSalt, wrappedAccountKey } of this device (docs/03 §3, KM-007). Never synced.
+    readPasskey: () => inTx(META, 'readonly', (tx) => result(tx.objectStore(META).get(PASSKEY_KEY))).then((p) => p ?? null),
+
+    writePasskey: (record) =>
+      inTx(META, 'readwrite', (tx) => {
+        tx.objectStore(META).put(record, PASSKEY_KEY);
+      }),
+
+    deletePasskey: () =>
+      inTx(META, 'readwrite', (tx) => {
+        tx.objectStore(META).delete(PASSKEY_KEY);
+      }),
+
     updateAccount: (patch, session) =>
       inTx(META, 'readwrite', async (tx) => {
         const store = tx.objectStore(META);
