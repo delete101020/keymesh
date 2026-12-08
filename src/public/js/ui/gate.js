@@ -12,6 +12,14 @@ const MESSAGES = {
   unsupported: 'Dữ liệu này cần trình duyệt hoặc bản app mới hơn. Dữ liệu đang lưu không bị thay đổi.',
   storage: 'Không đọc hoặc ghi được bộ lưu trữ của trình duyệt. Không có gì được thay đổi.',
   'no-account': 'Dữ liệu trên máy này đã bị xoá ở một tab khác.',
+  // KM-007 FR14, FR15: never "wrong password"; a passkey removed outside the app looks the same as a cancel.
+  'passkey-failed': 'Không mở được bằng passkey. Hãy nhập master password. Nếu passkey đã bị xoá khỏi thiết bị, mở bằng master password rồi vào Cài đặt, tắt passkey và bật lại.',
+  'passkey-off': 'Passkey không còn bật trên thiết bị này. Hãy mở bằng master password.',
+};
+
+// KM-007 AC26: an enabling the lock cut short is said where the user lands.
+const LOCK_NOTICES = {
+  'passkey-interrupted': 'Chưa bật được passkey vì app đã khoá trong lúc chờ xác thực của thiết bị. Nếu thời gian khoá đang đặt là "Ngay lập tức", hãy nới tạm trong Cài đặt rồi bật lại.',
 };
 
 const logo = () => h('div', { class: 'logo' }, h('span', { class: 'mark' }, icon('key')), 'KeyMesh');
@@ -100,12 +108,28 @@ export function renderUnlock(app) {
       pw.select();
     }
   };
+  // KM-007 FR11: only on a tap, never on its own when this screen shows.
+  const passkey = app.state.passkey === 'on'
+    ? h('button', { type: 'button', class: 'block', fk: 'unlock-passkey', on: { click: async () => {
+      error.textContent = '';
+      passkey.disabled = true;
+      const r = await app.unlockWithPasskey();
+      if (r.ok) return;
+      passkey.disabled = false;
+      if (r.error === 'aborted') return;
+      error.textContent = MESSAGES[r.error] ?? MESSAGES.storage;
+      if (r.error === 'passkey-off') passkey.remove();
+      pw.focus();
+    } } }, 'Mở bằng passkey')
+    : null;
+  const notice = LOCK_NOTICES[app.state.lockNotice];
   const who = app.state.account?.username;
   const el = card(
     h('h1', null, 'Đã khoá'),
     h('p', { class: 'lead' }, 'Mở khoá diễn ra trên máy này, không cần mạng.'),
     who ? h('p', { class: 'hint' }, `Tài khoản: ${who}`) : null,
-    form({ class: 'stack' }, go, field('Master password', pw), error, submit),
+    notice ? h('div', { class: 'callout warn', role: 'alert' }, h('p', { class: 'grow' }, notice)) : null,
+    form({ class: 'stack' }, go, field('Master password', pw), error, submit, passkey),
     // FR09: works without this account's password, so a forgotten one does not lock the device out.
     h('div', { class: 'gate-alt' },
       h('button', { class: 'link', fk: 'to-login', on: { click: () => el.replaceWith(renderLogin(app, () => renderUnlock(app))) } }, who ? 'Đăng nhập tài khoản khác' : 'Đăng nhập')),
