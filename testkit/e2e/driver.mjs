@@ -29,6 +29,43 @@ const FIND = `(() => {
   window.__names = () => [...document.querySelectorAll('button,a,input,select,textarea')].filter(visible).map(nameOf);
 })();`;
 
+// KM-007: every WebAuthn call the app makes, with what it asked for and the PRF output it got (base64),
+// so a test can count prompts and search for the output afterwards. `hold` keeps an answer back until
+// release() (a prompt left open); `tamper` drops or changes the PRF output of the next answers. An answer
+// held past an abort still arrives: the worst a platform could do.
+const WEBAUTHN = `(() => {
+  const c = navigator.credentials;
+  if (!c) return;
+  const bytes = (x) => (ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x));
+  const b64 = (x) => btoa(String.fromCharCode(...bytes(x)));
+  const w = (window.__webauthn = { create: [], get: [], prf: [], hold: false, tamper: null, waiting: [] });
+  w.release = () => { const list = w.waiting; w.waiting = []; for (const go of list) go(); return list.length; };
+  const answer = async (kind, cred) => {
+    if (w.hold) await new Promise((go) => w.waiting.push(go));
+    if (!cred) return cred;
+    const ext = cred.getClientExtensionResults();
+    const first = ext.prf?.results?.first;
+    if (first) w.prf.push(b64(first));
+    if (!w.tamper || kind !== 'get') return cred;
+    const prf = { ...ext.prf };
+    if (w.tamper === 'drop') delete prf.results;
+    else prf.results = { first: crypto.getRandomValues(new Uint8Array(32)).buffer };
+    return { rawId: cred.rawId, id: cred.id, type: cred.type, response: cred.response, getClientExtensionResults: () => ({ ...ext, prf }) };
+  };
+  const create = c.create.bind(c);
+  const get = c.get.bind(c);
+  c.create = async (o) => {
+    const p = o.publicKey;
+    w.create.push({ userId: b64(p.user.id), userName: p.user.name, attachment: p.authenticatorSelection?.authenticatorAttachment, uv: p.authenticatorSelection?.userVerification, rpId: p.rp.id ?? null });
+    return answer('create', await create(o));
+  };
+  c.get = async (o) => {
+    const p = o.publicKey;
+    w.get.push({ allow: (p.allowCredentials ?? []).map((x) => b64(x.id)), uv: p.userVerification });
+    return answer('get', await get(o));
+  };
+})();`;
+
 export class Page {
   constructor(app, sessionId, targetId) {
     this.app = app;
@@ -51,7 +88,7 @@ export class Page {
   async init(url) {
     for (const d of ['Page', 'Runtime', 'Network', 'Log', 'DOM']) await this.send(`${d}.enable`);
     await this.send('Emulation.setFocusEmulationEnabled', { enabled: true });
-    await this.send('Page.addScriptToEvaluateOnNewDocument', { source: WATCH + FIND });
+    await this.send('Page.addScriptToEvaluateOnNewDocument', { source: WATCH + FIND + WEBAUTHN });
     if (url) await this.goto(url);
     return this;
   }
@@ -265,6 +302,38 @@ export class Page {
     })()`);
   }
 
+  // --- KM-007: a virtual platform authenticator with PRF, as Chrome's WebAuthn domain gives it ----------
+
+  async authenticator({ hasPrf = true, isUserVerified = true, automaticPresenceSimulation = true } = {}) {
+    await this.send('WebAuthn.enable', { enableUI: false });
+    const options = { protocol: 'ctap2', ctap2Version: 'ctap2_1', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified, automaticPresenceSimulation, hasPrf };
+    const { authenticatorId } = await this.send('WebAuthn.addVirtualAuthenticator', { options });
+    this.authenticatorId = authenticatorId;
+    return authenticatorId;
+  }
+
+  async removeAuthenticator() {
+    if (!this.authenticatorId) return;
+    await this.send('WebAuthn.removeVirtualAuthenticator', { authenticatorId: this.authenticatorId });
+    this.authenticatorId = null;
+  }
+
+  async credentials() {
+    return (await this.send('WebAuthn.getCredentials', { authenticatorId: this.authenticatorId })).credentials;
+  }
+
+  clearCredentials() {
+    return this.send('WebAuthn.clearCredentials', { authenticatorId: this.authenticatorId });
+  }
+
+  setUserVerified(isUserVerified) {
+    return this.send('WebAuthn.setUserVerified', { authenticatorId: this.authenticatorId, isUserVerified });
+  }
+
+  webauthn() {
+    return this.eval(`({ create: window.__webauthn.create, get: window.__webauthn.get, prf: window.__webauthn.prf, waiting: window.__webauthn.waiting.length })`);
+  }
+
   async colorScheme(value) {
     await this.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] });
     await new Promise((r) => setTimeout(r, 50));
@@ -285,10 +354,12 @@ export class Page {
 const KEY_CODES = { Tab: 9, Enter: 13, Escape: 27, ' ': 32, ArrowUp: 38, ArrowDown: 40, k: 75 };
 
 // `url`: use a server that is already running (KM-006: wrangler with the API) instead of the static one.
-export async function startApp({ args = [], root, url } = {}) {
+// `host: 'localhost'`: WebAuthn refuses an IP address as origin, so passkey tests need this (KM-007).
+export async function startApp({ args = [], root, url, host } = {}) {
   const server = url ? null : await startServer({ root });
   const profile = await newProfile();
-  const app = { server, profile, url: url ?? server.url, pages: new Map(), cspSeen: [], args };
+  const base = url ?? server.url;
+  const app = { server, profile, url: host ? base.replace('127.0.0.1', host) : base, pages: new Map(), cspSeen: [], args };
 
   async function connect() {
     const chrome = await launchChrome({ profile, args: app.args });

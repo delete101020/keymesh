@@ -5,6 +5,7 @@ import { KeymeshError } from './core/errors.js';
 import { updateEnv, updateItem, updateProject, deleteEnv, deleteProject, addEnv, restoreItemVersion, clearItemConflict } from './core/model.js';
 import { openStore, StoreError } from './store.js';
 import { createSession, LockedError } from './session.js';
+import { createCredential, getPrf, isAvailable as passkeyAvailable, PasskeyError } from './passkey.js';
 import { createApi } from './remote.js';
 import { createAuth } from './auth.js';
 import { createSync } from './sync.js';
@@ -13,6 +14,7 @@ import { createIdleTimer } from './idle.js';
 import { createClipboardGuard } from './clipboard.js';
 import { cleanSettings, defaultSettings, isTouchDevice, lockTimes, pushRecent } from './settings.js';
 import { parseOtp, totp } from './otp.js';
+import { zeroize } from './core/bytes.js';
 import { isProd, itemLiveEnvs, liveEnvs, liveProjects, queryItems } from './vault-query.js';
 import {
   addProjectWithEnvs,
@@ -83,6 +85,8 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
     settings: defaultSettings(),
     sync: null, // what sync.js reports, for the status bar (KM-006 FR31)
     account: null, // { username, registered } of the account on this device
+    passkey: 'off', // on | off | unavailable, on this device (KM-007 FR01)
+    lockNotice: null, // a passkey enabling the lock cut short, said on the lock screen (KM-007 AC26)
     ...emptyView(),
   };
   let store = null;
@@ -93,6 +97,10 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
   let pendingLogin = null; // a login waiting for the user to choose (FR09): { result, release }
   let releaseTab = null;
   let toastTimer = null;
+  // The WebAuthn call in flight; locking calls it off (KM-007 FR21).
+  let passkeyCall = null;
+  // The one way into open() at a time (KM-007 FR22): a password and a passkey never both open the vault.
+  let opening = null;
   const clipboard = createClipboardGuard({
     onRetryChange: (pending) =>
       pending
@@ -125,10 +133,31 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
   async function readAccountInfo() {
     const a = await store.readAccount().catch(() => null);
     state.account = a ? { username: a.username, registered: a.userId !== null } : null;
+    await readPasskeyState();
+  }
+
+  // A record that cannot be read counts as none: the lock screen then offers only the password (spec §3.2).
+  async function readPasskeyState() {
+    if (!passkeyAvailable()) return void (state.passkey = 'unavailable');
+    const record = await session.passkeyRecord().catch(() => null);
+    state.passkey = record ? 'on' : 'off';
+  }
+
+  function passkeyCallStart() {
+    passkeyCall?.abort();
+    passkeyCall = new AbortController();
+    return passkeyCall;
+  }
+
+  function passkeyCallEnd(call) {
+    if (passkeyCall === call) passkeyCall = null;
   }
 
   function enterMain() {
-    Object.assign(state, emptyView(), { screen: 'main' });
+    // The password won while a passkey prompt was open: close it (KM-007 AC28).
+    passkeyCall?.abort();
+    passkeyCall = null;
+    Object.assign(state, emptyView(), { screen: 'main', lockNotice: null });
     idle.start();
     emit('screen');
     sync.start().catch(() => {});
@@ -158,6 +187,19 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
     emit('screen');
   }
 
+  // One opening at a time. One that comes while another runs waits for it, and stands down if that opened
+  // the vault: the password sent while a passkey is already opening is not an error (KM-007 AC28).
+  async function openOnce(action) {
+    while (opening) {
+      await opening;
+      if (session.unlocked) return { ok: true, already: true };
+    }
+    opening = open(action).finally(() => {
+      opening = null;
+    });
+    return opening;
+  }
+
   // Bound to the tab lock: holds it for the whole time this tab has a vault open.
   async function open(action) {
     const release = await acquireTabLock().catch(() => null);
@@ -167,6 +209,7 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
     } catch (e) {
       release();
       session.lock();
+      if (e instanceof PasskeyError) return { ok: false, error: 'passkey-failed' };
       if (e instanceof KeymeshError && e.vaultError) return { ok: false, error: e.code === 'unsupported' ? 'unsupported' : 'vault-damaged' };
       if (e instanceof KeymeshError && e.code === 'decrypt-failed') return { ok: false, error: 'wrong-password' };
       if (e instanceof KeymeshError && e.code === 'unsupported') return { ok: false, error: 'unsupported' };
@@ -181,6 +224,8 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
   }
 
   function lock() {
+    passkeyCall?.abort();
+    passkeyCall = null;
     sync?.stop();
     idle.stop();
     clipboard.lockNow();
@@ -354,16 +399,94 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
       });
     },
 
-    createAccount: (password) => open(() => session.createAccount(password)),
+    createAccount: (password) => openOnce(() => session.createAccount(password)),
     async unlock(password) {
       // Another tab may have wiped the account while this one sat on the lock screen (AC20).
       if (!(await session.hasAccount())) {
         toEmptyDevice();
         return { ok: false, error: 'no-account' };
       }
-      return open(() => session.unlock(password));
+      return openOnce(() => session.unlock(password));
     },
     lock,
+
+    // --- passkey (KM-007) ------------------------------------------------------------------------
+
+    // Only on a tap (FR11). Errors: other-tab, passkey-off, passkey-failed, aborted (the app called it off:
+    // locked, or the password opened first; nothing to show), and those of the password road.
+    async unlockWithPasskey() {
+      if (opening || passkeyCall) return { ok: false, error: 'aborted' };
+      if (!(await session.hasAccount())) {
+        toEmptyDevice();
+        return { ok: false, error: 'no-account' };
+      }
+      // Read again: another tab may have turned it off (FR22).
+      const record = await session.passkeyRecord().catch(() => null);
+      if (!record) {
+        state.passkey = passkeyAvailable() ? 'off' : 'unavailable';
+        return { ok: false, error: 'passkey-off' };
+      }
+      // Asked before the prompt, then let go: held across it, the password would meet its own tab (AC27, AC28).
+      const probe = await acquireTabLock().catch(() => null);
+      if (!probe) return { ok: false, error: 'other-tab' };
+      probe();
+      const call = passkeyCallStart();
+      let prf;
+      try {
+        prf = await getPrf({ credentialId: record.credentialId, salt: record.prfSalt, signal: call.signal });
+      } catch (e) {
+        if (call.signal.aborted || session.unlocked || (e instanceof PasskeyError && e.code === 'aborted')) return { ok: false, error: 'aborted' };
+        return { ok: false, error: 'passkey-failed' };
+      } finally {
+        passkeyCallEnd(call);
+      }
+      if (call.signal.aborted || session.unlocked) {
+        if (prf) zeroize(prf);
+        return { ok: false, error: 'aborted' };
+      }
+      if (!prf) return { ok: false, error: 'passkey-failed' };
+      return openOnce(() => session.unlockWithPrf(record, prf));
+    },
+
+    // FR02, FR03, FR10. Errors: wrong-password, unsupported, not-enabled (offline says so), storage, and
+    // locked, which the lock screen says, since that is where the user is by then (AC26).
+    async enablePasskey(password) {
+      if (!session?.unlocked) return { ok: false, error: 'locked' };
+      const call = passkeyCallStart();
+      try {
+        await session.enablePasskey(password, { createCredential, getPrf, signal: call.signal });
+      } catch (e) {
+        if (e instanceof LockedError || call.signal.aborted || !session.unlocked) {
+          if (!session.unlocked) {
+            state.lockNotice = 'passkey-interrupted';
+            emit('screen');
+          }
+          return { ok: false, error: 'locked' };
+        }
+        if (e instanceof KeymeshError && e.code === 'decrypt-failed') return { ok: false, error: 'wrong-password' };
+        if (e instanceof PasskeyError && e.code === 'unsupported') return { ok: false, error: 'unsupported' };
+        if (e instanceof PasskeyError) return { ok: false, error: 'not-enabled', offline: navigator.onLine === false };
+        return { ok: false, error: 'storage' };
+      } finally {
+        passkeyCallEnd(call);
+      }
+      state.passkey = 'on';
+      toast('Đã bật passkey trên thiết bị này.');
+      return { ok: true };
+    },
+
+    // FR16: no device check; the credential stays in the OS with nothing left to open.
+    async disablePasskey() {
+      try {
+        await session.disablePasskey();
+      } catch {
+        toast('Lưu thất bại. Dữ liệu chưa được ghi, hãy thử lại.', 'error');
+        return { ok: false, error: 'storage' };
+      }
+      state.passkey = 'off';
+      toast('Đã tắt passkey trên thiết bị này.');
+      return { ok: true };
+    },
 
     // --- account and sync (KM-006) ---------------------------------------------------------------
 
