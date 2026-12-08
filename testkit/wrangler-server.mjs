@@ -79,7 +79,8 @@ export async function startServer(vars = {}) {
   const port = await freePort();
   const url = `http://127.0.0.1:${port}`;
   // The app this server serves is a caller too (KM-006): its own origin is allowed unless a test says otherwise.
-  if (!('ALLOWED_ORIGINS' in vars)) bindings.ALLOWED_ORIGINS = `${ORIGIN},${url}`;
+  // Also as localhost, the only form WebAuthn accepts (KM-007).
+  if (!('ALLOWED_ORIGINS' in vars)) bindings.ALLOWED_ORIGINS = `${ORIGIN},${url},${url.replace('127.0.0.1', 'localhost')}`;
   // Wrangler always reads .dev.vars next to the project, and `npm run dev:server` needs src/.dev.vars. Its
   // values would fill in every binding a test leaves unset on purpose, so the server runs from a directory
   // of links to src/ that has no such file.
