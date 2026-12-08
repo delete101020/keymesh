@@ -33,7 +33,8 @@ Nguyên tắc: **mọi thao tác mã hoá và giải mã đều diễn ra trên 
 | Thành phần | Trách nhiệm |
 |---|---|
 | **PWA UI** | Màn hình đăng nhập/mở khoá, điều hướng project/env, danh sách, chi tiết, sửa, cài đặt. Bố cục 3 cột trên desktop, xếp chồng trên mobile |
-| **crypto.js** | PBKDF2, HKDF, AES-GCM, bọc/mở `accountKey` và `vaultKey`, WebAuthn PRF |
+| **crypto.js** | PBKDF2, HKDF, AES-GCM, bọc/mở `accountKey` và `vaultKey`; dẫn xuất `prfKey` từ 32B đầu ra PRF. Lõi thuần, không gọi WebAuthn |
+| **passkey.js** | Nơi duy nhất gọi WebAuthn (`navigator.credentials.create/get` với PRF), trả byte PRF và mã lỗi cố định cho `session.js` (KM-007) |
 | **store.js** | Đọc và ghi IndexedDB: blob cục bộ và base **theo từng vault**, session token, `accountKey` đã bọc bằng passkey, cài đặt riêng từng thiết bị |
 | **merge.js** | Hàm thuần `merge(base, local, remote) → vault`, gộp **theo thuộc tính và theo field**; đánh dấu xung đột nằm ở `item.conflict`. Nằm trong lõi (`js/core/merge.js`), hợp đồng ở [09](09-core-api.md) |
 | **sync.js** | Pull/push với server cho từng vault, gom các thay đổi (debounce), thử lại khi mất mạng, hiển thị trạng thái đồng bộ |
@@ -161,7 +162,7 @@ keymesh/
 | Server (bí mật) | `REGISTRATION_TOKEN` | Mở đăng ký khi có giá trị dài ít nhất 32 ký tự; xoá sau khi tạo xong tài khoản để đóng lại |
 | Server (bí mật) | `SERVER_SECRET` | Khoá HMAC cho salt giả, hash giả và khoá bộ đếm lần sai. Thiếu thì prelogin và đăng nhập trả `500`, không có mặc định. **Không đổi trừ khi cần:** đổi thì salt giả đổi, ai đã ghi lại salt cũ sẽ biết username nào không có thật, và bộ đếm đang chạy về 0 |
 | Server | `RP_ID` | Không dùng ở giai đoạn này (passkey chỉ mở khoá cục bộ), để sẵn cho khi passkey dùng để đăng nhập server |
-| Client (`config.js`) | Origin và RP ID của WebAuthn | Lấy từ `location.origin` và `location.hostname` lúc chạy, không hard-code |
+| Client | Origin và RP ID của WebAuthn | Không cấu hình: `passkey.js` không truyền `rp.id`, nên trình duyệt dùng host hiện tại. WebAuthn đòi origin an toàn, nên chạy cục bộ phải dùng `localhost` chứ không dùng `127.0.0.1` (KM-007) |
 | `_headers` | CSP | Chỉ dùng `'self'`, nên không phụ thuộc domain |
 
 Khi chuyển từ `pages.dev` sang domain riêng:

@@ -10,7 +10,7 @@ Ký hiệu ưu tiên: **P1** bắt buộc cho bản đầu · **P2** nên có ·
 | F-AUTH-01 | Tạo tài khoản cục bộ chỉ với master password (nhập 2 lần, thanh đo độ mạnh, cảnh báo nếu < 12 ký tự), không cần mạng; đăng ký username lên server làm sau trong app, giữ nguyên bộ khoá và dữ liệu (KM-006 spec Concern 9) | P1 | ✅ |
 | F-AUTH-02 | Đăng nhập trên thiết bị mới; máy đang có tài khoản khác thì hỏi, Huỷ là mặc định | P1 | ✅ |
 | F-AUTH-03 | Mở khoá bằng master password, chạy được cả khi offline | P1 | ✅ (v1 dùng file) → 🆕 |
-| F-AUTH-04 | Mở khoá bằng passkey (vân tay/Face ID), bật hoặc tắt theo từng thiết bị | P1 | 🆕 |
+| F-AUTH-04 | Mở khoá bằng passkey (xác thực của thiết bị: Face ID, vân tay hoặc mã máy), bật hoặc tắt theo từng thiết bị | P1 | ✅ (KM-007: đạt trên giả lập iOS; Android chưa kiểm) |
 | F-AUTH-05 | Khoá thủ công; tự khoá khi không thao tác; tự khoá khi app chuyển sang nền (mobile) | P1 | ✅ (khoá nền đã kiểm trên giả lập Android và iOS) |
 | F-AUTH-06 | Đổi master password | P1 | ✅ → 🆕 (theo luồng mới) |
 | F-AUTH-07 | Quản lý thiết bị: xem và thu hồi session | P2 | 🆕 |

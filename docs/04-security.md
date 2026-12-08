@@ -16,7 +16,7 @@
 | Mã hoá vault và bọc khoá | AES-GCM-256 | IV 12B ngẫu nhiên mỗi lần mã hoá, có AAD (xem [03](03-data-model.md#2-khoá-và-envelope)) |
 | Lưu authKey trên server | SHA-256 | `authKey` có 256 bit entropy nên không cần KDF chậm phía server |
 | Session token | 32B ngẫu nhiên (base64url) | server lưu `SHA-256(token)` |
-| Mở khoá sinh trắc học | WebAuthn PRF extension | salt PRF 32B cố định cho mỗi credential |
+| Mở khoá bằng passkey (xác thực của thiết bị) | WebAuthn PRF extension | salt PRF 32B cố định cho mỗi credential |
 
 > Argon2id tốt hơn PBKDF2 trước tấn công bằng GPU, nhưng WebCrypto chưa hỗ trợ nên phải dùng WASM. Trường `kdf_name` đã được thiết kế sẵn để nâng cấp sau. KM-011 xếp là **hoãn**: phải nới quy ước không phụ thuộc bên thứ ba và CSP, mà chưa có mối lo cụ thể. Xem [08-roadmap.md](08-roadmap.md).
 
@@ -49,11 +49,15 @@
 ## Mở khoá bằng passkey (WebAuthn PRF)
 
 - **Hỗ trợ:** Chrome Android (dùng Google Password Manager), Safari iOS/macOS 18+ (iCloud Keychain), Chrome desktop 132+.
-- **Đăng ký:** `navigator.credentials.create({ publicKey: {…, extensions: { prf: { eval: { first: prfSalt } } } } })`. Nếu trả về `prf.enabled !== true` thì báo thiết bị không hỗ trợ.
+- **Bật (KM-007):** phải nhập đúng master password trước khi hệ điều hành hiện hộp nào. `navigator.credentials.create({ publicKey: {…, extensions: { prf: { eval: { first: prfSalt } } } } })` với authenticator của nền tảng, `residentKey` và `userVerification` bắt buộc, `user.id` ngẫu nhiên 32B cho mỗi lần bật. Nếu `prf.enabled !== true` thì báo thiết bị không hỗ trợ. Sau đó luôn `get` một lần với chính credential đó và kiểm mở được bản bọc rồi mới lưu `meta.passkey`; lỗi ở bước nào thì không lưu gì. Mã gọi WebAuthn chỉ nằm ở `src/public/js/passkey.js`; lõi chỉ nhận 32B đầu ra PRF.
+- **Mở khoá:** chỉ khi người dùng chạm nút ở màn khoá, không tự hiện hộp. Huỷ, xác thực sai hay credential đã bị xoá đều báo "không mở được bằng passkey", không bao giờ "sai mật khẩu"; master password mở được ngay.
 - Passkey **chỉ dùng để mở khoá cục bộ**, không dùng để xác thực với server ở giai đoạn này. Session token vẫn là thứ dùng để gọi API.
 - Passkey là lựa chọn **theo từng thiết bị**. Đổi mật khẩu không ảnh hưởng đến passkey, vì passkey bọc trực tiếp `accountKey`. Xoay khoá của một vault cũng không ảnh hưởng. Chỉ xoay khoá tài khoản thì phải đăng ký lại passkey.
 - Passkey gắn với **RP ID** (domain). Chuyển sang domain riêng thì phải đăng ký lại passkey trên domain mới.
 - Luôn giữ đường dự phòng bằng master password.
+- **Rủi ro còn lại (KM-007 Concern 4):** mỗi lần bật dùng một `user.id` riêng, nên bật trên máy B không ghi đè passkey của máy A. Nhưng passkey của nền tảng có thể đồng bộ (iCloud Keychain, Google Password Manager): ai lấy được bản bọc `meta.passkey` trên một thiết bị **và** có quyền vào tài khoản đồng bộ passkey đó thì mở được `accountKey` ở máy khác. Cần cả hai thứ, và nguồn công khai không nói rõ hành vi của từng nền tảng.
+- **Rủi ro còn lại (KM-007 Concern 11):** trang web không xoá được passkey khỏi hệ điều hành. Tắt passkey chỉ xoá bản bọc trên máy (giao diện có nói điều này); bật không thành cũng có thể để lại một passkey thừa. Các passkey đó không mở được gì vì không còn bản bọc, nhưng danh sách trong hệ điều hành có thể dồn nhiều mục cũ; người dùng tự xoá trong cài đặt mật khẩu của thiết bị.
+- **Phạm vi kiểm (KM-007):** chuỗi bật → khoá → mở bằng passkey khi không có mạng đã đạt trên giả lập iOS 18.6 (app cài lên màn hình chính) và Chrome với authenticator ảo. Chưa kiểm Android và chưa kiểm trên điện thoại thật: **chưa kiểm trên điện thoại thật thì chưa cất secret thật trên điện thoại.**
 
 ## Bảo vệ trên client
 
@@ -78,14 +82,14 @@
 |---|---|---|---|
 | Lộ DB D1 hoặc tài khoản Cloudflare chỉ bị đọc | Lộ blob, `auth_hash`, metadata (số vault, kích thước, thời điểm sửa) | Blob và tên vault mã hoá bằng `vaultKey`; `auth_hash` không giúp giải mã | Kẻ tấn công vẫn có thể brute-force offline master password từ `wrapped_account_key` và `kdf`. **Cần master password mạnh** (≥ 4 từ ngẫu nhiên hoặc ≥ 14 ký tự) |
 | Tài khoản Cloudflare bị chiếm quyền ghi | Kẻ tấn công thay JS độc để lấy mật khẩu ở lần mở sau | Bật 2FA/khoá bảo mật cho Cloudflare; dùng API token có quyền hẹp | Đây là rủi ro lớn nhất của mọi web vault. Tuỳ chọn: thêm Cloudflare Access phía trước |
-| Mất hoặc bị trộm điện thoại | Truy cập dữ liệu cục bộ | Dữ liệu mã hoá; tự khoá khi chuyển nền; passkey đòi sinh trắc học; thu hồi session từ máy khác | Nếu vault đang mở khi bị giật máy thì lộ đến khi tự khoá |
+| Mất hoặc bị trộm điện thoại | Truy cập dữ liệu cục bộ | Dữ liệu mã hoá; tự khoá khi chuyển nền; passkey đòi xác thực của thiết bị (Face ID, vân tay hoặc mã máy); thu hồi session từ máy khác | Nếu vault đang mở khi bị giật máy thì lộ đến khi tự khoá |
 | XSS | Đọc vault trong bộ nhớ, lấy token | CSP chặt, không có script bên thứ ba, escape output | — |
 | Tấn công MITM | — | HTTPS và HSTS từ Cloudflare | — |
 | Brute-force đăng nhập online | — | Rate limit và authKey 256 bit | Biết username là khoá được đăng nhập mới của chủ tài khoản 15 phút, gọi lại mỗi 15 phút thì khoá mãi. Phiên đang có và mở khoá cục bộ không bị ảnh hưởng. Originator chấp nhận, giữ ngưỡng (KM-005 Concern 1) |
 | Dò id vault | Người có phiên hợp lệ biết một id đang được dùng, qua `409 vault_exists` | Đọc và ghi vẫn trả cùng một `404`; id 64 bit ngẫu nhiên, không chứa thông tin | Originator chấp nhận vì không lộ nội dung, chỉ người đã đăng nhập thấy được (KM-005 Concern 2) |
 | Xung đột đồng bộ làm mất dữ liệu | — | Gộp ba chiều theo field, lưu bản thua vào `history`, thùng rác 30 ngày, cùng 30 snapshot trên server cho mỗi vault (từ KM-009) | Trước KM-009, lần ghi đè không khôi phục được từ server |
 | Lỡ tay xoá item | — | Thùng rác giữ nguyên nội dung 30 ngày trước khi xoá trắng | Sau khi xoá trắng thì chỉ còn snapshot hoặc file backup |
-| Quên master password | Mất toàn bộ dữ liệu | Passkey trên thiết bị đã đăng ký vẫn mở được dữ liệu; nên tải backup định kỳ | Chưa đặt được mật khẩu mới, và backup cũng mở bằng chính mật khẩu đó. Máy không bật passkey thì mất hết cho tới khi epic Khôi phục khi quên mật khẩu (đề xuất ở KM-011) xong |
+| Quên master password | Mất toàn bộ dữ liệu | Trên thiết bị đã bật passkey, passkey vẫn mở được vault để xem và chép dữ liệu ra; nên tải backup định kỳ | Passkey chỉ mở vault, **chưa đặt được mật khẩu mới** (đặt lại bằng passkey là epic sau, chưa có mã), và backup cũng mở bằng chính mật khẩu đó. Máy không bật passkey thì mất hết cho tới khi epic Khôi phục khi quên mật khẩu (đề xuất ở KM-011) xong |
 
 ## Điều kiện trước khi đưa secret thật lên server
 

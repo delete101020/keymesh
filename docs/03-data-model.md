@@ -288,7 +288,7 @@ Cùng định dạng này được dùng cho nút *Tải backup* và cho **bản
 |---|---|---|
 | `meta` | `account` | `{ userId, username, kdf, wrappedAccountKey, deviceId, activeVaultId }`. `activeVaultId` (KM-006) là vault đang hiện; tài khoản lập trước KM-006 không có khoá này và hiện vault duy nhất |
 | `meta` | `session` | `{ token, expiresAt }`. Token là bearer token để gọi API; nằm ở IndexedDB nên chỉ đọc được từ cùng origin. Sau `401` là `{ token: null, needsLogin: true }`. Không có dòng này nghĩa là chưa đăng ký hoặc đã đăng xuất (KM-006) |
-| `meta` | `passkey` | `{ credentialId, prfSalt, wrappedAccountKey }` (bọc bằng prfKey) |
+| `meta` | `passkey` | `{ credentialId, prfSalt, wrappedAccountKey: { iv, ct } }` (bọc bằng prfKey). Cả bốn giá trị byte là chuỗi base64 chuẩn: `credentialId` là raw id của credential, `prfSalt` 32B, `iv` 12B, `ct` 48B. Chỉ ở thiết bị này: không đồng bộ, không gửi lên server; xoá dữ liệu trên máy và thay tài khoản đều xoá dòng này (KM-007) |
 | `meta` | `settings` | cài đặt riêng của thiết bị, không đồng bộ: `{ idleMs, backgroundMs, recents }`. `recents` là tối đa 5 `itemId` mở hoặc copy gần nhất. Giá trị đọc từ đĩa được kiểm, hỏng thì về mặc định (`js/settings.js`) |
 | `meta` | `mirror` | `{ handle: FileSystemFileHandle, lastWrittenAt, lastError }`: file bản sao tự động (chỉ Chromium) |
 | `vaults` | `<vaultId>` | `{ id, wrappedVaultKey, meta, metaVersion, current: { envelope, version, dirty, savedAt }, base: { envelope, version }, deletedAt }` |
