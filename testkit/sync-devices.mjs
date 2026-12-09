@@ -7,22 +7,28 @@ import { startServer } from './wrangler-server.mjs';
 import { decryptVault, deriveFromPassword, encryptVault, unwrapAccountKey, unwrapVaultKey, generateVaultKey, wrapVaultKey, encryptVaultMeta } from '../src/public/js/core/crypto.js';
 import { createVault } from '../src/public/js/core/model.js';
 
+// A browser on the server. Reduced motion: from KM-015 every open page would draw the moving scene under glass in
+// software, and a file opens a dozen of them; sync tests are not about looks. banner.sync.js turns it back on
+// where it checks motion.
+async function device(name, url) {
+  const app = await startApp({ url });
+  const page = await app.newPage();
+  await page.reducedMotion(true);
+  return { name, app, page };
+}
+
 // One server per test file: the login counters key on 127.0.0.1, so files must not share one (plan §4).
 export async function startDevices({ names = ['A', 'B'], vars = {} } = {}) {
   const server = await startServer(vars);
   const devices = {};
-  for (const name of names) {
-    const app = await startApp({ url: server.url });
-    devices[name] = { name, app, page: await app.newPage() };
-  }
+  for (const name of names) devices[name] = await device(name, server.url);
   return {
     server,
     ...devices,
     devices: Object.values(devices),
     // Another browser on the same server, e.g. a third device logging in later.
     async add(name) {
-      const app = await startApp({ url: server.url });
-      devices[name] = { name, app, page: await app.newPage() };
+      devices[name] = await device(name, server.url);
       this[name] = devices[name];
       this.devices.push(devices[name]);
       return devices[name];

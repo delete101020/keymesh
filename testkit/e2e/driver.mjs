@@ -273,15 +273,20 @@ export class Page {
     })()`);
   }
 
-  async colorScheme(value) {
-    await this.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] });
+  // Each call sends every emulated feature: CDP replaces the whole list, so one alone would drop the other.
+  async emulateMedia(name, value) {
+    this.media = { ...this.media, [name]: value };
+    await this.send('Emulation.setEmulatedMedia', { features: Object.entries(this.media).map(([n, v]) => ({ name: n, value: v })) });
     await new Promise((r) => setTimeout(r, 50));
   }
 
+  colorScheme(value) {
+    return this.emulateMedia('prefers-color-scheme', value);
+  }
+
   // KM-015 NFR03: the OS asking for less motion.
-  async reducedMotion(on) {
-    await this.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }] });
-    await new Promise((r) => setTimeout(r, 50));
+  reducedMotion(on) {
+    return this.emulateMedia('prefers-reduced-motion', on ? 'reduce' : '');
   }
 
   // KM-015 AC22: what moves on the page right now. Animations come from document.getAnimations() (CSS

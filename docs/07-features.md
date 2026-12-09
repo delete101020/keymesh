@@ -65,8 +65,8 @@ Schema, API, lưu trữ và sync hỗ trợ nhiều vault từ đầu (M1–M3).
 
 | ID | Chức năng | Ưu tiên | Trạng thái |
 |---|---|---|---|
-| F-VIEW-01 | Các bộ lọc: Tất cả · Chưa gán · Sắp hết hạn · theo Project · theo Env | P1 | ✅ |
-| F-VIEW-02 | Tìm kiếm theo tiêu đề, field không phải secret, ghi chú, tag (Cmd/Ctrl+K) | P1 | ✅ trừ tag; tìm theo tag ⏳ (KM-011) |
+| F-VIEW-01 | Các bộ lọc: Tất cả · Chưa gán · Sắp hết hạn · theo Project · theo Env · theo **Môi trường** (gộp env cùng tên ở mọi project, không phân biệt hoa thường, bỏ khoảng trắng đầu cuối; thứ tự theo project rồi env; env đã xoá không tính). Một bộ lọc tại một thời điểm. Desktop: nhóm Môi trường ở cột điều hướng; mobile: trên trang chủ (KM-015) | P1 | ✅ |
+| F-VIEW-02 | Tìm kiếm theo tiêu đề, field không phải secret, ghi chú, tag (Cmd/Ctrl+K). Tìm **thu hẹp trong bộ lọc đang chọn**: bộ lọc vẫn hiện là đang chọn, tiêu đề nêu chữ tìm và bộ lọc, tab env vẫn hiện. Đổi bộ lọc thì **giữ chữ tìm** (trước KM-015: xoá chữ tìm). Tất cả và ô tìm ở trang chủ mobile tìm trên cả vault. Không thấy gì trong một bộ lọc thì có nút "Tìm trên cả vault" giữ chữ tìm (KM-015) | P1 | ✅ trừ tag; tìm theo tag ⏳ (KM-011) |
 | F-VIEW-03 | Copy field (xoá clipboard sau 30 giây), hiện/ẩn secret | P1 | ✅ |
 | F-VIEW-04 | Mở URL trong tab mới | P1 | ✅ |
 | F-VIEW-05 | Gần đây/yêu thích ở màn hình chính trên mobile | P2 | ✅ |
@@ -76,7 +76,7 @@ Schema, API, lưu trữ và sync hỗ trợ nhiều vault từ đầu (M1–M3).
 | ID | Chức năng | Ưu tiên | Trạng thái |
 |---|---|---|---|
 | F-SYNC-01 | Đồng bộ tự động, ưu tiên offline, theo từng vault, **gộp theo field** (xem [05-sync.md](05-sync.md)) | P1 | ✅ |
-| F-SYNC-02 | Thanh trạng thái đồng bộ và nút "Đồng bộ ngay" | P1 | ✅ |
+| F-SYNC-02 | Thanh trạng thái đồng bộ và nút "Đồng bộ ngay". Khi **Lỗi đồng bộ**, **Cần đăng nhập lại** hoặc **Offline**, màn chính có thêm một dải dưới thanh đầu: ký hiệu, chữ, lời giải thích và nút **Đồng bộ ngay** / **Đăng nhập lại**; không có nút tắt, tự mất khi hết trạng thái (KM-015) | P1 | ✅ |
 | F-SYNC-03 | Xem và khôi phục snapshot trên server (theo từng vault) | P2 | 🆕 |
 | F-DATA-01 | Tải backup đã mã hoá (`keymesh-backup`), chọn một hoặc tất cả vault | P1 | ✅ (v1 là chính file) → 🆕 |
 | F-DATA-02 | Import backup v2 vào vault đang chọn hoặc vault mới | P1 | 🆕 |
@@ -93,12 +93,25 @@ Schema, API, lưu trữ và sync hỗ trợ nhiều vault từ đầu (M1–M3).
 | F-PWA-02 | Mở được khi offline (Service Worker cache app shell) | P1 | ✅ giả lập Android và iOS |
 | F-PWA-03 | Báo khi có phiên bản app mới và cho bấm để tải lại | P2 | ✅ |
 | F-PWA-04 | Giao diện mobile riêng (xem bên dưới) | P1 | ✅ một phần: màn đa nhiệm vẫn lộ nội dung trên giả lập Android và iOS, đã chấp nhận cho M2 (04, KM-012) |
-| F-PWA-05 | Giao diện sáng/tối theo hệ thống | P1 | ✅ |
+| F-PWA-05 | Chủ đề và giao diện: Cài đặt › **Chủ đề** (hiện có Ngân hà) và **Giao diện** Hệ thống (mặc định, theo hệ điều hành) / Tối / Sáng. Lưu ở thiết bị này (`localStorage`), không đồng bộ, áp dụng từ khung hình đầu kể cả màn mở khoá và khi offline. Thanh trình duyệt theo chế độ đang dùng (KM-015) | P1 | ✅ |
 | F-PWA-06 | Share target: chia sẻ link từ app khác vào để tạo nhanh item `doc` (chỉ Android) | P3 | ✖ (KM-011) |
 
 ---
 
 ## Thiết kế giao diện
+
+Diện mạo theo chủ đề **Ngân hà** (KM-015, bản mẫu `docs/epics/KM-015/design/`): cảnh nền thiên hà sau mọi màn, các
+bảng là kính mờ (`backdrop-filter`; nơi không làm mờ được thì bề mặt đục cùng màu), nút và bộ lọc dạng viên thuốc, font
+Inter tự host (giá trị vẫn dùng font monospace). Chỉ cảnh nền chuyển động, chậm (chu kỳ ≥ 6 giây), cộng ký hiệu ↻ khi
+đang đồng bộ; bật "giảm chuyển động" thì không gì chuyển động. Tương phản chữ ≥ 4,5:1, viền ô nhập và vòng focus ≥ 3:1
+trên mọi điểm của cảnh nền, ở cả hai chế độ (`test/theme-contrast.test.js`). Bố cục và luồng dưới đây không đổi.
+
+Mỗi chủ đề là một tệp `src/public/themes/<id>.css` (token hai chế độ, cảnh nền, ảnh xem trước) cộng một dòng `<link
+data-theme-id>` trong `index.html`; thêm chủ đề không sửa mã khác.
+
+Ô master password (tạo tài khoản, mở khoá, đăng nhập, đăng ký) có nút **Hiện/Che**. Đang hiện thì tự che lại sau 15
+giây, khi gửi form, khi trang ẩn, khi cửa sổ mất focus, khi rời màn hoặc đóng hộp thoại, khi app khoá (giới hạn ở
+[04](04-security.md)).
 
 ### Desktop (≥ 900px): 3 cột như v1
 
@@ -157,9 +170,17 @@ Nguyên tắc cho mobile:
 | Lỗi hoặc cần đăng nhập lại | ⚠ đỏ "Lỗi đồng bộ" / "Cần đăng nhập lại", chạm vào để xem chi tiết |
 | Chưa đăng ký / đã đăng xuất | ○ xám "Chỉ trên máy này" / "Đã đăng xuất" (KM-006) |
 | Vault từ 1 000 000 byte | "⚠ Vault gần giới hạn dung lượng", chi tiết nêu giới hạn 2 000 000 byte; không chặn |
-
-Thứ tự ưu tiên khi nhiều trạng thái cùng đúng: lỗi hoặc cần đăng nhập lại > đang đồng bộ > offline > thay đổi chờ > đã đồng bộ. Desktop: thanh dưới cùng; mobile: chấm ở đầu trang. Mọi trạng thái có ký hiệu và chữ, không chỉ dựa vào màu.
 | Có xung đột | Badge ⚠ trên item và số lượng ở trang chủ |
+
+Thứ tự ưu tiên khi nhiều trạng thái cùng đúng: lỗi hoặc cần đăng nhập lại > đang đồng bộ > offline > thay đổi chờ > đã đồng bộ. Desktop: thanh dưới cùng; mobile: chấm ở đầu trang. Mọi trạng thái có ký hiệu và chữ, không chỉ dựa vào màu; màu là token của chủ đề, đủ tương phản ở cả hai chế độ.
+
+Ba trạng thái cần người dùng làm gì (KM-015) có thêm **dải** ngay dưới thanh đầu, thấy được mà không cuộn (desktop: mọi bộ lọc và item; mobile: trang chủ và danh sách), được đọc qua vùng `status` mà không lấy focus. Chỉ một dải tại một thời điểm, theo thứ tự ưu tiên trên:
+
+| Trạng thái | Dải |
+|---|---|
+| Lỗi đồng bộ | ⚠ "Lỗi đồng bộ" + nguyên nhân như ở hộp thoại Đồng bộ + nút **Đồng bộ ngay** |
+| Cần đăng nhập lại | ⚠ "Cần đăng nhập lại" + "Phiên đăng nhập đã hết. Dữ liệu và thay đổi vẫn giữ trên máy." + nút **Đăng nhập lại** |
+| Offline | ○ "Offline" / "Offline – N thay đổi chờ" + "Không có kết nối tới server." và lần thành công gần nhất + nút **Đồng bộ ngay** (báo ngay là không có mạng) |
 
 ## Tiêu chí chấp nhận cho kịch bản chính
 

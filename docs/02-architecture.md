@@ -115,6 +115,8 @@ keymesh/
 │   │   ├── sw.js
 │   │   ├── _headers           # CSP và các security header (phải nằm trong thư mục được phục vụ)
 │   │   ├── icons/
+│   │   ├── themes/            # một chủ đề = <id>.css (token tối/sáng, cảnh nền #scene, ảnh xem trước) + một dòng <link data-theme-id> trong index.html (KM-015)
+│   │   ├── fonts/             # InterVariable.woff2 tự host và giấy phép OFL.txt (KM-015)
 │   │   └── js/
 │   │       ├── core/          # lõi thuần: không DOM, không lưu trữ, không mạng; chạy cả Node
 │   │       │   ├── bytes.js
@@ -122,6 +124,8 @@ keymesh/
 │   │       │   ├── crypto.js
 │   │       │   ├── model.js   # schema, validate
 │   │       │   └── merge.js
+│   │       ├── appearance-boot.js   # script cổ điển duy nhất, chạy trong <head> trước khung hình đầu: đặt chủ đề và chế độ (KM-015)
+│   │       ├── appearance.js  # đọc/ghi lựa chọn giao diện cho màn Cài đặt, qua appearance-boot.js
 │   │       ├── app.js         # khởi động, trạng thái màn hình, hành động; không biết gì về DOM của màn hình
 │   │       ├── ui/            # các màn hình; ui/shell.js là điểm vào của trang
 │   │       ├── session.js     # khoá và các vault trong bộ nhớ; lưu và kết quả đồng bộ đi chung một hàng đợi

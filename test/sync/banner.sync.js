@@ -91,6 +91,7 @@ test('KM-015 AC15 AC22 FR13 no strip while local, synced, pending or syncing; th
   await nudge(page);
   await waitBar(page, 'Đang đồng bộ');
   await noStrip(page, 'syncing');
+  await page.reducedMotion(false); // the devices of sync tests start with reduced motion (testkit/sync-devices.mjs)
   const moving = await page.runningAnimations();
   const outside = moving.running.filter((a) => !a.inScene && !(a.name === 'sync-spin' && a.target.includes('sync-sym')));
   assert.deepEqual(outside, [], 'only the scene and the syncing symbol move');

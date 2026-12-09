@@ -132,7 +132,7 @@ KM-003 biến phần lõi của KM-001 thành một app mở được trên trì
 | `KM-003-FR42` | Field `url` có scheme `http`/`https` có nút mở tab mới, trang đích không truy cập được app qua `window.opener`. Scheme khác chỉ hiện như văn bản | Must | F-VIEW-04; 04 XSS |
 | `KM-003-FR43` | Có các bộ lọc: Tất cả, Chưa gán (không có env sống), Sắp hết hạn, theo Project, theo Env. Item trong thùng rác hay đã purge không hiện ở đâu | Must | F-VIEW-01 |
 | `KM-003-FR44` | Tìm kiếm trong vault đang chọn theo tiêu đề, ghi chú và giá trị field `text`/`url`/`multi`, không phân biệt hoa thường và dấu tiếng Việt (`mat khau` khớp `mật khẩu`, `d` khớp `đ`). Không tìm trong `secret`, `secret-multi`, `otp` hay lịch sử. Cmd/Ctrl+K đưa con trỏ vào ô tìm. Chưa tìm theo tag | Must | F-VIEW-02; intent §7 câu 5 |
-| `KM-003-FR45` | Giao diện sáng/tối theo cài đặt hệ thống và đổi theo ngay, không cần tải lại. Không có nút chọn chủ đề thủ công | Must | F-PWA-05 |
+| `KM-003-FR45` | Giao diện sáng/tối theo cài đặt hệ thống và đổi theo ngay, không cần tải lại. Không có nút chọn chủ đề thủ công. **Bị thay bởi `KM-015-FR04`, `KM-015-FR05`:** có Cài đặt › Chủ đề và Giao diện (Hệ thống mặc định, Tối, Sáng); Hệ thống vẫn đổi theo ngay | Must | F-PWA-05 |
 | `KM-003-FR46` | Từ 900px trở lên hiện 3 cột. Dưới 900px xếp chồng từng màn, có nút quay lại trong app, làm được mọi chức năng của epic | Must | KM-003.md; intent §7 câu 4 |
 | `KM-003-FR47` | Không hiện nút hay màn nào của tính năng ngoài phạm vi: xoá item, thùng rác, yêu thích, tag, chọn vault, passkey, đăng nhập/đăng xuất, trạng thái đồng bộ, backup/import/export, đổi mật khẩu, chỉnh thời gian khoá | Must | intent §6 |
 
@@ -200,7 +200,7 @@ Các tiêu chí kiểm bằng test tự động hoặc bằng tay trên Chrome d
 | `KM-003-AC39` | *Given* field `url` là `https://a.example` *when* bấm mở *then* mở tab mới, `window.opener` ở tab đó là `null`; *given* `javascript:alert(1)` *then* không có nút mở, không chạy gì (FR42, NFR05) |
 | `KM-003-AC40` | *Given* các item đủ loại trạng thái gán env *when* bấm từng bộ lọc *then* đúng tập item; item chỉ trỏ tới env đã xoá nằm trong *Chưa gán*; vault trống hoặc bộ lọc rỗng có thông điệp trạng thái trống (FR43) |
 | `KM-003-AC41` | *Given* item "Mật khẩu VPN" có field `text` "đà nẵng" và field `secret` "zebra" *when* Cmd/Ctrl+K rồi gõ `mat khau` hoặc `da nang` *then* thấy item; *when* gõ `zebra` *then* không thấy (FR44) |
-| `KM-003-AC42` | *Given* app đang mở *when* đổi chế độ sáng/tối của hệ điều hành *then* giao diện đổi theo, không tải lại (FR45) |
+| `KM-003-AC42` | *Given* app đang mở *when* đổi chế độ sáng/tối của hệ điều hành *then* giao diện đổi theo, không tải lại (FR45). **Từ KM-015:** chỉ đúng khi Giao diện là Hệ thống; thay bởi `KM-015-AC05`, test ở `sweep.e2e.js` và `theme.e2e.js` |
 | `KM-003-AC43` | *Given* cửa sổ rộng 900px *then* có 3 cột; *given* rộng 899px và 360px *then* xếp chồng, làm trọn luồng 3.1 được, không cuộn ngang, vùng chạm ≥ 44×44 px (FR46, NFR09) |
 | `KM-003-AC44` | *Given* mọi màn của app *when* soi giao diện *then* không có nút hay màn nào trong danh sách FR47 (FR47) |
 | `KM-003-AC45` | *Given* app được phục vụ dưới đúng CSP ở 04, có bộ đếm vi phạm CSP *when* đi qua mọi luồng, gồm quét QR và tải file *then* 0 vi phạm (NFR01) |
@@ -209,7 +209,7 @@ Các tiêu chí kiểm bằng test tự động hoặc bằng tay trên Chrome d
 | `KM-003-AC48` | *Given* mỗi ô nhập nhận `<img src=x onerror=alert(1)>` *then* chuỗi hiện nguyên văn, không tạo phần tử, không chạy gì (NFR05) |
 | `KM-003-AC49` | *Given* Safari và Firefox desktop bản hiện hành *when* chạy test lõi và luồng chính *then* kết quả được ghi vào artifact của epic, kể cả lỗi (NFR07) |
 | `KM-003-AC50` | *Given* máy dev và Chrome *when* đo 5 lần *then* trung vị đạt các ngưỡng ở NFR08, hoặc có sửa đổi spec kèm lý do (NFR08) |
-| `KM-003-AC51` | *Given* chỉ dùng bàn phím *when* làm luồng 3.1 *then* làm trọn được, focus luôn nhìn thấy; đo tương phản đạt ≥ 4,5:1 ở cả hai chủ đề (NFR10) |
+| `KM-003-AC51` | *Given* chỉ dùng bàn phím *when* làm luồng 3.1 *then* làm trọn được, focus luôn nhìn thấy; đo tương phản đạt ≥ 4,5:1 ở cả hai chủ đề (NFR10). **Từ KM-015:** tương phản đo theo `KM-015-NFR01` (chữ trên kính đặt trên mọi điểm của cảnh nền, cả bề mặt đục), ở `test/theme-contrast.test.js`; ngưỡng không đổi |
 | `KM-003-AC52` | *Given* repo sau khi implement *when* chạy `npm test`, `npm run test:browser`, `npm run vectors` *then* xanh và vector không đổi; `dependencies` rỗng; mỗi thay đổi lõi có lý do ghi lại, và 09/03 đã cập nhật; mỗi FR chỉ ra được một test hoặc một mục kiểm tay (NFR06, NFR11, NFR12) |
 | `KM-003-AC53` | *Given* `KM-004.md`, `KM-006.md`, `KM-010.md` và dữ liệu do KM-003 lưu *when* verifier đọc lại lúc đóng epic *then* mỗi thứ các epic đó cần (dạng lưu, bộ khoá để đăng ký, trạng thái chưa đồng bộ, `record` để backup) đều chỉ ra được mà không phải định nghĩa lại (FR04, intent §5 Làm tiếp được) |
 

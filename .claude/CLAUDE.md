@@ -36,10 +36,15 @@ thư mục gốc mới ngoài cây đó.
 - `src/` là root của project Pages: `src/wrangler.toml`, `src/public/` (thứ được phục vụ, kể cả `_headers`),
   `src/functions/api/` (Pages Functions), `src/migrations/NNNN_<tên>.sql` (D1).
 - Mã client ở `src/public/js/`: lõi thuần ở `core/`, màn hình ở `ui/`, các lớp khác (`app.js`, `store.js`,
-  `session.js`, `sync.js`, `auth.js`, `remote.js`, `mirror.js`, `config.js`) ngay trong `js/`. Tệp gọi API tên
+  `session.js`, `sync.js`, `auth.js`, `remote.js`, `mirror.js`, `config.js`, `appearance.js`) ngay trong `js/`. Tệp gọi API tên
   `remote.js`, không phải `api.js`: test KM-004 AC11 cấm tên tệp chứa `api` trong app shell.
 - `test/<khu-vực>.test.js` — chỉ chứa file test. `testkit/` — helper, vector, runner trình duyệt.
   Cả hai nằm ngoài `src/` nên không bao giờ bị deploy.
+- Chủ đề giao diện (KM-015): một tệp `src/public/themes/<id>.css` chứa hai khối token
+  `[data-theme="<id>"][data-mode="dark|light"]`, cảnh nền vẽ vào các ô `#scene > i` chỉ bằng `var(--scene-*)`, và ảnh
+  xem trước `.theme-preview[data-for="<id>"]`; đăng ký bằng đúng một dòng `<link … data-theme-id data-theme-name>` trong
+  `index.html`. `styles.css` chỉ dùng token, không có màu cố định. Chủ đề mới phải qua `test/theme-contrast.test.js`.
+  Font tự host ở `src/public/fonts/`.
 - `envvault.html` (v1) và `design/` (prototype) chỉ để **tham chiếu**: không sửa, không import từ mã v2.
   KM-003 chép/viết lại phần cần dùng vào `src/public/`.
 
@@ -50,6 +55,8 @@ thư mục gốc mới ngoài cây đó.
 - **Không phụ thuộc bên thứ ba** ở runtime lẫn test: `dependencies` rỗng, chỉ dùng WebCrypto, API trình
   duyệt và module `node:*`. Ngoại lệ duy nhất: `wrangler` làm devDependency (từ KM-005).
 - Import bằng đường dẫn tương đối có đuôi `.js`; không dùng bare specifier (trừ `node:*` trong test/tooling).
+- Ngoại lệ duy nhất cho ES module ở client: `js/appearance-boot.js` là script cổ điển nạp trong `<head>`, vì phải đặt
+  chủ đề và chế độ trước khung hình đầu (KM-015 FR07). Không thêm script cổ điển nào khác.
 
 ### Phân lớp
 

@@ -59,15 +59,20 @@ if (variant) await page.eval(`document.documentElement.classList.add(${JSON.stri
 // A fresh account with 200 items, through the app's own modules (as test/e2e/perf.e2e.js does).
 const clickText = (t) => page.eval(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === ${JSON.stringify(t)}); b.click(); return true; })()`);
 const fillLabel = (label, v) => page.eval(`(() => { const el = [...document.querySelectorAll('input')].find((x) => x.getAttribute('aria-label') === ${JSON.stringify(label)} || x.labels?.[0]?.innerText.trim() === ${JSON.stringify(label)}); el.value = ${JSON.stringify(v)}; el.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
-if (await page.eval(`document.body.innerText.includes('Tạo tài khoản')`)) {
-  await fillLabel('Master password', PASSWORD);
-  await fillLabel('Nhập lại master password', PASSWORD);
-  await clickText('Tạo tài khoản');
-} else if (await page.eval(`document.body.innerText.includes('Mở khoá')`)) {
-  await fillLabel('Master password', PASSWORD);
-  await clickText('Mở khoá');
+// On a slow emulator the first screen can be drawn again after it was filled in, so try a few times.
+for (let tries = 0; ; tries++) {
+  if (await page.eval(`!!document.querySelector('[data-fk=lock]')`)) break;
+  if (tries === 3) throw new Error('could not reach the main screen');
+  if (await page.eval(`document.body.innerText.includes('Tạo tài khoản')`)) {
+    await fillLabel('Master password', PASSWORD);
+    await fillLabel('Nhập lại master password', PASSWORD);
+    await clickText('Tạo tài khoản');
+  } else if (await page.eval(`document.body.innerText.includes('Mở khoá')`)) {
+    await fillLabel('Master password', PASSWORD);
+    await clickText('Mở khoá');
+  }
+  await page.waitFor(`!!document.querySelector('[data-fk=lock]')`, { timeout: 20000, what: 'main screen' }).catch(() => {});
 }
-await page.waitFor(`!!document.querySelector('[data-fk=lock]')`, { timeout: 60000, what: 'main screen' });
 await page.eval(`(async () => {
   const c = await import('/js/core/crypto.js');
   const m = await import('/js/core/model.js');
