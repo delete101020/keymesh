@@ -270,6 +270,42 @@ export class Page {
     await new Promise((r) => setTimeout(r, 50));
   }
 
+  // KM-015 NFR03: the OS asking for less motion.
+  async reducedMotion(on) {
+    await this.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }] });
+    await new Promise((r) => setTimeout(r, 50));
+  }
+
+  // KM-015 AC22: what moves on the page right now. Animations come from document.getAnimations() (CSS
+  // animations and transitions, top layer and pseudo-elements included); `styled` lists elements whose
+  // computed style still asks for an animation or a transition, which getAnimations() misses when idle.
+  runningAnimations() {
+    return this.eval(`(() => {
+      const describe = (el) => el ? (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).join('.') : '')) : '?';
+      const running = document.getAnimations().filter((a) => a.playState === 'running').map((a) => {
+        const t = a.effect?.target;
+        const el = t?.element ?? t;
+        const inScene = !!(el && el.closest && el.closest('#scene'));
+        return { name: a.animationName ?? a.transitionProperty ?? 'animation', target: describe(el), pseudo: t?.pseudoElement ?? null, duration: a.effect?.getTiming().duration ?? 0, inScene };
+      });
+      const styled = [];
+      for (const el of document.querySelectorAll('*')) {
+        for (const pseudo of [null, '::before', '::after']) {
+          const s = getComputedStyle(el, pseudo);
+          const moving = (s.animationName && s.animationName !== 'none') || s.transitionDuration.split(',').some((d) => parseFloat(d) > 0);
+          if (moving) styled.push(describe(el) + (pseudo ?? ''));
+        }
+      }
+      return { running, styled };
+    })()`);
+  }
+
+  // KM-015 AC31: every request that left the app's origin (data: and blob: do not count).
+  offOrigin() {
+    const origin = new URL(this.app.url).origin;
+    return this.requests.filter((u) => /^https?:/.test(u) && new URL(u).origin !== origin);
+  }
+
   async shot(name) {
     if (!SHOTS) return;
     await mkdir(SHOTS, { recursive: true });
