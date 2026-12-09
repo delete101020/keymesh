@@ -2,6 +2,7 @@
 import { h, form, field } from './dom.js';
 import { icon } from './icons.js';
 import { loginMessage, openReplace, strengthMeter } from './account-dialogs.js';
+import { passwordField } from './reveal.js';
 
 const MIN_LENGTH = 12;
 
@@ -43,10 +44,10 @@ export function renderSetup(app) {
     h('h1', null, 'Tạo tài khoản'),
     h('p', { class: 'lead' }, 'Một master password mở toàn bộ dữ liệu của bạn.'),
     form({ class: 'stack' }, go,
-      field('Master password', first),
+      passwordField('Master password', first).el,
       strengthMeter(first),
       warn,
-      field('Nhập lại master password', second),
+      passwordField('Nhập lại master password', second).el,
       h('div', { class: 'callout warn' }, icon('warn'), h('div', { class: 'grow' },
         h('p', null, 'Không có cách khôi phục khi quên master password.'),
         h('p', null, 'Dữ liệu chỉ nằm trên trình duyệt này. Xoá dữ liệu trình duyệt là mất hết.'))),
@@ -79,7 +80,7 @@ export function renderLogin(app, back) {
   const el = card(
     h('h1', null, 'Đăng nhập'),
     h('p', { class: 'lead' }, 'Tải dữ liệu của tài khoản về máy này. Sau đó mở khoá không cần mạng.'),
-    form({ class: 'stack' }, go, field('Username', user), field('Master password', pw), error, submit),
+    form({ class: 'stack' }, go, field('Username', user), passwordField('Master password', pw).el, error, submit),
     h('div', { class: 'gate-alt' }, h('button', { class: 'link', on: { click: () => el.replaceWith(back()) } }, 'Quay lại')),
   );
   queueMicrotask(() => user.focus());
@@ -105,7 +106,7 @@ export function renderUnlock(app) {
     h('h1', null, 'Đã khoá'),
     h('p', { class: 'lead' }, 'Mở khoá diễn ra trên máy này, không cần mạng.'),
     who ? h('p', { class: 'hint' }, `Tài khoản: ${who}`) : null,
-    form({ class: 'stack' }, go, field('Master password', pw), error, submit),
+    form({ class: 'stack' }, go, passwordField('Master password', pw).el, error, submit),
     // FR09: works without this account's password, so a forgotten one does not lock the device out.
     h('div', { class: 'gate-alt' },
       h('button', { class: 'link', fk: 'to-login', on: { click: () => el.replaceWith(renderLogin(app, () => renderUnlock(app))) } }, who ? 'Đăng nhập tài khoản khác' : 'Đăng nhập')),

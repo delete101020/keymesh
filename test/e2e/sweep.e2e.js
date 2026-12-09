@@ -41,7 +41,8 @@ test('KM-003 AC51 NFR10 flow 3.1 by keyboard only, with focus always visible', a
   // 1. Setup: the first box already has focus.
   await page.waitFor(`document.activeElement?.type === 'password'`);
   await typeIn(PASSWORD);
-  await page.key('Tab');
+  // KM-015 FR11: the Hiện/Che button of the first box comes next in the tab order.
+  await page.tabTo('Nhập lại master password');
   await typeIn(PASSWORD);
   await enter();
   await page.waitFor(page.find('Khoá'));

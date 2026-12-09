@@ -1,6 +1,6 @@
 // App shell only: a fixed list cached at install, nothing cached at runtime, /api/* never touched.
 // What is not cached cannot leak. VERSION and SHELL are written by `npm run sw-version`; npm test fails if they are stale.
-const VERSION = '2a0fa59fc91966e6';
+const VERSION = '43fb4ffab5675cd5';
 const SHELL = [
   './',
   'fonts/InterVariable.woff2',
@@ -47,6 +47,7 @@ const SHELL = [
   'js/ui/nav.js',
   'js/ui/project-dialogs.js',
   'js/ui/qr-dialog.js',
+  'js/ui/reveal.js',
   'js/ui/settings-dialog.js',
   'js/ui/shell.js',
   'js/ui/sync-status.js',

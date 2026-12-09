@@ -2,6 +2,7 @@
 import { h, openDialog, form, field } from './dom.js';
 import { icon } from './icons.js';
 import { passwordStrength, STRENGTH_LABELS } from '../password-strength.js';
+import { passwordField } from './reveal.js';
 
 // The word typed to confirm losing data that is not on the server (plan decision 9).
 export const CONFIRM_WORD = 'XOÁ';
@@ -80,7 +81,7 @@ export function openRegister(app) {
     h('p', { class: 'hint' }, 'Dữ liệu đang có trên máy này được đưa lên server, đã mã hoá. Master password giữ nguyên.'),
     field('Username', username),
     field('Token đăng ký', token),
-    field('Master password hiện tại', pw),
+    passwordField('Master password hiện tại', pw).el,
     strengthMeter(pw, { weakNote: 'Mật khẩu này sẽ bảo vệ cả dữ liệu trên server, và hiện chưa có cách thay mật khẩu này sau khi đăng ký. Nên dùng ít nhất 14 ký tự.' }),
     error,
     after));
@@ -109,7 +110,7 @@ export function openLogin(app, { username = '' } = {}) {
     error.textContent = loginMessage(r);
     pw.select();
   };
-  d.setBody(form({ class: 'stack', id: 'login-form' }, go, field('Username', user), field('Master password', pw), error));
+  d.setBody(form({ class: 'stack', id: 'login-form' }, go, field('Username', user), passwordField('Master password', pw).el, error));
   submit.setAttribute('form', 'login-form');
   d.setFoot(h('button', { on: { click: d.close } }, 'Huỷ'), submit);
   (username ? pw : user).focus();
