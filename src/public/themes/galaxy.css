@@ -72,3 +72,6 @@
 @keyframes galaxy-drift{50%{translate:22px -16px;scale:1.04}}
 @keyframes galaxy-ring{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-11deg)}}
 @keyframes galaxy-meteor{0%{opacity:0;transform:rotate(160deg) translateX(0)}3%{opacity:.9}9%{opacity:0;transform:rotate(160deg) translateX(300px)}100%{opacity:0;transform:rotate(160deg) translateX(300px)}}
+
+/* Preview in Cài đặt › Chủ đề: drawn with fixed colours, since it shows this theme while another may be in use. */
+.theme-preview[data-for="galaxy"]{background:radial-gradient(circle at 78% 26%,#c9bfdc 0 5px,transparent 6px),radial-gradient(ellipse 60% 30% at 45% 58%,#f2cf9f 0,transparent 70%),radial-gradient(ellipse 70% 40% at 30% 70%,#4b2f86 0,transparent 70%),radial-gradient(ellipse 60% 35% at 70% 45%,#34507e 0,transparent 70%),linear-gradient(160deg,#030308 0%,#0a0918 100%)}

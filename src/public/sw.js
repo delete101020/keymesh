@@ -1,6 +1,6 @@
 // App shell only: a fixed list cached at install, nothing cached at runtime, /api/* never touched.
 // What is not cached cannot leak. VERSION and SHELL are written by `npm run sw-version`; npm test fails if they are stale.
-const VERSION = 'd7081153ce37522b';
+const VERSION = '2a0fa59fc91966e6';
 const SHELL = [
   './',
   'fonts/InterVariable.woff2',

@@ -85,7 +85,8 @@ test('KM-004 AC04 with no server: the app opens, a wrong password fails, the rig
   }
 });
 
-test('KM-004 AC05 a new version is announced, nothing reloads by itself; the button moves to it', async () => {
+test('KM-004 AC05 KM-015 AC06 a new version is announced, nothing reloads by itself; the button moves to it; Light stays', async () => {
+  await page.eval(`localStorage.setItem('keymesh.appearance', JSON.stringify({ theme: 'galaxy', mode: 'light' }))`);
   await page.eval(`window.__sameDocument = true`);
   assert.equal(await page.has('Tải lại'), false);
   await newVersion('VERSION-TWO');
@@ -100,6 +101,8 @@ test('KM-004 AC05 a new version is announced, nothing reloads by itself; the but
   assert.ok((await servedCss()).includes('VERSION-TWO'));
   assert.equal(await page.has('Tải lại'), false);
   assert.equal(await page.eval(`caches.keys().then((k) => k.length)`), 1, 'the old cache is gone');
+  assert.equal(await page.eval(`document.documentElement.dataset.mode`), 'light', 'KM-015 AC06: the mode survives the update');
+  await page.eval(`localStorage.removeItem('keymesh.appearance')`);
 });
 
 test('KM-004 AC05 unsaved edits ask first: Huỷ stays on the form, confirming reloads', async () => {

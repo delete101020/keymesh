@@ -202,6 +202,20 @@ input[type=range]{padding:0}
 .diff-add{background:var(--shared);color:var(--shared-text);padding:0 3px;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap;font-family:var(--mono)}
 .qr-view{width:100%;aspect-ratio:4/3;max-height:320px;border-radius:12px;background:var(--bg);object-fit:cover}
 
+/* KM-015: Cài đặt › Chủ đề, Giao diện */
+.dlg-b>h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-top:6px}
+.theme-choices{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.theme-choice{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;border:1px solid var(--glass-line);background:var(--sub);cursor:pointer;min-height:var(--tap)}
+.theme-choice.on{background:var(--sel);box-shadow:inset 0 1px 0 var(--hi)}
+.theme-preview{width:72px;height:44px;border-radius:12px;flex:none;border:1px solid var(--glass-line)}
+.theme-name{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}
+.theme-on{font-size:12.5px;font-weight:600;flex:none}
+fieldset.mode-choices{margin:0;min-width:0}
+.mode-choice{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:7px 16px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-weight:600;min-height:36px}
+.mode-choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.mode-choice:has(input:checked){background:var(--sel);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--hi)}
+.mode-choice:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:1px}
+
 /* Toast: text only, so a tap goes through to what is under it */
 #toast{pointer-events:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:30;box-shadow:0 8px 24px var(--sh);max-width:calc(100vw - 32px)}
 #toast.warn{background:linear-gradient(var(--warn-bg),var(--warn-bg)),var(--surface-solid);color:var(--warn);border:1px solid var(--warn)}
@@ -267,6 +281,7 @@ body[data-shield] #shield{display:block;position:fixed;inset:0;background:var(--
   .dlg-h{padding-top:calc(14px + env(safe-area-inset-top))}
   .dlg-f{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .seg{justify-self:stretch}
+  .mode-choice{flex:1;min-height:var(--tap)}
 }
 
 /* KM-006: account screens */
@@ -288,6 +303,9 @@ button.link{border:0;background:none;color:var(--accent);padding:0 6px;min-heigh
 .tone-red .sync-sym,.syncdot.tone-red,.sync-now-line.tone-red,.syncbar.tone-red{color:var(--danger)}
 .tone-blue .sync-sym,.syncdot.tone-blue,.sync-now-line.tone-blue{color:var(--info)}
 .tone-gray .sync-sym,.syncdot.tone-gray{color:var(--muted)}
+/* KM-015 FR18: the one moving thing outside the scene, the symbol while syncing. */
+.syncbar.tone-blue .sync-sym,.syncdot.tone-blue .dot{display:inline-block;animation:sync-spin 1.2s linear infinite}
+@keyframes sync-spin{to{transform:rotate(360deg)}}
 .sync-large{color:var(--warn)}
 .syncdot-slot{display:none}
 button.syncdot{width:var(--tap);height:var(--tap)}
