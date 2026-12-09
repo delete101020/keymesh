@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | Branch | `feat/KM-015-galaxy-ui` |
-| PR | PR_LINK |
+| PR | Chưa mở: máy không có `gh`. Mở từ trang compare của GitHub cho nhánh `feat/KM-015-galaxy-ui` (mô tả PR soạn sẵn trong lần giao việc này) |
 
 ## 2. Progress
 
