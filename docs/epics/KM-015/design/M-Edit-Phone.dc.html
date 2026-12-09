@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>KeyMesh M Ngân hà phone — sửa item</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;margin:0;padding:0;background:none}
+input::placeholder{color:var(--muted);opacity:1}
+.dark{--s0:#030308;--g1:#0a0918;--n1:#4b2f86;--n2:#87406a;--n3:#34507e;--core:#f2cf9f;--lane:rgba(3,3,8,.75);--st:rgba(255,255,255,.9);--st2:#fff4e2;--glow:rgba(190,180,255,.35);--dust:rgba(255,240,230,.55);--grid:transparent;--pl1:#c9bfdc;--pl2:#6b5d8e;--pl3:#1a1530;--plsh:rgba(0,0,0,.65);--ring:rgba(225,215,240,.6);--meteor:#ffffff;--scrim:rgba(3,3,8,.78);--gl:linear-gradient(rgba(255,255,255,.02),rgba(255,255,255,.02)),rgba(7,6,15,.8);--gb:rgba(214,216,236,.34);--hi:rgba(255,255,255,.4);--sh:rgba(0,0,0,.55);--sel:rgba(255,255,255,.08);--sub:rgba(255,255,255,.05);--line:rgba(220,220,240,.14);--pill:rgba(5,4,12,.78);--text:#ffffff;--muted:#d8d5e8;--accent:#e9e7f3;--on:#110f1d;--dev:#cdb8ff;--uat:#a9c6ff;--staging:#ffd08a;--prod:#ff9fb2}
+.light{--s0:#f8f6fb;--g1:#e2daf1;--n1:#cdb9ee;--n2:#f0c7da;--n3:#bfd0ec;--core:#fff1db;--lane:rgba(255,255,255,.55);--st:rgba(36,30,80,.5);--st2:#241e4c;--glow:rgba(70,50,150,.16);--dust:rgba(60,46,120,.35);--grid:rgba(60,46,120,.07);--pl1:#f2eefa;--pl2:#c3b6e2;--pl3:#8c7cbd;--plsh:rgba(60,40,120,.25);--ring:rgba(50,40,110,.45);--meteor:rgba(50,40,110,.6);--scrim:rgba(248,246,251,.8);--gl:rgba(252,250,255,.76);--gb:rgba(255,255,255,.9);--hi:#ffffff;--sh:rgba(70,52,140,.16);--sel:rgba(255,255,255,.62);--sub:rgba(255,255,255,.5);--line:rgba(30,24,70,.12);--pill:rgba(255,255,255,.9);--text:#15122e;--muted:#3b365e;--accent:#3a2d8c;--on:#ffffff;--dev:#5b30b8;--uat:#1f4c9c;--staging:#7f4c00;--prod:#a6223f}
+.glass{background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid var(--gb);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px var(--sh)}
+@keyframes twinkle{50%{opacity:.3}}
+@keyframes nebula{50%{transform:translate(14px,-10px) scale(1.04)}}
+@keyframes ringtilt{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-11deg)}}
+@keyframes meteor{0%{opacity:0;transform:rotate(160deg) translateX(0)}3%{opacity:.9}9%{opacity:0;transform:rotate(160deg) translateX(100px)}100%{opacity:0;transform:rotate(160deg) translateX(100px)}}
+input,select,textarea{font:inherit;color:inherit;margin:0}
+textarea::placeholder{color:var(--muted);opacity:1}
+select option{background:var(--s0);color:var(--text)}
+.dark input,.dark select,.dark textarea{color-scheme:dark}
+.light input,.light select,.light textarea{color-scheme:light}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="{{theme}}" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; background: var(--s0); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.4">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 60% at 30% 105%, var(--g1) 0%, transparent 65%), linear-gradient(180deg, var(--s0) 0%, var(--s0) 40%, var(--g1) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 86% 4%, transparent 0 279px, var(--grid) 280px 281px, transparent 282px), radial-gradient(circle at 86% 4%, transparent 0 479px, var(--grid) 480px 481px, transparent 482px), linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 64px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 64px 100%"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 13px 21px, var(--st) 0 0.7px, transparent 1.3px), radial-gradient(circle at 58px 9px, var(--st) 0 0.6px, transparent 1.2px), radial-gradient(circle at 37px 66px, var(--st) 0 0.7px, transparent 1.3px), radial-gradient(circle at 84px 47px, var(--st) 0 0.5px, transparent 1.1px); background-size: 97px 89px, 113px 101px, 89px 79px, 127px 109px; opacity: .7"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 41px 63px, var(--st) 0 1.1px, transparent 1.9px), radial-gradient(circle at 139px 18px, var(--st) 0 1px, transparent 1.8px), radial-gradient(circle at 96px 141px, var(--st) 0 1.2px, transparent 2px), radial-gradient(circle at 177px 102px, var(--st) 0 1px, transparent 1.8px); background-size: 173px 157px, 211px 229px, 193px 167px, 239px 199px; animation: twinkle 6s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 40px 120px, var(--st2) 0 1.4px, var(--glow) 2px, transparent 4.5px), radial-gradient(circle at 210px 34px, var(--st2) 0 1.5px, var(--glow) 2.2px, transparent 5px), radial-gradient(circle at 150px 240px, var(--st2) 0 1.3px, var(--glow) 2px, transparent 4.5px); background-size: 263px 281px, 331px 307px, 293px 313px; animation: twinkle 9s ease-in-out -3s infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; left: -305px; top: 275px; width: 1000px; height: 300px; transform: rotate(-55deg)">
+<div aria-hidden="true" style="position: absolute; left: 8%; top: 18%; width: 46%; height: 64%; border-radius: 50%; background: var(--n1); opacity: .75; filter: blur(38px); animation: nebula 70s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 52%; top: 22%; width: 42%; height: 58%; border-radius: 50%; background: var(--n3); opacity: .7; filter: blur(40px); animation: nebula 84s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; left: 32%; top: 14%; width: 34%; height: 62%; border-radius: 50%; background: var(--n2); opacity: .65; filter: blur(34px); animation: nebula 62s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 41%; top: 30%; width: 18%; height: 40%; border-radius: 50%; background: radial-gradient(closest-side, var(--core), transparent); opacity: .8; filter: blur(14px); animation: nebula 50s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; left: 18%; top: 45%; width: 64%; height: 9%; border-radius: 50%; background: var(--lane); filter: blur(10px); transform: rotate(2deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: 6%; top: 20%; width: 88%; height: 60%; background-image: radial-gradient(circle at 5px 7px, var(--dust) 0 0.6px, transparent 1.1px), radial-gradient(circle at 19px 3px, var(--dust) 0 0.5px, transparent 1px), radial-gradient(circle at 11px 17px, var(--dust) 0 0.7px, transparent 1.2px); background-size: 23px 19px, 31px 29px, 17px 23px; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent); mask-image: radial-gradient(closest-side, #000 30%, transparent)"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 220px; background: linear-gradient(180deg, var(--scrim) 0%, var(--scrim) 60%, transparent 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 430px; top: -10px; width: 110px; height: 1.5px; border-radius: 1px; background: linear-gradient(90deg, transparent, var(--meteor)); transform-origin: 0 50%; opacity: 0; animation: meteor 13s linear 4s infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 244px; top: 676px; width: 120px; height: 72px">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 22px; width: 120px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--ring); box-shadow: 0 0 6px var(--glow); transform: rotate(-16deg); animation: ringtilt 40s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 37px; top: 13px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, var(--pl1) 0%, var(--pl2) 48%, var(--pl3) 100%); box-shadow: inset -9px -7px 14px var(--plsh)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 22px; width: 120px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--ring); clip-path: inset(50% 0 0 0); transform: rotate(-16deg); animation: ringtilt 40s ease-in-out infinite"></div>
+</div>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{true}}">
+<section class="glass" data-km-form="phone" role="dialog" aria-modal="true" aria-labelledby="kmp-h" style="position: absolute; left: 8px; right: 8px; top: 14px; bottom: 0; z-index: 1; overflow: hidden; box-sizing: border-box; border-radius: 30px 30px 0 0; border-bottom: 0; display: flex; flex-direction: column">
+<span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 12px), linear-gradient(315deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 30%)"></span>
+<span aria-hidden="true" style="position: relative; flex: none; align-self: center; width: 40px; height: 5px; margin-top: 8px; border-radius: 3px; background: var(--muted); opacity: .6"></span>
+<div style="position: relative; flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px 10px; border-bottom: 1px solid var(--line)">
+<button onClick="{{cancel}}" style="flex: none; min-width: 72px; height: 44px; padding: 0 16px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); font-size: 16px; font-weight: 600">Huỷ</button>
+<div style="flex: 1; min-width: 0; text-align: center; line-height: 1.2">
+<h1 id="kmp-h" style="margin: 0; font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{heading}}</h1>
+<div style="margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">{{eyebrow}}</div>
+</div>
+<button onClick="{{save}}" style="flex: none; min-width: 72px; height: 44px; padding: 0 20px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 52%), var(--accent); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 6px 18px var(--sh); font-size: 16px; font-weight: 700">Lưu</button>
+</div>
+<sc-if value="{{hasStatus}}" hint-placeholder-val="{{false}}"><div style="position: relative; flex: none; padding: 8px 18px; border-bottom: 1px solid var(--line); background: var(--sub); font-size: 13.5px; color: var(--text); line-height: 1.35">{{status}}</div></sc-if>
+<div role="status" aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{status}}</div>
+<div style="position: relative; flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px 14px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="flex: none">
+<label for="kmp-title" style="display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Tiêu đề</label>
+<input id="kmp-title" data-bind="title" value="{{draft.title}}" autocomplete="off" placeholder="Ví dụ: Partner X portal" aria-invalid="{{titleInvalid}}" aria-describedby="{{titleDesc}}" style="width: 100%; height: 52px; box-sizing: border-box; padding: 0 18px; border-radius: 26px; background: var(--sub); border: {{titleBd}}; box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 18px; font-weight: 600">
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><div id="kmp-title-err" role="alert" style="margin-top: 8px; display: flex; align-items: center; gap: 6px; color: var(--prod); font-size: 14px; font-weight: 600">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17.5v.01"></path></svg>Tiêu đề không được trống.</div></sc-if>
+</div>
+<section aria-labelledby="kmp-fields-h" style="flex: none; display: flex; flex-direction: column; gap: 10px">
+<h2 id="kmp-fields-h" style="margin: 0; font-size: 16px; font-weight: 700">Field</h2>
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="3">
+<div role="group" aria-label="{{f.groupLabel}}" style="flex: none; padding: 12px 12px 10px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-end; gap: 8px">
+<div style="flex: 1; min-width: 0">
+<label for="{{f.lid}}" style="display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Tên field</label>
+<input id="{{f.lid}}" data-bind="{{f.bLabel}}" value="{{f.k}}" autocomplete="off" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 16px; font-weight: 600">
+</div>
+<div style="flex: none; width: 128px">
+<label for="{{f.kid}}" style="display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Kiểu</label>
+<select id="{{f.kid}}" data-bind="{{f.bKind}}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 8px 0 12px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 16px"><option value="{{f.kindOpts.o0.k}}">{{f.kindOpts.o0.l}}</option><option value="{{f.kindOpts.o1.k}}">{{f.kindOpts.o1.l}}</option><option value="{{f.kindOpts.o2.k}}">{{f.kindOpts.o2.l}}</option><option value="{{f.kindOpts.o3.k}}">{{f.kindOpts.o3.l}}</option><option value="{{f.kindOpts.o4.k}}">{{f.kindOpts.o4.l}}</option><option value="{{f.kindOpts.o5.k}}">{{f.kindOpts.o5.l}}</option></select>
+</div>
+</div>
+<div>
+<label for="{{f.vid}}" style="display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Giá trị</label>
+<div style="display: flex; align-items: flex-start; gap: 8px">
+<sc-if value="{{f.single}}" hint-placeholder-val="{{true}}"><input id="{{f.vid}}" data-bind="{{f.bValue}}" type="{{f.itype}}" value="{{f.v}}" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-family: {{f.font}}; font-size: 16px"></sc-if>
+<sc-if value="{{f.multi}}" hint-placeholder-val="{{false}}"><textarea id="{{f.vid}}" data-bind="{{f.bValue}}" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 10px 14px; border-radius: 20px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-family: ui-monospace, monospace; font-size: 16px; line-height: 1.4; resize: none; -webkit-text-security: {{f.mask}}">{{f.v}}</textarea></sc-if>
+<sc-if value="{{f.maskable}}" hint-placeholder-val="{{false}}"><button onClick="{{f.toggle}}" aria-label="{{f.eyeLabel}}" aria-pressed="{{f.eyePressed}}" style="flex: none; min-width: 62px; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); font-size: 14px; font-weight: 600">{{f.eye}}</button></sc-if>
+<button onClick="{{f.copy}}" aria-label="{{f.copyLabel}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); display: flex; align-items: center; justify-content: center">
+<sc-if value="{{f.notCopied}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></sc-if>
+<sc-if value="{{f.copied}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+</button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<sc-if value="{{f.gen}}" hint-placeholder-val="{{false}}"><button onClick="{{f.generate}}" aria-label="{{f.genLabel}}" style="flex: none; height: 44px; padding: 0 14px 0 11px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"></rect><circle cx="9" cy="9" r="1.3" fill="currentColor"></circle><circle cx="15" cy="9" r="1.3" fill="currentColor"></circle><circle cx="9" cy="15" r="1.3" fill="currentColor"></circle><circle cx="15" cy="15" r="1.3" fill="currentColor"></circle></svg>Sinh</button></sc-if>
+<span style="flex: 1"></span>
+<button onClick="{{f.up}}" aria-label="{{f.upLabel}}" aria-disabled="{{f.upDis}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); opacity: {{f.upOp}}; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button>
+<button onClick="{{f.down}}" aria-label="{{f.downLabel}}" aria-disabled="{{f.downDis}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); opacity: {{f.downOp}}; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button onClick="{{f.remove}}" aria-label="{{f.rmLabel}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noFields}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; color: var(--muted)">Item này chưa có field nào.</div></sc-if>
+<div style="display: flex; align-items: flex-end; gap: 8px">
+<div style="flex: 1; min-width: 0">
+<label for="kmp-newkind" style="display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Kiểu field mới</label>
+<select id="kmp-newkind" data-bind="newKind" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 10px 0 14px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 16px"><option value="{{newKindOpts.o0.k}}">{{newKindOpts.o0.l}}</option><option value="{{newKindOpts.o1.k}}">{{newKindOpts.o1.l}}</option><option value="{{newKindOpts.o2.k}}">{{newKindOpts.o2.l}}</option><option value="{{newKindOpts.o3.k}}">{{newKindOpts.o3.l}}</option><option value="{{newKindOpts.o4.k}}">{{newKindOpts.o4.l}}</option><option value="{{newKindOpts.o5.k}}">{{newKindOpts.o5.l}}</option></select>
+</div>
+<button onClick="{{addField}}" style="flex: none; height: 48px; padding: 0 16px 0 12px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Thêm field</button>
+</div>
+</section>
+<fieldset style="flex: none; margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0; margin-bottom: 4px; font-size: 16px; font-weight: 700">Gán vào env</legend>
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="2">
+<div role="group" aria-label="{{p.p}}" style="margin-top: 8px">
+<div style="margin-bottom: 6px; font-size: 14px; font-weight: 600">{{p.p}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{p.envs}}" as="e" hint-placeholder-count="4"><button onClick="{{e.pick}}" aria-pressed="{{e.pressed}}" aria-label="{{e.aria}}" style="height: 44px; padding: 0 16px 0 {{e.pl}}; border-radius: 22px; background: var(--pill); border: 1px solid {{e.bd}}; box-shadow: {{e.ring}}; color: {{e.c}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px"><sc-if value="{{e.on}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{e.e}}</button></sc-for></div>
+</div>
+</sc-for>
+<sc-if value="{{noScope}}" hint-placeholder-val="{{false}}"><div style="margin-top: 8px; font-size: 14px; color: var(--muted)">Chưa chọn env nào. Item sẽ nằm ở Chưa gán; gán sau cũng được.</div></sc-if>
+</fieldset>
+<div style="flex: none; display: flex; align-items: flex-end; gap: 8px">
+<div style="flex: 1; min-width: 0">
+<label for="kmp-exp" style="display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Ngày hết hạn</label>
+<input id="kmp-exp" type="date" data-bind="expires" value="{{draft.expires}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 16px">
+</div>
+<button onClick="{{clearExp}}" style="flex: none; height: 48px; padding: 0 16px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); font-size: 15px; font-weight: 600">Bỏ hạn</button>
+</div>
+<div style="flex: none">
+<label for="kmp-note" style="display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Ghi chú</label>
+<textarea id="kmp-note" data-bind="note" rows="3" style="width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font-size: 16px; line-height: 1.45; resize: none">{{draft.note}}</textarea>
+</div>
+<sc-if value="{{canDelete}}" hint-placeholder-val="{{true}}">
+<div style="flex: none; margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--line)">
+<sc-if value="{{askOpen}}" hint-placeholder-val="{{true}}">
+<div style="font-size: 14px; color: var(--muted)">Chuyển vào Thùng rác, khôi phục được trong 30 ngày.</div>
+<button onClick="{{askDelete}}" style="margin-top: 10px; width: 100%; height: 48px; border-radius: 24px; background: var(--sub); border: 1px solid var(--prod); color: var(--prod); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg>Xoá item</button>
+</sc-if>
+<sc-if value="{{confirming}}" hint-placeholder-val="{{false}}">
+<div class="glass" role="alertdialog" aria-labelledby="kmp-del-t" aria-describedby="kmp-del-d" style="padding: 16px; border-radius: 24px; border-color: var(--prod)">
+<div id="kmp-del-t" style="font-size: 17px; font-weight: 700; overflow-wrap: anywhere">Xoá “{{delTitle}}”?</div>
+<div id="kmp-del-d" style="margin-top: 4px; font-size: 14px; color: var(--muted)">Item chuyển vào Thùng rác trên mọi thiết bị đã đồng bộ. Khôi phục được trong 30 ngày, sau đó bị xoá vĩnh viễn.</div>
+<div style="margin-top: 14px; display: flex; gap: 8px">
+<button onClick="{{cancelDelete}}" style="flex: 1; height: 48px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); font-size: 16px; font-weight: 600">Huỷ</button>
+<button onClick="{{doDelete}}" style="flex: 1; height: 48px; border-radius: 24px; background: var(--prod); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px var(--sh); font-size: 16px; font-weight: 700">Xoá item</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{isClosed}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 16px; right: 16px; top: 250px; z-index: 1">
+<div class="glass" role="status" style="position: relative; overflow: hidden; padding: 22px 20px 20px; border-radius: 30px; display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 12px)"></span>
+<div style="position: relative; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">{{closedTitle}}</div>
+<div style="position: relative; font-size: 15px; color: var(--muted); overflow-wrap: anywhere">{{closedMsg}}</div>
+<div style="position: relative; margin-top: 6px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{canRestore}}" hint-placeholder-val="{{false}}"><button onClick="{{restore}}" style="width: 100%; height: 48px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); font-size: 16px; font-weight: 600">Khôi phục</button></sc-if>
+<sc-if value="{{canReopen}}" hint-placeholder-val="{{true}}"><button onClick="{{reopen}}" style="width: 100%; height: 48px; border-radius: 24px; background: var(--sub); border: 1px solid var(--gb); font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{reopenLabel}}</button></sc-if>
+<button onClick="{{addNew}}" style="width: 100%; height: 48px; border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 52%), var(--accent); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 8px 24px var(--sh); font-size: 16px; font-weight: 700">Thêm item</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+data() {
+const E = (p, e) => ({ p, e, c: 'var(--' + e + ')' });
+return [
+{ id: 'px', type: 'login', title: 'Partner X portal', upd: '2 ngày trước', envs: [E('Payment GW', 'uat'), E('Payment GW', 'staging'), E('CRM', 'uat')], note: 'Đối tác đổi mật khẩu mỗi quý. Liên hệ: ops@partnerx.example', expires: '', fields: [{ k: 'Username', v: 'acme_uat', kind: 'text' }, { k: 'Password', v: 'demo-pass-KHONG-THAT', secret: true, kind: 'secret' }, { k: 'URL', v: 'https://portal.partnerx.example/login', kind: 'url' }] },
+{ id: 'st', type: 'api_key', title: 'Stripe test key', upd: '3 tuần trước', envs: [E('Payment GW', 'dev'), E('Payment GW', 'uat')], note: 'Hết hạn 08/11/2026.', expires: '2026-11-08', fields: [{ k: 'Publishable', v: 'pk_test_DEMO…a9Q', kind: 'text' }, { k: 'Secret key', v: 'sk_test_DEMO_khong_phai_key_that', secret: true, kind: 'secret' }] },
+{ id: 'pg', type: 'login', title: 'Postgres prod (read-only)', upd: 'hôm nay', envs: [E('Payment GW', 'prod')], note: 'Chỉ đọc, dùng cho báo cáo.', expires: '', fields: [{ k: 'Host', v: 'pg-prod.internal:5432', kind: 'text' }, { k: 'Username', v: 'ro_report', kind: 'text' }, { k: 'Password', v: 'demo-pg-KHONG-THAT', secret: true, kind: 'secret' }] },
+{ id: 'vp', type: 'vpn', title: 'VPN Partner X', upd: '1 tuần trước', envs: [E('Payment GW', 'uat'), E('Payment GW', 'staging')], note: 'Import file .ovpn vào OpenVPN Connect.', expires: '', fields: [{ k: 'Server', v: 'vpn.partnerx.example:1194', kind: 'text' }, { k: 'Username', v: 'acme_uat', kind: 'text' }, { k: 'Password', v: 'demo-vpn-KHONG-THAT', secret: true, kind: 'secret' }] },
+{ id: 'jk', type: 'token', title: 'Jenkins deploy token', upd: '5 ngày trước', envs: [E('CRM', 'dev'), E('CRM', 'uat'), E('CRM', 'prod')], note: 'Dùng cho pipeline deploy CRM.', expires: '', fields: [{ k: 'Token', v: 'demo-token-0000-0000-0000', secret: true, kind: 'secret' }] },
+{ id: 'bs', type: 'ssh', title: 'Bastion CRM', upd: '2 tháng trước', envs: [E('CRM', 'prod')], note: 'Vào qua VPN nội bộ trước.', expires: '', fields: [{ k: 'Host', v: 'bastion.crm.example', kind: 'text' }, { k: 'Private key', v: '-----BEGIN DEMO KEY (GIẢ)-----\nKHONG-PHAI-KHOA-THAT\n-----END DEMO KEY-----', secret: true, kind: 'secret-multi' }] }
+];
+}
+kinds() {
+return [{ k: 'text', l: 'Văn bản' }, { k: 'secret', l: 'Bí mật' }, { k: 'url', l: 'URL' }, { k: 'multi', l: 'Nhiều dòng' }, { k: 'secret-multi', l: 'Bí mật nhiều dòng' }, { k: 'otp', l: 'Mã OTP (2FA)' }];
+}
+projects() {
+return [{ p: 'Payment GW', envs: ['dev', 'uat', 'staging', 'prod'] }, { p: 'CRM', envs: ['dev', 'uat', 'prod'] }];
+}
+draftOf(it) {
+if (!it) return { mode: 'add', id: null, type: 'login', title: '', fields: [{ key: 'a1', k: 'Username', kind: 'text', v: '' }, { key: 'a2', k: 'Password', kind: 'secret', v: '' }, { key: 'a3', k: 'URL', kind: 'url', v: '' }], scopes: [], expires: '', note: '', newKind: 'text' };
+return { mode: 'edit', id: it.id, type: it.type, title: it.title, fields: it.fields.map((f, i) => ({ key: it.id + i, k: f.k, kind: f.kind, v: f.v })), scopes: it.envs.map((x) => x.p + '/' + x.e), expires: it.expires, note: it.note, newKind: 'text' };
+}
+collect(e, d) {
+const out = { ...d, fields: d.fields.map((f) => ({ ...f })) };
+let root = null;
+try { root = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('[data-km-form]') : null; } catch (x) { root = null; }
+if (!root) return out;
+root.querySelectorAll('[data-bind]').forEach((el) => {
+const parts = el.getAttribute('data-bind').split(':');
+const what = parts[0];
+if (what === 'title' || what === 'note' || what === 'expires' || what === 'newKind') out[what] = el.value;
+const f = out.fields.find((x) => x.key === parts[1]);
+if (f && what === 'label') f.k = el.value;
+if (f && what === 'kind') f.kind = el.value;
+if (f && what === 'value') f.v = el.value;
+});
+return out;
+}
+renderVals() {
+const s = this.state || {};
+const dark = this.props.dark ?? true;
+const TYPES = { login: 'Login', api_key: 'API key', token: 'Token', ssh: 'SSH', db: 'Database', server: 'Server', vpn: 'VPN', doc: 'Doc', note: 'Note' };
+const KINDS = this.kinds();
+const SECRET = ['secret', 'secret-multi', 'otp'];
+const MULTI = ['multi', 'secret-multi'];
+const gone = s.gone || [];
+const sel = s.sel || 'px';
+const live = this.data().filter((it) => gone.indexOf(it.id) < 0);
+const trashed = gone.indexOf(sel) >= 0;
+const curRaw = live.find((i) => i.id === sel) || null;
+const draft = s.draft || this.draftOf(curRaw);
+const adding = draft.mode === 'add';
+const show = s.show || {};
+const fresh = { show: {}, err: false, confirm: false, status: '', copied: null };
+const act = (fn) => (e) => fn(this.collect(e, draft));
+const firstOf = (k) => { const o = {}; [KINDS.find((x) => x.k === k) || KINDS[0]].concat(KINDS.filter((x) => x.k !== k)).forEach((x, i) => { o["o" + i] = x; }); return o; };
+const n = draft.fields.length;
+const fields = draft.fields.map((f, i) => {
+const name = f.k || 'Field ' + (i + 1);
+const maskable = SECRET.indexOf(f.kind) >= 0;
+const multi = MULTI.indexOf(f.kind) >= 0;
+const shown = !maskable || !!show[f.key];
+const move = (delta) => act((d) => {
+const j = d.fields.findIndex((x) => x.key === f.key);
+const t = j + delta;
+if (j < 0 || t < 0 || t >= d.fields.length) return this.setState({ draft: d });
+const arr = d.fields.slice();
+const moved = arr.splice(j, 1)[0];
+arr.splice(t, 0, moved);
+return this.setState({ draft: { ...d, fields: arr } });
+});
+return {
+key: f.key, k: f.k, v: f.v, single: !multi, multi, maskable, gen: f.kind === 'secret',
+lid: 'kmp-l-' + f.key, kid: 'kmp-k-' + f.key, vid: 'kmp-v-' + f.key,
+bLabel: 'label:' + f.key, bKind: 'kind:' + f.key, bValue: 'value:' + f.key,
+valueLabel: 'Giá trị',
+itype: shown ? 'text' : 'password', mask: shown ? 'none' : 'disc', font: maskable ? 'ui-monospace, monospace' : 'inherit',
+kindOpts: firstOf(f.kind),
+eye: shown ? 'Che' : 'Hiện', eyeLabel: (shown ? 'Che ' : 'Hiện ') + name, eyePressed: shown && maskable ? 'true' : 'false',
+copied: s.copied === f.key, notCopied: s.copied !== f.key, copyLabel: 'Copy ' + name,
+genLabel: 'Sinh mật khẩu cho ' + name,
+groupLabel: 'Field ' + (i + 1) + ': ' + name,
+upLabel: 'Đưa ' + name + ' lên', downLabel: 'Đưa ' + name + ' xuống', rmLabel: 'Xoá field ' + name,
+upDis: i === 0 ? 'true' : 'false', downDis: i === n - 1 ? 'true' : 'false', upOp: i === 0 ? '.45' : '1', downOp: i === n - 1 ? '.45' : '1',
+up: move(-1), down: move(1),
+remove: act((d) => this.setState({ draft: { ...d, fields: d.fields.filter((x) => x.key !== f.key) }, copied: null, status: 'Đã bỏ field ' + name + '. Bấm Lưu để giữ thay đổi.' })),
+toggle: act((d) => this.setState({ draft: d, show: { ...show, [f.key]: !show[f.key] } })),
+generate: act((d) => {
+const r = () => Math.random().toString(36).slice(2, 8);
+const fields2 = d.fields.map((x) => (x.key === f.key ? { ...x, v: 'demo-' + r() + '-' + r() } : x));
+this.setState({ draft: { ...d, fields: fields2 }, status: 'Đã sinh giá trị mẫu cho ' + name + '.' });
+}),
+copy: act((d) => {
+const fd = d.fields.find((x) => x.key === f.key);
+const val = fd ? fd.v : f.v;
+try { if (val && navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {}); } catch (x) { /* mock: clipboard may be unavailable */ }
+const prod = d.scopes.some((sc) => /\/prod$/.test(sc));
+const msg = !val ? 'Field trống, không có gì để copy.' : prod ? 'Đã copy giá trị của env prod. Sẽ xoá khỏi clipboard sau 30 giây nếu trình duyệt cho phép.' : 'Đã copy. Sẽ xoá khỏi clipboard sau 30 giây nếu trình duyệt cho phép.';
+this.setState({ draft: d, copied: val ? f.key : null, status: msg });
+})
+};
+});
+const projects = this.projects().map((p) => ({
+p: p.p,
+envs: p.envs.map((e) => {
+const id = p.p + '/' + e;
+const on = draft.scopes.indexOf(id) >= 0;
+return { e, on, c: 'var(--' + e + ')', pressed: on ? 'true' : 'false', aria: p.p + ' / ' + e, pl: on ? '10px' : '14px', bd: on ? 'var(--' + e + ')' : 'var(--gb)', ring: on ? 'inset 0 0 0 1px var(--' + e + ')' : 'none', pick: act((d) => {
+const has = d.scopes.indexOf(id) >= 0;
+this.setState({ draft: { ...d, scopes: has ? d.scopes.filter((x) => x !== id) : d.scopes.concat([id]) } });
+}) };
+})
+}));
+const trashedRaw = this.data().find((i) => i.id === sel);
+const closed = s.closed || (trashed && !s.draft ? 'deleted' : null);
+const CLOSED = {
+cancel: ['Đã đóng', 'Không có gì được lưu.'],
+saved: ['Đã lưu', '“' + (s.last || '') + '” đã được lưu trên máy này và sẽ đồng bộ sang các thiết bị khác.'],
+deleted: ['Đã chuyển vào Thùng rác', '“' + (trashedRaw ? trashedRaw.title : '') + '” không còn trong danh sách. Khôi phục được trong 30 ngày.']
+};
+const shut = CLOSED[closed] || CLOSED.cancel;
+return {
+theme: dark ? 'dark' : 'light',
+isOpen: !closed, isClosed: !!closed, closedTitle: shut[0], closedMsg: shut[1],
+canRestore: trashed, canReopen: !trashed, reopenLabel: 'Sửa “' + (trashedRaw ? trashedRaw.title : '') + '”',
+eyebrow: (adding ? 'Item mới' : 'Sửa') + ' · ' + TYPES[draft.type], heading: adding ? 'Thêm item' : 'Sửa item',
+draft, fields, noFields: n === 0, projects, noScope: draft.scopes.length === 0, newKindOpts: firstOf(draft.newKind),
+err: !!s.err, titleInvalid: s.err ? 'true' : 'false', titleDesc: s.err ? 'kmp-title-err' : '', titleBd: s.err ? '2px solid var(--prod)' : '1px solid var(--gb)',
+status: s.status || '', hasStatus: !!s.status,
+canDelete: !adding, askOpen: !s.confirm, confirming: !!s.confirm, delTitle: curRaw ? curRaw.title : '',
+addNew: () => this.setState({ draft: this.draftOf(null), closed: null, ...fresh }),
+reopen: () => this.setState({ draft: null, closed: null, ...fresh }),
+addField: act((d) => {
+const c = (s.n || 0) + 1;
+const K = KINDS.find((x) => x.k === d.newKind) || KINDS[0];
+this.setState({ n: c, draft: { ...d, fields: d.fields.concat([{ key: 'n' + c, k: K.l, kind: K.k, v: '' }]) }, status: 'Đã thêm field ' + K.l + '. Đặt tên và giá trị rồi bấm Lưu.' });
+}),
+clearExp: act((d) => this.setState({ draft: { ...d, expires: '' } })),
+save: act((d) => {
+const t = (d.title || '').trim();
+if (!t) return this.setState({ draft: d, err: true, confirm: false, status: '' });
+return this.setState({ draft: null, closed: 'saved', last: t, ...fresh });
+}),
+cancel: () => this.setState({ draft: null, closed: 'cancel', ...fresh }),
+askDelete: act((d) => this.setState({ draft: d, confirm: true })),
+cancelDelete: act((d) => this.setState({ draft: d, confirm: false })),
+doDelete: () => this.setState({ gone: gone.concat([draft.id]), draft: null, closed: 'deleted', ...fresh }),
+restore: () => this.setState({ gone: gone.filter((x) => x !== sel), draft: null, closed: null, ...fresh })
+};
+}
+}
+</script>
+</body>
+</html>

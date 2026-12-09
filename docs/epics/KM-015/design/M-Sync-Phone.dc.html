@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>KeyMesh M Ngân hà phone — trạng thái đồng bộ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;margin:0;padding:0;background:none}
+input::placeholder{color:var(--muted);opacity:1}
+.dark{--s0:#030308;--g1:#0a0918;--n1:#4b2f86;--n2:#87406a;--n3:#34507e;--core:#f2cf9f;--lane:rgba(3,3,8,.75);--st:rgba(255,255,255,.9);--st2:#fff4e2;--glow:rgba(190,180,255,.35);--dust:rgba(255,240,230,.55);--grid:transparent;--pl1:#c9bfdc;--pl2:#6b5d8e;--pl3:#1a1530;--plsh:rgba(0,0,0,.65);--ring:rgba(225,215,240,.6);--meteor:#ffffff;--scrim:rgba(3,3,8,.78);--gl:linear-gradient(rgba(255,255,255,.02),rgba(255,255,255,.02)),rgba(7,6,15,.8);--gb:rgba(214,216,236,.34);--hi:rgba(255,255,255,.4);--sh:rgba(0,0,0,.55);--sel:rgba(255,255,255,.08);--sub:rgba(255,255,255,.05);--line:rgba(220,220,240,.14);--pill:rgba(5,4,12,.78);--text:#ffffff;--muted:#d8d5e8;--accent:#e9e7f3;--on:#110f1d;--dev:#cdb8ff;--uat:#a9c6ff;--staging:#ffd08a;--prod:#ff9fb2;--ok:#8fe3a8;--busy:#a9c6ff;--warn:#ffd08a;--err:#ffa3b4}
+.light{--s0:#f8f6fb;--g1:#e2daf1;--n1:#cdb9ee;--n2:#f0c7da;--n3:#bfd0ec;--core:#fff1db;--lane:rgba(255,255,255,.55);--st:rgba(36,30,80,.5);--st2:#241e4c;--glow:rgba(70,50,150,.16);--dust:rgba(60,46,120,.35);--grid:rgba(60,46,120,.07);--pl1:#f2eefa;--pl2:#c3b6e2;--pl3:#8c7cbd;--plsh:rgba(60,40,120,.25);--ring:rgba(50,40,110,.45);--meteor:rgba(50,40,110,.6);--scrim:rgba(248,246,251,.8);--gl:rgba(252,250,255,.76);--gb:rgba(255,255,255,.9);--hi:#ffffff;--sh:rgba(70,52,140,.16);--sel:rgba(255,255,255,.62);--sub:rgba(255,255,255,.5);--line:rgba(30,24,70,.12);--pill:rgba(255,255,255,.9);--text:#15122e;--muted:#3b365e;--accent:#3a2d8c;--on:#ffffff;--dev:#5b30b8;--uat:#1f4c9c;--staging:#7f4c00;--prod:#a6223f;--ok:#17663a;--busy:#1f4c9c;--warn:#7f4c00;--err:#a6223f}
+.glass{background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid var(--gb);box-shadow:inset 0 1px 0 var(--hi),0 10px 30px var(--sh)}
+@keyframes twinkle{50%{opacity:.3}}
+@keyframes nebula{50%{transform:translate(14px,-10px) scale(1.04)}}
+@keyframes ringtilt{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-11deg)}}
+@keyframes meteor{0%{opacity:0;transform:rotate(160deg) translateX(0)}3%{opacity:.9}9%{opacity:0;transform:rotate(160deg) translateX(100px)}100%{opacity:0;transform:rotate(160deg) translateX(100px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="{{theme}}" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; background: var(--s0); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.4">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(120% 60% at 30% 105%, var(--g1) 0%, transparent 65%), linear-gradient(180deg, var(--s0) 0%, var(--s0) 40%, var(--g1) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 86% 4%, transparent 0 279px, var(--grid) 280px 281px, transparent 282px), radial-gradient(circle at 86% 4%, transparent 0 479px, var(--grid) 480px 481px, transparent 482px), linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 64px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 64px 100%"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 13px 21px, var(--st) 0 0.7px, transparent 1.3px), radial-gradient(circle at 58px 9px, var(--st) 0 0.6px, transparent 1.2px), radial-gradient(circle at 37px 66px, var(--st) 0 0.7px, transparent 1.3px), radial-gradient(circle at 84px 47px, var(--st) 0 0.5px, transparent 1.1px); background-size: 97px 89px, 113px 101px, 89px 79px, 127px 109px; opacity: .7"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 41px 63px, var(--st) 0 1.1px, transparent 1.9px), radial-gradient(circle at 139px 18px, var(--st) 0 1px, transparent 1.8px), radial-gradient(circle at 96px 141px, var(--st) 0 1.2px, transparent 2px), radial-gradient(circle at 177px 102px, var(--st) 0 1px, transparent 1.8px); background-size: 173px 157px, 211px 229px, 193px 167px, 239px 199px; animation: twinkle 6s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle at 40px 120px, var(--st2) 0 1.4px, var(--glow) 2px, transparent 4.5px), radial-gradient(circle at 210px 34px, var(--st2) 0 1.5px, var(--glow) 2.2px, transparent 5px), radial-gradient(circle at 150px 240px, var(--st2) 0 1.3px, var(--glow) 2px, transparent 4.5px); background-size: 263px 281px, 331px 307px, 293px 313px; animation: twinkle 9s ease-in-out -3s infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; left: -305px; top: 275px; width: 1000px; height: 300px; transform: rotate(-55deg)">
+<div aria-hidden="true" style="position: absolute; left: 8%; top: 18%; width: 46%; height: 64%; border-radius: 50%; background: var(--n1); opacity: .75; filter: blur(38px); animation: nebula 70s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 52%; top: 22%; width: 42%; height: 58%; border-radius: 50%; background: var(--n3); opacity: .7; filter: blur(40px); animation: nebula 84s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; left: 32%; top: 14%; width: 34%; height: 62%; border-radius: 50%; background: var(--n2); opacity: .65; filter: blur(34px); animation: nebula 62s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 41%; top: 30%; width: 18%; height: 40%; border-radius: 50%; background: radial-gradient(closest-side, var(--core), transparent); opacity: .8; filter: blur(14px); animation: nebula 50s ease-in-out infinite reverse"></div>
+<div aria-hidden="true" style="position: absolute; left: 18%; top: 45%; width: 64%; height: 9%; border-radius: 50%; background: var(--lane); filter: blur(10px); transform: rotate(2deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: 6%; top: 20%; width: 88%; height: 60%; background-image: radial-gradient(circle at 5px 7px, var(--dust) 0 0.6px, transparent 1.1px), radial-gradient(circle at 19px 3px, var(--dust) 0 0.5px, transparent 1px), radial-gradient(circle at 11px 17px, var(--dust) 0 0.7px, transparent 1.2px); background-size: 23px 19px, 31px 29px, 17px 23px; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent); mask-image: radial-gradient(closest-side, #000 30%, transparent)"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 220px; background: linear-gradient(180deg, var(--scrim) 0%, var(--scrim) 60%, transparent 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 430px; top: -10px; width: 110px; height: 1.5px; border-radius: 1px; background: linear-gradient(90deg, transparent, var(--meteor)); transform-origin: 0 50%; opacity: 0; animation: meteor 13s linear 4s infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 244px; top: 676px; width: 120px; height: 72px">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 22px; width: 120px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--ring); box-shadow: 0 0 6px var(--glow); transform: rotate(-16deg); animation: ringtilt 40s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 37px; top: 13px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, var(--pl1) 0%, var(--pl2) 48%, var(--pl3) 100%); box-shadow: inset -9px -7px 14px var(--plsh)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 22px; width: 120px; height: 28px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--ring); clip-path: inset(50% 0 0 0); transform: rotate(-16deg); animation: ringtilt 40s ease-in-out infinite"></div>
+</div>
+<sc-if value="{{isList}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 16px 108px; box-sizing: border-box">
+<div style="flex: none; display: flex; align-items: center; gap: 10px">
+<button class="glass" onClick="{{next}}" title="Bấm để xem trạng thái tiếp theo" style="flex: 1; min-width: 0; min-height: 52px; box-sizing: border-box; padding: 5px 16px 5px 6px; border-radius: 26px; display: flex; align-items: center; gap: 10px; text-align: left">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 20px; border: 1px solid var(--gb); background: var(--pill); color: {{st.c}}; box-shadow: inset 0 1px 0 var(--hi); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="transform-origin: 50% 50%; animation: {{st.anim}}"><path d="{{st.icon}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25">
+<span style="font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Kho Công việc · <span style="font-family: ui-monospace, monospace">{{st.tag}}</span></span>
+<span aria-live="polite" style="font-size: 15px; font-weight: 600; overflow-wrap: anywhere">{{st.text}}</span>
+</span>
+</button>
+<button class="glass" aria-label="Khoá kho" style="flex: none; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+</div>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-shadow: 0 2px 14px var(--sh)">Kho của bạn</h1>
+<span style="flex: none; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--pill); border: 1px solid var(--gb); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">{{count}} item</span>
+</div>
+<label class="glass" style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; box-sizing: border-box; padding: 0 18px; border-radius: 26px; color: var(--muted)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input aria-label="Tìm trong kho" placeholder="Tìm item, field…" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px">
+</label>
+<sc-if value="{{bn.show}}" hint-placeholder-val="{{false}}">
+<section aria-label="Đồng bộ cần chú ý" class="glass" style="position: relative; overflow: hidden; flex: none; padding: 14px 14px 14px 16px; border-radius: 26px; display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 12px)"></span>
+<div style="position: relative; display: flex; align-items: flex-start; gap: 12px">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 20px; border: 1px solid var(--gb); background: var(--pill); color: {{bn.c}}; box-shadow: inset 0 1px 0 var(--hi); display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{bn.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 16px; font-weight: 700; color: {{bn.c}}">{{bn.title}}</div>
+<div style="margin-top: 2px; font-size: 14px; line-height: 1.4">{{bn.body}}<sc-if value="{{bn.mark}}" hint-placeholder-val="{{false}}"><svg role="img" aria-label="tam giác cảnh báo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="M12 3.5L2.5 20h19zM12 10v4.5M12 17.4v.1"></path></svg></sc-if>{{bn.body2}}</div>
+<sc-if value="{{bn.hasSub}}" hint-placeholder-val="{{false}}"><div style="margin-top: 2px; font-size: 13px; color: var(--muted)">{{bn.sub}}</div></sc-if>
+</div>
+</div>
+<div style="position: relative; display: flex; justify-content: flex-end; gap: 8px">
+<sc-if value="{{bn.hasBtn2}}" hint-placeholder-val="{{false}}"><button style="height: 44px; padding: 0 18px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); font-size: 15px; font-weight: 600">{{bn.btn2}}</button></sc-if>
+<button onClick="{{bn.act}}" style="height: 44px; padding: 0 20px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 52%), var(--accent); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 6px 18px var(--sh); font-size: 15px; font-weight: 700">{{bn.btn}}</button>
+</div>
+</section>
+</sc-if>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="6">
+<button class="glass" onClick="{{item.open}}" aria-label="{{item.aria}}" style="position: relative; overflow: hidden; flex: none; width: 100%; height: 72px; box-sizing: border-box; padding: 0 14px; border-radius: 24px; text-align: left; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.24) 0, rgba(255,255,255,0) 64px)"></span>
+<span aria-hidden="true" style="position: relative; flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid var(--gb); background: linear-gradient(160deg, rgba(255,255,255,.26), rgba(255,255,255,0) 55%), var(--pill); box-shadow: inset 0 1px 0 var(--hi); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">{{item.ini}}</span>
+<span style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<span style="display: flex; align-items: baseline; gap: 8px"><sc-if value="{{item.flag}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; align-self: center"><path d="M12 3.5L2.5 20h19zM12 10v4.5M12 17.4v.1"></path></svg></sc-if><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{item.title}}</span><span style="flex: none; font-size: 12px; color: var(--muted)">{{item.upd}}</span></span>
+<span style="display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap"><span style="flex: none; font-size: 12px; color: var(--muted)">{{item.type}}</span><sc-for list="{{item.chips}}" as="env" hint-placeholder-count="2"><span style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--pill); color: {{env.c}}; font-size: 11.5px; font-weight: 600; line-height: 20px">{{env.e}}</span></sc-for></span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+<nav aria-label="Điều hướng chính" class="glass" style="position: absolute; left: 16px; right: 16px; bottom: 20px; z-index: 2; height: 72px; box-sizing: border-box; padding: 0 8px; border-radius: 36px; display: flex; align-items: center; justify-content: space-between">
+<button aria-current="page" style="width: 62px; height: 56px; border-radius: 28px; background: var(--sel); box-shadow: inset 0 1px 0 var(--hi); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 10h18"></path></svg>Kho</button>
+<button style="width: 62px; height: 56px; border-radius: 28px; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Dự án</button>
+<button aria-label="Thêm item" style="width: 56px; height: 56px; border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.1) 48%, rgba(255,255,255,0) 52%), var(--accent); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 20px var(--sh); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button aria-label="{{st.tabLabel}}" style="width: 62px; height: 56px; border-radius: 28px; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600">
+<span aria-hidden="true" style="position: relative; display: flex">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform-origin: 50% 50%; animation: {{st.anim}}"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"></path></svg>
+<sc-if value="{{st.alert}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -8px; top: -6px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; background: var(--pill); border: 1px solid var(--gb); color: {{st.c}}; font-size: 11px; font-weight: 700; line-height: 14px; text-align: center">!</span></sc-if>
+</span>Đồng bộ</button>
+<button style="width: 62px; height: 56px; border-radius: 28px; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>Cài đặt</button>
+</nav>
+</sc-if>
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 104px; box-sizing: border-box">
+<div style="flex: none; display: flex; align-items: center; gap: 8px">
+<button class="glass" onClick="{{back}}" aria-label="Quay lại Kho" style="flex: none; width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button class="glass" onClick="{{next}}" title="Bấm để xem trạng thái tiếp theo" style="flex: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 4px 12px 4px 5px; border-radius: 24px; display: flex; align-items: center; gap: 8px; text-align: left">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--gb); background: var(--pill); color: {{st.c}}; box-shadow: inset 0 1px 0 var(--hi); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="transform-origin: 50% 50%; animation: {{st.anim}}"><path d="{{st.icon}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2">
+<span style="font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{st.tag}}</span>
+<span aria-live="polite" style="font-size: 13px; font-weight: 600; overflow-wrap: anywhere">{{st.text}}</span>
+</span>
+</button>
+<button class="glass" style="flex: none; height: 48px; padding: 0 18px; border-radius: 24px; font-weight: 600">Sửa</button>
+</div>
+<div class="glass" style="position: relative; overflow: hidden; flex: none; padding: 18px 20px; border-radius: 30px">
+<span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 12px), linear-gradient(315deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 35%)"></span>
+<div style="position: relative">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted)">{{cur.type}} · sửa {{cur.upd}}</div>
+<h1 style="margin: 4px 0 12px; font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; overflow-wrap: anywhere">{{cur.title}}</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{cur.envs}}" as="env" hint-placeholder-count="2"><span style="height: 28px; padding: 0 11px; border-radius: 14px; background: var(--pill); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px">{{env.p}} · <span style="color: {{env.c}}">{{env.e}}</span></span></sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{bn.show}}" hint-placeholder-val="{{false}}">
+<section aria-label="Đồng bộ cần chú ý" class="glass" style="position: relative; overflow: hidden; flex: none; padding: 12px 12px 12px 14px; border-radius: 26px; display: flex; flex-direction: column; gap: 8px">
+<span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 12px)"></span>
+<div style="position: relative; display: flex; align-items: flex-start; gap: 10px">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--gb); background: var(--pill); color: {{bn.c}}; box-shadow: inset 0 1px 0 var(--hi); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{bn.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 15px; font-weight: 700; color: {{bn.c}}">{{bn.title}}</div>
+<div style="margin-top: 1px; font-size: 13.5px; line-height: 1.35">{{bn.body}}<sc-if value="{{bn.mark}}" hint-placeholder-val="{{false}}"><svg role="img" aria-label="tam giác cảnh báo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="M12 3.5L2.5 20h19zM12 10v4.5M12 17.4v.1"></path></svg></sc-if>{{bn.body2}}</div>
+<sc-if value="{{bn.hasSub}}" hint-placeholder-val="{{false}}"><div style="margin-top: 1px; font-size: 12.5px; color: var(--muted)">{{bn.sub}}</div></sc-if>
+</div>
+</div>
+<div style="position: relative; display: flex; justify-content: flex-end; gap: 8px">
+<sc-if value="{{bn.hasBtn2}}" hint-placeholder-val="{{false}}"><button style="height: 44px; padding: 0 18px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); font-size: 15px; font-weight: 600">{{bn.btn2}}</button></sc-if>
+<button onClick="{{bn.act}}" style="height: 44px; padding: 0 20px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 52%), var(--accent); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 6px 18px var(--sh); font-size: 15px; font-weight: 700">{{bn.btn}}</button>
+</div>
+</section>
+</sc-if>
+<div class="glass" style="flex: none; padding: 2px 16px; border-radius: 28px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 64px; border-bottom: {{f.bd}}">
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)"><sc-if value="{{f.conf}}" hint-placeholder-val="{{false}}"><span style="height: 20px; padding: 0 7px; border-radius: 10px; background: var(--pill); color: var(--text); letter-spacing: 0; text-transform: none; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.5 20h19zM12 10v4.5M12 17.4v.1"></path></svg>Xung đột</span></sc-if>{{f.k}}</div>
+<div style="margin-top: 2px; font-family: {{f.font}}; font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.shown}}</div>
+</div>
+<sc-if value="{{f.secret}}" hint-placeholder-val="{{false}}"><button onClick="{{toggle}}" style="flex: none; min-width: 62px; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); font-size: 14px; font-weight: 600">{{eye}}</button></sc-if>
+<button aria-label="{{f.copyLabel}}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--sub); border: 1px solid var(--gb); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<div class="glass" style="flex: none; padding: 12px 18px; border-radius: 24px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Ghi chú</div>
+<div style="margin-top: 4px; font-size: 15px; overflow-wrap: anywhere">{{cur.note}}</div>
+</div>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 2">
+<button style="width: 100%; height: 60px; border-radius: 30px; background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 52%), var(--accent); color: var(--on); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 30px var(--sh); font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>{{copyMain}}</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+data() {
+const E = (p, e) => ({ p, e, c: 'var(--' + e + ')' });
+return [
+{ id: 'px', type: 'login', title: 'Partner X portal', upd: '2 ngày trước', envs: [E('Payment GW', 'uat'), E('Payment GW', 'staging'), E('CRM', 'uat')], note: 'Đối tác đổi mật khẩu mỗi quý. Liên hệ: ops@partnerx.example', fields: [{ k: 'Username', v: 'acme_uat' }, { k: 'Password', v: 'N7#qv!2LmXp9', secret: true }, { k: 'URL', v: 'https://portal.partnerx.example/login' }] },
+{ id: 'st', type: 'api_key', title: 'Stripe test key', upd: '3 tuần trước', envs: [E('Payment GW', 'dev'), E('Payment GW', 'uat')], note: 'Hết hạn 08/11/2026.', fields: [{ k: 'Publishable', v: 'pk_test_51Nx…a9Q' }, { k: 'Secret key', v: 'sk_test_51Nx8Yt0Lq2wE4rT6yU8iO0pA', secret: true }] },
+{ id: 'pg', type: 'login', title: 'Postgres prod (read-only)', upd: 'hôm nay', envs: [E('Payment GW', 'prod')], note: 'Chỉ đọc, dùng cho báo cáo.', fields: [{ k: 'Host', v: 'pg-prod.internal:5432' }, { k: 'Username', v: 'ro_report' }, { k: 'Password', v: 'Zt8$wq-prod-2026', secret: true }] },
+{ id: 'vp', type: 'vpn', title: 'VPN Partner X', upd: '1 tuần trước', envs: [E('Payment GW', 'uat'), E('Payment GW', 'staging')], note: 'Import file .ovpn vào OpenVPN Connect.', fields: [{ k: 'Server', v: 'vpn.partnerx.example:1194' }, { k: 'Username', v: 'acme_uat' }, { k: 'Password', v: 'vP7-n2!qLs', secret: true }] },
+{ id: 'jk', type: 'token', title: 'Jenkins deploy token', upd: '5 ngày trước', envs: [E('CRM', 'dev'), E('CRM', 'uat'), E('CRM', 'prod')], note: 'Dùng cho pipeline deploy CRM.', fields: [{ k: 'Token', v: '11a7c0de5f9b2e4d8c6a', secret: true }] },
+{ id: 'bs', type: 'ssh', title: 'Bastion CRM', upd: '2 tháng trước', envs: [E('CRM', 'prod')], note: 'Vào qua VPN nội bộ trước.', fields: [{ k: 'Host', v: 'bastion.crm.example' }, { k: 'Private key', v: '-----BEGIN OPENSSH PRIVATE KEY-----…', secret: true }] }
+];
+}
+// The sync kinds of src/public/js/sync.js (STATUS) with the words of ui/sync-status.js; "conflict" is an
+// item mark (FR35-FR37) shown while the status itself is synced.
+states() {
+const I = {
+ok: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.5l2.7 2.7L16 9.5',
+spin: 'M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5',
+wait: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7.5V12l3 2',
+off: 'M7.5 18H17a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.3 9.2 4.5 4.5 0 0 0 7.5 18zM4 4l16 16',
+err: 'M12 3.5L2.5 20h19zM12 10v4.5M12 17.4v.1',
+login: 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4',
+out: 'M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 16l4-4-4-4M18 12H8',
+local: 'M4 5h16v10H4zM2 19h20',
+merge: 'M6 3.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM6 16.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM18 12.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM6 7.5v9M6 7.5c0 4 4 7 10 7'
+};
+return [
+{ key: 'synced', text: 'Đã đồng bộ · vừa xong', tone: 'ok', icon: I.ok },
+{ key: 'syncing', text: 'Đang đồng bộ…', tone: 'busy', icon: I.spin },
+{ key: 'pending', text: '2 thay đổi chờ', tone: 'warn', icon: I.wait },
+{ key: 'offline', text: 'Offline – 2 thay đổi chờ', tone: 'muted', icon: I.off },
+{ key: 'error', text: 'Lỗi đồng bộ', tone: 'err', icon: I.err },
+{ key: 'needs-login', text: 'Cần đăng nhập lại', tone: 'err', icon: I.login },
+{ key: 'logged-out', text: 'Đã đăng xuất', tone: 'muted', icon: I.out },
+{ key: 'local', text: 'Chỉ trên máy này', tone: 'muted', icon: I.local },
+{ key: 'conflict', text: 'Đã đồng bộ · vừa xong', tone: 'warn', icon: I.merge }
+];
+}
+renderVals() {
+const s = this.state || {};
+const dark = this.props.dark ?? true;
+const list = this.states();
+const n = list.length;
+const i = (s.i || 0) % n;
+const k = list[i];
+const go = (key) => () => this.setState({ i: list.findIndex((x) => x.key === key) });
+const conflictOn = k.key === 'conflict';
+const items = this.data().map((it) => {
+const seen = {};
+const chips = it.envs.filter((v) => (seen[v.e] ? false : (seen[v.e] = true)));
+const flag = conflictOn && it.id === 'px';
+return { ...it, chips, flag, aria: flag ? it.title + ', có xung đột' : it.title, ini: it.type.charAt(0).toUpperCase(), open: () => this.setState({ open: it.id, show: false }) };
+});
+const cur = items.find((x) => x.id === s.open) || items[0];
+const isDetail = !!s.open;
+const curConflict = conflictOn && isDetail && cur.id === 'px';
+const last = cur.fields.length - 1;
+const fields = cur.fields.map((f, j) => ({ ...f, secret: !!f.secret, conf: curConflict && f.k === 'Password', shown: f.secret && !s.show ? '••••••••••••' : f.v, font: f.secret ? 'ui-monospace, monospace' : 'inherit', bd: j === last ? '0' : '1px solid var(--line)', copyLabel: 'Sao chép ' + f.k }));
+const main = cur.fields.find((f) => f.secret);
+const copyMain = main.k === 'Password' ? 'Sao chép mật khẩu' : 'Sao chép ' + main.k;
+const B = {
+offline: { title: k.text, body: 'Không có kết nối tới server.', sub: 'Lần thành công gần nhất: 12 phút trước', btn: 'Đồng bộ ngay', act: go('syncing') },
+error: { title: 'Lỗi đồng bộ', body: 'Server đang gặp lỗi. Sẽ tự thử lại.', sub: 'Kho Công việc · Lần thành công gần nhất: 12 phút trước', btn: 'Đồng bộ ngay', act: go('syncing') },
+'needs-login': { title: 'Cần đăng nhập lại', body: 'Phiên đăng nhập đã hết. Dữ liệu và thay đổi vẫn giữ trên máy; đăng nhập lại để đồng bộ tiếp.', btn: 'Đăng nhập lại', act: go('syncing') },
+conflict: curConflict
+? { title: 'Xung đột', body: 'Item này được sửa ở hai thiết bị cùng lúc. Phần có dấu ', mark: true, body2: ' là phần bị xung đột; bản còn lại nằm trong Lịch sử.', btn: 'Đã xử lý', act: go('synced'), btn2: 'Lịch sử' }
+: (isDetail ? null : { title: '1 item có xung đột', body: 'Partner X portal được sửa ở hai thiết bị cùng lúc.', btn: 'Mở item', act: () => this.setState({ open: 'px', show: false }) })
+}[k.key];
+const c = 'var(--' + k.tone + ')';
+const bn = { title: '', body: '', body2: '', sub: '', btn: '', btn2: '', mark: false, act: () => {}, ...(B || {}) };
+bn.show = !!B;
+bn.hasSub = !!bn.sub;
+bn.hasBtn2 = !!bn.btn2;
+bn.c = c;
+bn.icon = k.icon;
+const alert = ['offline', 'error', 'needs-login', 'conflict'].includes(k.key);
+const st = { ...k, c, alert, tag: (i + 1) + '/' + n + ' · ' + k.key, anim: k.key === 'syncing' ? 'spin 2.4s linear infinite' : 'none', tabLabel: 'Đồng bộ: ' + k.text + (conflictOn ? ', 1 item có xung đột' : '') };
+return { theme: dark ? 'dark' : 'light', isList: !isDetail, isDetail, items, count: items.length, cur, fields, copyMain, st, bn, next: () => this.setState({ i: (i + 1) % n }), eye: s.show ? 'Ẩn' : 'Hiện', toggle: () => this.setState({ show: !s.show }), back: () => this.setState({ open: null, show: false }) };
+}
+}
+</script>
+</body>
+</html>
