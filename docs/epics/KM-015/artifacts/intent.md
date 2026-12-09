@@ -23,7 +23,7 @@ Ba chỗ dùng chưa tiện lộ ra khi xem bản mẫu, originator chọn đưa
 
 **Kế thừa, không đổi:** cấu trúc và luồng của app (KM-003, KM-004); nghĩa và thứ tự ưu tiên của trạng thái đồng bộ, đánh dấu xung đột (KM-006 FR31, FR36); ngưỡng tương phản 4,5:1, dùng được bằng bàn phím, vùng chạm 44×44 px (KM-003 NFR10, KM-006 NFR11); mọi quy tắc CSP và không phụ thuộc bên thứ ba (`docs/04-security.md`, `CLAUDE.md`).
 
-**Đổi so với epic trước:** KM-003 FR45, AC42 (sáng/tối chỉ theo hệ thống, không có nút chọn); cách đo tương phản của KM-003 AC51 (ngưỡng giữ nguyên).
+**Đổi so với epic trước:** KM-003 FR45, AC42 (sáng/tối chỉ theo hệ thống, không có nút chọn); cách đo tương phản của KM-003 AC51 (ngưỡng giữ nguyên); quan hệ giữa tìm kiếm và bộ lọc mà app KM-003 đang có: hôm nay gõ tìm thì bộ lọc đang chọn bị bỏ qua (`src/public/js/ui/nav.js`, `list.js`), sau epic này tìm kiếm thu hẹp trong bộ lọc đang chọn, với mọi bộ lọc (originator chốt 2026-12-09). FR44 (tìm theo trường nào, không tìm trong secret) giữ nguyên.
 
 ## 2. Who hurts
 
@@ -51,6 +51,7 @@ Originator, người dùng duy nhất, mỗi lần mở app trên laptop và đi
 - Originator đã xem 14 hướng thiết kế trên bản mẫu (4 hướng tiết chế, 10 chủ đề kính lỏng), loại hết trừ **Ngân hà**, rồi yêu cầu giữ chỗ đổi chủ đề trong app và dựng đủ các màn theo Ngân hà. Bản sao bản mẫu: `docs/epics/KM-015/design/` (12 tệp).
 - Bản mẫu chưa từng chạy trong app, chưa xem trên giả lập Android hay iOS. Độ mượt của hiệu ứng kính trên điện thoại: no data yet.
 - Ba chỗ dùng chưa tiện ở mục 1 đến từ lựa chọn của originator khi so bản mẫu với app, không từ một lần gặp sự cố.
+- KM-007, KM-008, KM-009, KM-010 đều đã có `plan.md` viết cho diện mạo cũ; KM-007 đã có nhánh `feat/KM-007-passkey` (đã kiểm 2026-12-09). Đây là chỗ cái giá "làm muộn" ở mục 3 sẽ rơi vào.
 
 ## 5. Done looks like
 
@@ -60,14 +61,19 @@ Originator, người dùng duy nhất, mỗi lần mở app trên laptop và đi
 
 - **Chỉ đổi diện mạo.** Cấu trúc và luồng của app giữ nguyên; bản mẫu khác app ở đâu thì theo app, trừ ba mục bên dưới.
 - Chế độ sáng/tối có ba lựa chọn: **Hệ thống** (mặc định), **Tối**, **Sáng**.
-- Đưa vào: xem lại được master password đang gõ; lời giải thích và nút xử lý của trạng thái đồng bộ cần chú ý thấy ngay trên màn chính; xem được item theo tên môi trường trên cả kho, kết hợp với tìm kiếm.
+- Đưa vào: xem lại được master password đang gõ; lời giải thích và nút xử lý của trạng thái đồng bộ cần chú ý thấy ngay trên màn chính; xem được item theo tên môi trường trên cả kho.
+- Tìm kiếm kết hợp với **mọi** bộ lọc, không riêng lọc theo môi trường: đang ở bộ lọc nào thì gõ tìm chỉ ra item trong bộ lọc đó.
+- Chủ đề và chế độ sáng/tối là lựa chọn **của từng thiết bị**, không đi theo tài khoản.
+- Kiểu chữ giống bản mẫu và vẫn có khi offline; originator chấp nhận app nặng thêm vì thế (con số chấp nhận được: câu hỏi 3).
 - Câu chữ dùng "item" như app hiện tại.
 - Làm **trước KM-007**.
 
 **Kiểm được khi**, trên desktop và trên giả lập Android, iOS:
 
 - Mọi màn đang có trông như bản mẫu Ngân hà ở cả chế độ tối và sáng; originator xem và nhận.
-- Trong app chọn được chủ đề (lúc đầu chỉ có Ngân hà) và chế độ Hệ thống / Tối / Sáng; lựa chọn còn sau khi tải lại và khi mở offline. Để ở Hệ thống thì đổi theo hệ điều hành ngay, không tải lại, như trước.
+- Trong app chọn được chủ đề (lúc đầu chỉ có Ngân hà) và chế độ Hệ thống / Tối / Sáng; lựa chọn còn sau khi tải lại và khi mở offline. Để ở Hệ thống thì đổi theo hệ điều hành ngay, không tải lại, như trước. Đổi trên máy này không làm máy kia đổi theo.
+- Mở app lần đầu khi offline sau khi đã cài, chữ vẫn hiện đúng kiểu của Ngân hà.
+- Đang ở một project, một môi trường hay mục yêu thích mà gõ tìm thì chỉ thấy item khớp trong đó; bỏ bộ lọc thì tìm trên cả vault như trước.
 - Thêm một chủ đề thứ hai không phải sửa bố cục hay từng màn (kiểm bằng một chủ đề thử, không cần giữ lại).
 - Chữ vẫn đạt tương phản ≥ 4,5:1 ở cả hai chế độ, kiểm được bằng test tự động; trạng thái vẫn không chỉ dựa vào màu; ai bật giảm chuyển động thì không thấy chuyển động.
 - Cuộn danh sách và chuyển màn trên giả lập Android không giật, có số đo ghi lại.
@@ -85,6 +91,7 @@ Originator, người dùng duy nhất, mỗi lần mở app trên laptop và đi
 - Đo độ mạnh mật khẩu, luồng đăng nhập, luồng đồng bộ: giữ nguyên hành vi, chỉ đổi diện mạo.
 - Kiểm trên điện thoại thật: KM-014. Epic này chỉ đạt trên giả lập.
 - Màn của KM-007 đến KM-010: các epic đó tự dựng trên diện mạo mới.
+- Đồng bộ lựa chọn chủ đề giữa các thiết bị: originator chọn lưu theo từng thiết bị.
 
 ## 7. Open questions
 
@@ -92,11 +99,10 @@ Originator, người dùng duy nhất, mỗi lần mở app trên laptop và đi
 |---|---|---|
 | 1 | Hiệu ứng kính có đủ mượt trên giả lập Android không? Nếu không, originator chấp nhận kính đục hơn hoặc bỏ mờ nền trên điện thoại tới mức nào? | Đo ở đầu implement (máy Mac); originator quyết |
 | 2 | Tương phản của chữ trên kính trong suốt đo thế nào để test tự động kiểm được, khi nền phía sau là cảnh có chuyển động? | Product owner, ở spec |
-| 3 | Lọc theo môi trường trên cả kho nằm ở đâu trong cấu trúc hiện tại, và có giữ quy tắc "chọn bộ lọc thì xoá chữ đang tìm" của app không? Bản mẫu thì kết hợp cả hai | Originator, lúc duyệt spec |
+| 3 | Kèm kiểu chữ làm app nặng thêm và lần cài đầu chậm hơn. Nặng thêm bao nhiêu thì originator còn chấp nhận? | Product owner đưa số ở spec; originator quyết |
 | 4 | Xem lại master password đang gõ có làm lộ thêm ở màn đa nhiệm trên điện thoại không (liên quan KM-012)? | Product owner, ở spec; originator quyết |
-| 5 | Lựa chọn chủ đề là của từng thiết bị hay đi theo tài khoản sang thiết bị khác? Bản mẫu ghi "chỉ lưu trên thiết bị này" | Originator, lúc duyệt spec |
-| 6 | Kiểu chữ của bản mẫu tải từ ngoài, app không được phép. Dùng kiểu chữ có sẵn của hệ thống hay kèm tệp font vào app (ảnh hưởng dung lượng cache offline)? | Originator, lúc duyệt spec |
-| 7 | KM-007 đang ở bước implement với plan viết cho diện mạo cũ. Plan đó có phải xem lại sau KM-015 không? | Engineer, khi quay lại KM-007 |
+| 5 | Lọc theo môi trường trên cả kho đặt ở đâu trong cấu trúc hiện tại mà không đổi bố cục? | Product owner, ở spec; originator duyệt |
+| 6 | Plan của KM-007 đến KM-010 viết cho diện mạo cũ; KM-007 đã bắt đầu implement. Phần giao diện của bốn plan đó phải xem lại sau KM-015; ai làm và lúc nào? | Engineer, khi quay lại từng epic |
 
 ---
 
