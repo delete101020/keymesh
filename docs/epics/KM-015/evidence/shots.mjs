@@ -41,6 +41,12 @@ try {
   await page.click('Cài đặt');
   await each('1280-settings');
   await page.key('Escape');
+  await page.click('Quản lý project Payment GW');
+  await each('1280-project');
+  await page.key('Escape');
+  await page.click('Thêm item');
+  await each('1280-pick');
+  await page.click('Huỷ');
   await page.click('Khoá');
   await page.waitText('Mở khoá');
   await each('1280-unlock');
@@ -54,7 +60,7 @@ try {
   await page.click('Mở khoá');
   await page.waitFor(page.find('Khoá'));
   await each('360-home');
-  await page.click('Tất cả');
+  await page.click('Tất cả', { exact: false });
   await each('360-list');
   await page.click('Partner X portal', { exact: false });
   await each('360-detail');
