@@ -59,7 +59,7 @@
 
 | Biện pháp | Chi tiết |
 |---|---|
-| **CSP** (qua `_headers`) | `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'` |
+| **CSP** (qua `_headers`) | `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'` |
 | Header khác | `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` tắt các API không dùng (không chặn clipboard và passkey). `src/public/_headers` là nguồn duy nhất; `testkit/serve.mjs` đọc từ đó |
 | Không dùng `innerHTML` với dữ liệu người dùng | Escape mọi nơi như v1, hoặc dùng `textContent` |
 | Tự khoá | Desktop mặc định 10 phút không thao tác. Mobile mặc định **khoá sau 60 giây** khi app chuyển sang nền (`visibilitychange`). Cả hai **chỉnh được trong cài đặt** của từng thiết bị. "Mobile" là `(hover: none) and (pointer: coarse)`, không dựa vào chiều rộng; mobile vẫn giữ tự khoá 10 phút không thao tác |

@@ -50,7 +50,8 @@ test('KM-003 AC17 FR21 add otp, remove, reorder, file field to text: correct aft
   await page.select('Kiểu Cấu hình', 'text');
   await page.click('Đưa Cấu hình lên');
   await page.click('Lưu');
-  await page.waitText('Mã OTP (2FA)');
+  // KM-015: wait for the form to close; the label is already in the form, so waiting for it raced the save.
+  await page.waitFor(`!document.querySelector('[data-fk=save-item]')`, { what: 'saved' });
   const want = ['Username', 'Cấu hình', 'Password', 'Mã OTP (2FA)'];
   assert.deepEqual(await fieldOrderOnScreen(page), want);
   await page.click('Khoá');
@@ -66,6 +67,7 @@ test('KM-003 AC18 FR22 FR23 FR26 one item in three envs: an edit shows everywher
   await page.click('Sửa');
   await page.fill('Giá trị Password', 'new-pass');
   await page.click('Lưu');
+  await page.waitFor(`!document.querySelector('form.stack')`); // KM-015: "Dùng chung" is in the form too
   await page.waitText('Dùng chung');
   const seeNew = async () => {
     await page.click('Partner X');

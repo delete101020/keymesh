@@ -1,0 +1,74 @@
+/* KM-015 theme "Ngân hà". A theme is this file plus one <link data-theme-id> line in index.html (FR09):
+   the token blocks for dark and light, the scene drawn into the fixed cells of #scene, and its preview.
+   Layout and shapes live in styles.css and use only these tokens. Every token here is checked by
+   test/theme-contrast.test.js; the scene uses nothing but var(--scene-*) and transparent, so that test sees
+   every colour that can sit behind a surface. */
+[data-theme="galaxy"][data-mode="dark"]{
+  color-scheme:dark;
+  --chrome:#030308;
+  --scene-bg:#030308;--scene-deep:#0a0918;--scene-n1:#4b2f86;--scene-n2:#87406a;--scene-n3:#34507e;--scene-core:#f2cf9f;
+  --scene-lane:rgba(3,3,8,.75);--scene-star:rgba(255,255,255,.9);--scene-star2:#fff4e2;--scene-halo:rgba(190,180,255,.35);
+  --scene-dust:rgba(255,240,230,.55);--scene-grid:transparent;--scene-pl1:#c9bfdc;--scene-pl2:#6b5d8e;--scene-pl3:#1a1530;
+  --scene-plsh:rgba(0,0,0,.65);--scene-ring:rgba(225,215,240,.6);--scene-meteor:#ffffff;
+  --bg:#030308;--surface:rgba(12,11,20,.8);--surface-solid:#0c0b16;--scrim:rgba(3,3,8,.78);
+  --sub:rgba(255,255,255,.05);--sel:rgba(255,255,255,.1);--pill:rgba(5,4,12,.78);
+  --glass-line:rgba(214,216,236,.34);--hi:rgba(255,255,255,.4);--sh:rgba(0,0,0,.55);--line:rgba(220,220,240,.14);
+  --field-line:rgba(214,216,236,.6);--focus:#e9e7f3;
+  --text:#ffffff;--muted:#d8d5e8;--accent:#e9e7f3;--accent-text:#110f1d;
+  --info:#a9c6ff;--ok:#8fe0b0;--warn:#ffd08a;--danger:#ffadbe;
+  --warn-bg:rgba(255,208,138,.14);--danger-bg:rgba(255,159,178,.14);
+  --chip:rgba(255,255,255,.1);--chip-text:#ffffff;--shared:rgba(143,224,176,.14);--shared-text:#8fe0b0;
+  --env-gray:#c9c6d9;--env-red:#ffadbe;--env-orange:#ffd08a;--env-green:#8fe0b0;--env-blue:#a9c6ff;--env-purple:#cdb8ff;
+}
+[data-theme="galaxy"][data-mode="light"]{
+  color-scheme:light;
+  --chrome:#f8f6fb;
+  --scene-bg:#f8f6fb;--scene-deep:#e2daf1;--scene-n1:#cdb9ee;--scene-n2:#f0c7da;--scene-n3:#bfd0ec;--scene-core:#fff1db;
+  --scene-lane:rgba(255,255,255,.55);--scene-star:rgba(36,30,80,.5);--scene-star2:#241e4c;--scene-halo:rgba(70,50,150,.16);
+  --scene-dust:rgba(60,46,120,.35);--scene-grid:rgba(60,46,120,.07);--scene-pl1:#f2eefa;--scene-pl2:#c3b6e2;--scene-pl3:#8c7cbd;
+  --scene-plsh:rgba(60,40,120,.25);--scene-ring:rgba(50,40,110,.45);--scene-meteor:rgba(50,40,110,.6);
+  --bg:#f8f6fb;--surface:rgba(252,250,255,.8);--surface-solid:#f6f3fb;--scrim:rgba(248,246,251,.8);
+  --sub:rgba(255,255,255,.5);--sel:rgba(255,255,255,.7);--pill:rgba(255,255,255,.9);
+  --glass-line:rgba(255,255,255,.9);--hi:#ffffff;--sh:rgba(70,52,140,.16);--line:rgba(30,24,70,.12);
+  --field-line:rgba(30,24,70,.55);--focus:#3a2d8c;
+  --text:#15122e;--muted:#3b365e;--accent:#3a2d8c;--accent-text:#ffffff;
+  --info:#1d4793;--ok:#17603d;--warn:#6e4200;--danger:#931d38;
+  --warn-bg:rgba(127,76,0,.1);--danger-bg:rgba(166,34,63,.1);
+  --chip:rgba(58,45,140,.1);--chip-text:#2c2170;--shared:rgba(23,96,61,.08);--shared-text:#135434;
+  --env-gray:#4a4766;--env-red:#931d38;--env-orange:#6e4200;--env-green:#17603d;--env-blue:#1d4793;--env-purple:#5b30b8;
+}
+
+/* Scene: cells of #scene (index.html). Soft shapes are radial gradients, not filter: blur, and only transform,
+   translate, scale and opacity move, so the compositor can do it (KM-015 Concern 1). Every cycle is 6 s or more
+   (FR18); reduced motion stops all of it (styles.css). */
+[data-theme="galaxy"] #scene>i:nth-child(1){inset:0;background:radial-gradient(70% 80% at 20% 110%,var(--scene-deep) 0%,transparent 65%),linear-gradient(160deg,var(--scene-bg) 0%,var(--scene-bg) 45%,var(--scene-deep) 100%)}
+[data-theme="galaxy"] #scene>i:nth-child(2){inset:0;background:radial-gradient(circle at 88% 8%,transparent 0 279px,var(--scene-grid) 280px 281px,transparent 282px),radial-gradient(circle at 88% 8%,transparent 0 479px,var(--scene-grid) 480px 481px,transparent 482px),linear-gradient(var(--scene-grid) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,var(--scene-grid) 1px,transparent 1px) 0 0/64px 100%}
+[data-theme="galaxy"] #scene>i:nth-child(3){inset:0;opacity:.7;background-image:radial-gradient(circle at 13px 21px,var(--scene-star) 0 .7px,transparent 1.3px),radial-gradient(circle at 58px 9px,var(--scene-star) 0 .6px,transparent 1.2px),radial-gradient(circle at 37px 66px,var(--scene-star) 0 .7px,transparent 1.3px),radial-gradient(circle at 84px 47px,var(--scene-star) 0 .5px,transparent 1.1px);background-size:97px 89px,113px 101px,89px 79px,127px 109px}
+[data-theme="galaxy"] #scene>i:nth-child(4){inset:0;background-image:radial-gradient(circle at 41px 63px,var(--scene-star) 0 1.1px,transparent 1.9px),radial-gradient(circle at 139px 18px,var(--scene-star) 0 1px,transparent 1.8px),radial-gradient(circle at 96px 141px,var(--scene-star) 0 1.2px,transparent 2px),radial-gradient(circle at 177px 102px,var(--scene-star) 0 1px,transparent 1.8px);background-size:173px 157px,211px 229px,193px 167px,239px 199px;animation:galaxy-twinkle 6s ease-in-out infinite}
+[data-theme="galaxy"] #scene>i:nth-child(5){inset:0;background-image:radial-gradient(circle at 40px 120px,var(--scene-star2) 0 1.4px,var(--scene-halo) 2px,transparent 4.5px),radial-gradient(circle at 210px 34px,var(--scene-star2) 0 1.5px,var(--scene-halo) 2.2px,transparent 5px),radial-gradient(circle at 150px 240px,var(--scene-star2) 0 1.3px,var(--scene-halo) 2px,transparent 4.5px);background-size:263px 281px,331px 307px,293px 313px;animation:galaxy-twinkle 9s ease-in-out -3s infinite reverse}
+/* The band of the galaxy: each cloud sits on the band's axis (transform), the band is tilted (rotate), and the
+   cloud drifts in screen space (translate, scale). */
+[data-theme="galaxy"] #scene>i:nth-child(n+6):nth-child(-n+11){left:50%;top:50%;rotate:-26deg;border-radius:50%}
+[data-theme="galaxy"] #scene>i:nth-child(6){width:68vmax;height:23vmax;margin:-11.5vmax 0 0 -34vmax;transform:translateX(-28vmax);opacity:.75;background:radial-gradient(closest-side,var(--scene-n1) 35%,transparent);animation:galaxy-drift 70s ease-in-out infinite}
+[data-theme="galaxy"] #scene>i:nth-child(7){width:62vmax;height:21vmax;margin:-10.5vmax 0 0 -31vmax;transform:translateX(34vmax);opacity:.7;background:radial-gradient(closest-side,var(--scene-n3) 35%,transparent);animation:galaxy-drift 84s ease-in-out infinite reverse}
+[data-theme="galaxy"] #scene>i:nth-child(8){width:50vmax;height:22vmax;margin:-11vmax 0 0 -25vmax;transform:translate(-1.5vmax,-1.8vmax);opacity:.65;background:radial-gradient(closest-side,var(--scene-n2) 35%,transparent);animation:galaxy-drift 62s ease-in-out infinite}
+[data-theme="galaxy"] #scene>i:nth-child(9){width:27vmax;height:14vmax;margin:-7vmax 0 0 -13.5vmax;opacity:.8;background:radial-gradient(closest-side,var(--scene-core),transparent);animation:galaxy-drift 50s ease-in-out infinite reverse}
+[data-theme="galaxy"] #scene>i:nth-child(10){width:95vmax;height:3.2vmax;margin:-1.6vmax 0 0 -47.5vmax;transform:rotate(2deg);background:radial-gradient(closest-side,var(--scene-lane) 40%,transparent)}
+[data-theme="galaxy"] #scene>i:nth-child(11){width:130vmax;height:21.5vmax;margin:-10.75vmax 0 0 -65vmax;border-radius:0;background-image:radial-gradient(circle at 5px 7px,var(--scene-dust) 0 .6px,transparent 1.1px),radial-gradient(circle at 19px 3px,var(--scene-dust) 0 .5px,transparent 1px),radial-gradient(circle at 11px 17px,var(--scene-dust) 0 .7px,transparent 1.2px);background-size:23px 19px,31px 29px,17px 23px;-webkit-mask-image:radial-gradient(closest-side,var(--scene-bg) 30%,transparent);mask-image:radial-gradient(closest-side,var(--scene-bg) 30%,transparent)}
+/* A meteor now and then, from beyond the top right corner. */
+[data-theme="galaxy"] #scene>i:nth-child(12){left:calc(100vw + 20px);top:-20px;width:160px;height:1.5px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--scene-meteor));transform-origin:0 50%;opacity:0;animation:galaxy-meteor 15s linear 5s infinite}
+/* A ringed planet: back half of the ring, the planet, front half of the ring. */
+[data-theme="galaxy"] #scene>i:nth-child(13),[data-theme="galaxy"] #scene>i:nth-child(15){right:40px;top:67px;width:204px;height:48px;border-radius:50%;border:2px solid var(--scene-ring);transform:rotate(-16deg);animation:galaxy-ring 40s ease-in-out infinite}
+[data-theme="galaxy"] #scene>i:nth-child(13){box-shadow:0 0 6px var(--scene-halo)}
+[data-theme="galaxy"] #scene>i:nth-child(15){clip-path:inset(50% 0 0 0)}
+[data-theme="galaxy"] #scene>i:nth-child(14){right:103px;top:52px;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--scene-pl1) 0%,var(--scene-pl2) 48%,var(--scene-pl3) 100%);box-shadow:inset -15px -12px 24px var(--scene-plsh)}
+@media (max-width:899px){
+  [data-theme="galaxy"] #scene>i:nth-child(n+6):nth-child(-n+11){rotate:-55deg}
+  [data-theme="galaxy"] #scene>i:nth-child(12){width:110px;animation-duration:13s;animation-delay:4s}
+  [data-theme="galaxy"] #scene>i:nth-child(13),[data-theme="galaxy"] #scene>i:nth-child(15){right:26px;top:auto;bottom:118px;width:120px;height:28px}
+  [data-theme="galaxy"] #scene>i:nth-child(14){right:63px;top:auto;bottom:109px;width:46px;height:46px;box-shadow:inset -9px -7px 14px var(--scene-plsh)}
+}
+@keyframes galaxy-twinkle{50%{opacity:.3}}
+@keyframes galaxy-drift{50%{translate:22px -16px;scale:1.04}}
+@keyframes galaxy-ring{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-11deg)}}
+@keyframes galaxy-meteor{0%{opacity:0;transform:rotate(160deg) translateX(0)}3%{opacity:.9}9%{opacity:0;transform:rotate(160deg) translateX(300px)}100%{opacity:0;transform:rotate(160deg) translateX(300px)}}

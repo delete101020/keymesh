@@ -15,6 +15,8 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 // Only the part of the Cloudflare format this repo uses: a path or `/*` at column 0, then indented

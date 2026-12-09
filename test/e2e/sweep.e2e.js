@@ -123,15 +123,21 @@ test('KM-003 NFR10 every input and icon-only button has a name', async () => {
   await page.click('Huỷ');
 });
 
-test('KM-003 AC42 FR45 the theme follows the system at once, without a reload', async () => {
+// KM-015 FR05 replaces KM-003 FR45: System (the default) still follows the OS at once; the dark colour is now
+// the Ngân hà token, not the fixed rgb(18, 20, 23) of the old palette.
+test('KM-003 AC42 KM-015 AC05 FR05 in System mode the theme follows the OS at once, without a reload', async () => {
   await page.eval(`window.__noReload = true`);
   const bg = () => page.eval(`getComputedStyle(document.body).backgroundColor`);
+  assert.equal(await page.eval(`document.documentElement.dataset.theme`), 'galaxy');
   await page.colorScheme('light');
   const light = await bg();
+  assert.equal(await page.eval(`document.documentElement.dataset.mode`), 'light');
   await page.colorScheme('dark');
   const dark = await bg();
+  assert.equal(await page.eval(`document.documentElement.dataset.mode`), 'dark');
   assert.notEqual(light, dark);
-  assert.equal(dark, 'rgb(18, 20, 23)');
+  assert.equal(dark, 'rgb(3, 3, 8)');
+  assert.equal(light, 'rgb(248, 246, 251)');
   assert.equal(await page.eval(`window.__noReload`), true);
   await page.shot('main-1280-dark');
   await page.colorScheme('light');

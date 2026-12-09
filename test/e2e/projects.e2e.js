@@ -76,16 +76,17 @@ test('KM-003 AC14 FR17 reorder by keyboard only; order survives lock and unlock'
   assert.deepEqual((await navOrder()).slice(3), expected);
 });
 
-test('KM-003 AC15 FR18 an env colour shows in both themes without CSP trouble', async () => {
+// KM-015 AC24 FR20: the red is now the Ngân hà token of each mode, no longer the old fixed palette.
+test('KM-003 AC15 FR18 KM-015 AC24 an env colour shows in both themes without CSP trouble', async () => {
   await page.click('Quản lý project Payment GW');
   await page.select('Màu env prod', 'red');
   await page.waitFor(`document.querySelector('.env-dot.env-red')`);
   await closeDialog();
   const color = () => page.eval(`getComputedStyle(document.querySelector('.env-dot.env-red')).backgroundColor`);
   await page.colorScheme('light');
-  assert.equal(await color(), 'rgb(201, 58, 58)');
+  assert.equal(await color(), 'rgb(147, 29, 56)');
   await page.colorScheme('dark');
-  assert.equal(await color(), 'rgb(239, 107, 107)');
+  assert.equal(await color(), 'rgb(255, 173, 190)');
   await page.colorScheme('light');
 });
 

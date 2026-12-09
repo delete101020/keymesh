@@ -177,6 +177,13 @@ export class Page {
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
     await new Promise((r) => setTimeout(r, 15));
+    await this.frame();
+  }
+
+  // Resolves after the page has drawn a frame. Input is handled on frames, and a frame under glass in headless
+  // Chrome (software compositing) takes about 33 ms (KM-015), longer than the fixed wait above.
+  frame() {
+    return this.eval(`new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)))`).catch(() => {});
   }
 
   async fill(name, value, opts) {
@@ -221,6 +228,7 @@ export class Page {
     await this.send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...common, ...(text ? { text, unmodifiedText: text } : {}) });
     await this.send('Input.dispatchKeyEvent', { type: 'keyUp', ...common });
     await new Promise((r) => setTimeout(r, 10));
+    await this.frame();
   }
 
   focusedName() {

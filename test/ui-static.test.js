@@ -34,9 +34,11 @@ test('KM-003 NFR01 index.html has no inline script, style, handlers or external 
   assert.doesNotMatch(html, /\sstyle\s*=/i);
   assert.doesNotMatch(html, /\son\w+\s*=/i);
   assert.doesNotMatch(html, /https?:\/\//i);
+  // KM-015: exactly two scripts, both files of this origin: the classic appearance-boot.js in <head>, which
+  // must run before the body is drawn (docs/02), and the module that starts the app.
   const scripts = html.match(/<script[^>]*>/gi);
-  assert.equal(scripts.length, 1);
-  assert.match(scripts[0], /type="module" src="js\/ui\/shell\.js"/);
+  assert.deepEqual(scripts, ['<script src="js/appearance-boot.js">', '<script type="module" src="js/ui/shell.js">']);
+  assert.ok(html.indexOf('appearance-boot.js') < html.indexOf('</head>'));
 });
 
 test('KM-004 the page opts out of browser translation, which would send what is on screen to a third party', { skip }, async () => {
@@ -53,8 +55,10 @@ test('KM-003 NFR04 NFR06 only relative imports with .js, nothing loaded from ano
     }
     for (const m of text.matchAll(/https?:\/\/[^\s'"`)]+/g)) assert.match(m[0], urlAllowed, `${name}: ${m[0]}`);
   }
+  // KM-015 FR10: the one url( allowed is the font shipped with the app, same origin.
   for (const { name, text } of await sources((n) => n.endsWith('.css'))) {
-    assert.doesNotMatch(text, /url\(|@import/, name);
+    assert.doesNotMatch(text, /@import/, name);
+    for (const m of text.matchAll(/url\(([^)]*)\)/g)) assert.match(m[1], /^"(\.\.\/)?fonts\/[\w-]+\.woff2"$/, `${name}: ${m[0]}`);
   }
 });
 
@@ -72,6 +76,18 @@ test('KM-003 AC45 NFR01 the local server sends exactly the CSP of docs/04', { sk
   assert.ok(docs.includes(`\`${CSP}\``));
 });
 
+// KM-015 AC31 NFR07: the CSP before this epic, and the one directive it adds.
+const CSP_KM004 = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
+
+test('KM-015 AC31 NFR07 the CSP differs from the one before only by font-src \'self\'', { skip }, async () => {
+  const { CSP } = await import('../testkit/serve.mjs');
+  const parts = (s) => s.split(';').map((x) => x.trim());
+  const added = parts(CSP).filter((p) => !parts(CSP_KM004).includes(p));
+  const removed = parts(CSP_KM004).filter((p) => !parts(CSP).includes(p));
+  assert.deepEqual(added, ["font-src 'self'"]);
+  assert.deepEqual(removed, []);
+});
+
 test('KM-003 AC44 FR47 no out-of-scope feature appears in UI strings', { skip }, async () => {
   // KM-006 FR45 brought login, logout and sync into scope; the rest of the list stays.
   const banned = /thùng rác|backup|sao lưu|import\b|export\b|passkey|vân tay|đổi mật khẩu|chọn vault|\btag\b|\bthẻ\b/i;
@@ -85,29 +101,5 @@ test('KM-003 AC44 FR47 no out-of-scope feature appears in UI strings', { skip },
   }
 });
 
-function luminance(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-function contrast(a, b) {
-  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
-  return (x + 0.05) / (y + 0.05);
-}
-const tokens = (block) => Object.fromEntries([...block.matchAll(/--([\w-]+):(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
-
-test('KM-003 AC51 NFR10 text colours reach 4.5:1 in both themes', { skip }, async () => {
-  const css = await readRepoFile('src/public/styles.css');
-  const light = tokens(/:root\{[\s\S]*?\n\}/.exec(css)[0]);
-  const dark = { ...light, ...tokens(/prefers-color-scheme:dark\)\{:root\{[\s\S]*?\}\}/.exec(css)[0]) };
-  const pairs = [
-    ['text', 'bg'], ['text', 'panel'], ['text', 'panel2'], ['muted', 'bg'], ['muted', 'panel'], ['muted', 'panel2'],
-    ['accent', 'bg'], ['accent', 'panel'], ['accent-text', 'accent'], ['danger', 'panel'], ['danger', 'panel2'], ['danger', 'danger-bg'],
-    ['warn', 'warn-bg'], ['warn', 'panel'], ['warn', 'bg'], ['chip-text', 'chip'], ['shared-text', 'shared'], ['shared-text', 'panel'], ['shared-text', 'bg'], ['bg', 'text'], ['bg', 'danger'],
-  ];
-  for (const [name, set] of [['light', light], ['dark', dark]]) {
-    for (const [fg, bg] of pairs) {
-      const c = contrast(set[fg], set[bg]);
-      assert.ok(c >= 4.5, `${name}: ${fg} on ${bg} is ${c.toFixed(2)}`);
-    }
-  }
-});
+// KM-003 AC51 moved to test/theme-contrast.test.js (KM-015 NFR01): colours are theme tokens now, some of them
+// translucent over a scene, so contrast is measured layer by layer there.
