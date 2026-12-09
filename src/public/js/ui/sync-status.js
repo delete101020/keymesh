@@ -66,6 +66,36 @@ export function renderStatusBar(app) {
   st?.large ? h('span', { class: 'sync-large' }, '⚠ Vault gần giới hạn dung lượng') : null);
 }
 
+// KM-015 FR13 FR14: a strip on the main screen for the three states that need the user, with why and what to do.
+// One at a time, in sync.js's order of priority; no close button; gone when the state is. The slot holding it
+// is a status region (shell.js), so it is read out without taking focus.
+const BANNER_KINDS = new Set(['error', 'needs-login', 'offline']);
+
+export function renderSyncBanner(app) {
+  const st = app.syncStatus;
+  const kind = kindOf(st);
+  if (!BANNER_KINDS.has(kind)) return null;
+  let why;
+  let action;
+  if (kind === 'needs-login') {
+    why = 'Phiên đăng nhập đã hết. Dữ liệu và thay đổi vẫn giữ trên máy.';
+    const username = app.state.account?.username ?? '';
+    action = h('button', { class: 'primary', fk: 'banner-login', on: { click: () => openLogin(app, { username }) } }, 'Đăng nhập lại');
+  } else {
+    if (kind === 'error') {
+      const cause = st.vaults?.find((v) => v.error)?.error ?? st.cause;
+      why = CAUSES[cause] ?? CAUSES.server;
+    } else {
+      why = st.lastOk ? `${CAUSES.offline} Lần thành công gần nhất: ${relativeTime(st.lastOk)}.` : CAUSES.offline;
+    }
+    action = h('button', { class: 'primary', fk: 'banner-sync', disabled: Boolean(st.running), on: { click: () => app.syncNow() } }, 'Đồng bộ ngay');
+  }
+  return h('div', { class: `sync-banner tone-${TONE[kind]}` },
+    h('span', { class: 'sync-sym', 'aria-hidden': 'true' }, SYMBOL[kind]),
+    h('div', { class: 'grow' }, h('b', null, statusText(st)), ' ', h('span', { class: 'sync-why' }, why)),
+    action);
+}
+
 // The dot in the header (narrow screens). A 44 px target with the full status as its name.
 export function renderStatusDot(app) {
   const st = app.syncStatus;

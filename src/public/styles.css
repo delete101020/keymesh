@@ -303,6 +303,15 @@ button.link{border:0;background:none;color:var(--accent);padding:0 6px;min-heigh
 
 /* KM-006: sync status and conflict marks. Every state has a symbol or word as well as a colour. */
 .app{grid-template-rows:auto 1fr auto}
+.app:has(>.syncbanner-slot:not([hidden])){grid-template-rows:auto auto 1fr auto}
+/* KM-015 FR13: the strip between the header and the columns. hidden keeps the empty slot out of the grid gap. */
+.syncbanner-slot[hidden]{display:none}
+.sync-banner{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:22px;border:1px solid var(--glass-line);background:linear-gradient(var(--warn-bg),var(--warn-bg)),var(--surface);font-size:13.5px}
+.sync-banner.tone-red{background:linear-gradient(var(--danger-bg),var(--danger-bg)),var(--surface)}
+.sync-banner .sync-sym{font-size:16px}
+.sync-banner b{font-weight:650}
+.sync-banner .sync-why{color:var(--text)}
+.sync-banner button{flex:none}
 .syncbar-slot{border-radius:22px;overflow:hidden}
 .syncbar{width:100%;border:0;border-radius:22px;background:none;justify-content:flex-start;text-align:left;min-height:36px;padding:6px 16px;font-size:13px;font-weight:500;gap:8px}
 .sync-sym,.syncdot .dot{font-weight:700}
@@ -331,6 +340,9 @@ h2.conflicted,.notes.conflicted{box-shadow:inset 3px 0 0 var(--warn);padding-lef
 @media (max-width:899px){
   .syncbar-slot{display:none}
   .syncdot-slot{display:inline-flex}
+  .sync-banner{flex-wrap:wrap;padding:10px 10px 10px 14px}
+  .sync-banner .grow{flex-basis:calc(100% - 40px)}
+  .sync-banner button{margin-left:auto}
   .home .conflict-count{display:block}
   .nav-conflicts{display:none}
   .pw-field .reveal{width:var(--tap);height:var(--tap);right:0;bottom:0}

@@ -11,7 +11,7 @@ import { renderEdit } from './edit.js';
 import { openSettings } from './settings-dialog.js';
 import { bindNavHistory, narrowQuery } from './nav-history.js';
 import { registerPwa } from '../pwa.js';
-import { renderStatusBar, renderStatusDot } from './sync-status.js';
+import { renderStatusBar, renderStatusDot, renderSyncBanner } from './sync-status.js';
 
 const root = document.getElementById('root');
 const toastEl = document.getElementById('toast');
@@ -27,6 +27,8 @@ function buildMain() {
   // KM-006 FR31: the sync status, as a dot in the header (narrow) and a bar at the bottom (wide).
   const dot = h('span', { class: 'syncdot-slot' });
   const bar = h('footer', { class: 'syncbar-slot', 'aria-label': 'Đồng bộ' });
+  // KM-015 FR13 FR14: always in the page, so what appears in it is announced; empty unless sync needs the user.
+  const banner = h('div', { class: 'syncbanner-slot', role: 'status' });
   const search = h('input', {
     type: 'search',
     'aria-label': 'Tìm kiếm',
@@ -48,8 +50,8 @@ function buildMain() {
   const list = h('section', { class: 'list', 'aria-label': 'Danh sách item' });
   const detail = h('section', { class: 'detail', 'aria-label': 'Chi tiết item' });
   const cols = h('main', { class: 'cols' }, side, list, detail);
-  const shell = h('div', { class: 'app' }, header, cols, bar);
-  return { shell, cols, search, side, list, detail, dot, bar };
+  const shell = h('div', { class: 'app' }, header, banner, cols, bar);
+  return { shell, cols, search, side, list, detail, dot, bar, banner };
 }
 
 function setPane() {
@@ -83,6 +85,8 @@ function drawRegions(regions) {
   if (regions.includes('sync')) {
     replaceRegion(main.dot, renderStatusDot(app));
     replaceRegion(main.bar, renderStatusBar(app));
+    replaceRegion(main.banner, renderSyncBanner(app));
+    main.banner.hidden = !main.banner.firstChild;
   }
   if (regions.includes('nav')) replaceRegion(main.side, renderNav(app));
   if (regions.includes('list')) replaceRegion(main.list, renderList(app));
