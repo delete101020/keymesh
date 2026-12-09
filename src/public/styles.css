@@ -123,6 +123,7 @@ button.m-back{display:none}
 .flag.shared{color:var(--shared-text)}
 .flag.exp{color:var(--warn)}
 .empty{color:var(--muted);padding:48px 20px;text-align:center}
+.empty button{margin-top:12px;color:var(--text)}
 
 .home,.env-tabs{display:none}
 button.icon.star-on{color:var(--warn)}

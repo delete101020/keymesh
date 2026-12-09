@@ -13,7 +13,7 @@ import { createIdleTimer } from './idle.js';
 import { createClipboardGuard } from './clipboard.js';
 import { cleanSettings, defaultSettings, isTouchDevice, lockTimes, pushRecent } from './settings.js';
 import { parseOtp, totp } from './otp.js';
-import { isProd, itemLiveEnvs, liveEnvs, liveProjects, queryItems } from './vault-query.js';
+import { envNameGroups, isProd, itemLiveEnvs, liveEnvs, liveProjects, queryItems } from './vault-query.js';
 import {
   addProjectWithEnvs,
   commitDraft,
@@ -216,6 +216,7 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
     const { filter } = state;
     if (filter.k === 'project' && !liveProjects(v).some((p) => p.id === filter.id)) state.filter = { k: 'all' };
     if (filter.k === 'env' && !liveEnvs(v).some((e) => e.id === filter.id)) state.filter = { k: 'all' };
+    if (filter.k === 'envname' && !envNameGroups(v).some((g) => g.key === filter.id)) state.filter = { k: 'all' };
   }
 
   // Local to this device and not worth interrupting anyone over: a failed write just forgets it.
@@ -514,7 +515,7 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
       dropDraft();
       state.fromHome = false;
       state.filter = filter;
-      state.query = '';
+      // KM-015 FR16: the words being searched stay; the search narrows within the new filter.
       if (!app.items().some((i) => i.id === state.selectedId)) app.clearSelection();
       state.pane = 'list';
       emit('nav', 'list', 'detail', 'pane', 'search');
@@ -525,10 +526,19 @@ export function createApp({ confirmDiscard = async () => true } = {}) {
       state.revealed = new Set();
     },
 
-    setQuery(query) {
+    // `everywhere`: the search box of the phone home screen looks in the whole vault (KM-015 FR16).
+    setQuery(query, { everywhere = false } = {}) {
+      const wide = everywhere && query && state.filter.k !== 'all';
+      if (wide) state.filter = { k: 'all' };
       state.query = query;
       if (query) state.pane = state.mode === 'view' ? 'list' : state.pane;
-      emit('list', 'pane');
+      emit(...(wide ? ['nav'] : []), 'list', 'pane');
+    },
+
+    // KM-015 FR17: from an empty search inside a filter to the same words over the whole vault.
+    showAllWithQuery() {
+      state.focus = 'list-head';
+      return app.setFilter({ k: 'all' });
     },
 
     async selectItem(id, { fromHome = false } = {}) {

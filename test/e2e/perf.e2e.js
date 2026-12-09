@@ -92,7 +92,7 @@ test('KM-003 AC50 NFR08 saving an item with a 1 MB vault ≤ 500 ms, click to do
   assert.ok(median(runs) <= 500);
 });
 
-test('KM-003 AC50 NFR08 filter and type-to-search with 500 items ≤ 100 ms each', async (t) => {
+test('KM-003 AC50 NFR08 KM-015 AC28 NFR04 filter, Môi trường filter and type-to-search with 500 items ≤ 100 ms each', async (t) => {
   await page.click('Khoá');
   await page.waitFor(page.find('Mở khoá'));
   await seed(500, 500000);
@@ -113,6 +113,15 @@ test('KM-003 AC50 NFR08 filter and type-to-search with 500 items ≤ 100 ms each
     searchRuns.push(await measure(`const s = document.querySelector('input[type=search]'); s.value = 'ghi chu ${i}'; s.dispatchEvent(new Event('input', { bubbles: true }));`));
     await new Promise((r) => setTimeout(r, 50));
   }
+  // KM-015: the Môi trường filter, alone and with words being searched inside it.
+  const envNameRuns = [];
+  for (let i = 0; i < 5; i++) {
+    const label = i % 2 ? 'Tất cả' : 'Môi trường uat';
+    envNameRuns.push(await measure(`[...document.querySelectorAll('.nav-item')].find((b) => b.getAttribute('aria-label').startsWith(${JSON.stringify(label)})).click();`));
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  t.diagnostic(`Môi trường filter 500 items: median ${median(envNameRuns).toFixed(1)} ms, runs ${envNameRuns.map((r) => r.toFixed(0)).join(', ')}`);
+  assert.ok(median(envNameRuns) <= 100);
   t.diagnostic(`filter 500 items: median ${median(filterRuns).toFixed(1)} ms, runs ${filterRuns.map((r) => r.toFixed(0)).join(', ')}`);
   t.diagnostic(`search 500 items: median ${median(searchRuns).toFixed(1)} ms, runs ${searchRuns.map((r) => r.toFixed(0)).join(', ')}`);
   assert.ok(median(filterRuns) <= 100);

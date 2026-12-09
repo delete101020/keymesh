@@ -1,17 +1,18 @@
 // Left column: filters and the project/env tree.
 import { h } from './dom.js';
 import { icon } from './icons.js';
-import { filterCounts, liveEnvs, liveProjects } from '../vault-query.js';
+import { envNameGroups, filterCounts, liveEnvs, liveProjects } from '../vault-query.js';
 import { openAddProject, openManageProject, envColorClass } from './project-dialogs.js';
 import { renderHome } from './home.js';
 
-function filterButton(app, filter, label, count, { iconName, cls = '', fk, dot } = {}) {
-  const { filter: cur, query } = app.state;
-  const on = !query && cur.k === filter.k && cur.id === filter.id;
+function filterButton(app, filter, label, count, { iconName, cls = '', fk, dot, spoken = label } = {}) {
+  // KM-015 FR16: the filter stays marked while searching inside it.
+  const cur = app.state.filter;
+  const on = cur.k === filter.k && cur.id === filter.id;
   return h('button', {
     class: `nav-item ${cls}${on ? ' on' : ''}`,
     'aria-current': on ? 'true' : null,
-    'aria-label': `${label}, ${count} item`,
+    'aria-label': `${spoken}, ${count} item`,
     fk: fk ?? `nav-${filter.k}-${filter.id ?? ''}`,
     on: { click: () => app.setFilter(filter) },
   }, iconName ? icon(iconName) : null, dot ?? null, h('span', { class: 'name' }, label), h('span', { class: 'count', 'aria-hidden': 'true' }, String(count)));
@@ -44,5 +45,8 @@ export function renderNav(app) {
       h('span', null, 'Dự án'),
       h('button', { class: 'icon', 'aria-label': 'Thêm project', fk: 'add-project', on: { click: () => openAddProject(app) } }, icon('plus'))),
     tree,
+    // KM-015 FR15: one entry per env name across projects; on phones it sits on the home screen like Dự án.
+    h('div', { class: 'nav-sec' }, h('span', null, 'Môi trường')),
+    envNameGroups(v).map((g) => filterButton(app, { k: 'envname', id: g.key }, g.name, counts.envNames.get(g.key) ?? 0, { cls: 'envname', fk: `nav-envname-${g.key}`, spoken: `Môi trường ${g.name}` })),
   ];
 }

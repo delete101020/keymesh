@@ -51,6 +51,23 @@ export function isExpiring(item, now) {
   return left !== null && left <= EXPIRING_DAYS;
 }
 
+// KM-015 FR15: envs with the same name in any project are one "Môi trường": case ignored, outer spaces dropped.
+export const envNameKey = (name) => name.normalize('NFC').trim().toLowerCase();
+
+// One entry per live env name, in order of first appearance by project order, then env order (KM-003 FR17).
+// `name` is that first spelling, trimmed.
+export function envNameGroups(vault) {
+  const groups = new Map();
+  for (const p of liveProjects(vault)) {
+    for (const e of liveEnvs(vault, p.id)) {
+      const key = envNameKey(e.name);
+      if (!groups.has(key)) groups.set(key, { key, name: e.name.trim(), envIds: [] });
+      groups.get(key).envIds.push(e.id);
+    }
+  }
+  return [...groups.values()];
+}
+
 export const isProd = (vault, item) => itemLiveEnvs(vault, item).some((e) => e.name.trim().toLowerCase() === 'prod');
 
 // Case- and accent-insensitive form: "Mật khẩu Đà Nẵng" → "mat khau da nang".
@@ -71,7 +88,8 @@ export function searchItems(items, query) {
   return words.length ? items.filter((i) => matchesSearch(i, words)) : items;
 }
 
-// filter: { k: 'all' | 'unassigned' | 'expiring' | 'project' | 'env', id? }
+// filter: { k: 'all' | 'unassigned' | 'expiring' | 'project' | 'env' | 'envname', id? }; for 'envname' the id is
+// an envNameKey.
 export function matchesFilter(vault, item, filter, now) {
   switch (filter.k) {
     case 'unassigned':
@@ -82,6 +100,8 @@ export function matchesFilter(vault, item, filter, now) {
       return itemLiveEnvs(vault, item).some((e) => e.projectId === filter.id);
     case 'env':
       return itemLiveEnvs(vault, item).some((e) => e.id === filter.id);
+    case 'envname':
+      return itemLiveEnvs(vault, item).some((e) => envNameKey(e.name) === filter.id);
     default:
       return true;
   }
@@ -94,7 +114,7 @@ export function queryItems(vault, filter, query, now) {
 
 export function filterCounts(vault, now) {
   const items = liveItems(vault);
-  const counts = { all: items.length, unassigned: 0, expiring: 0, conflicts: 0, projects: new Map(), envs: new Map() };
+  const counts = { all: items.length, unassigned: 0, expiring: 0, conflicts: 0, projects: new Map(), envs: new Map(), envNames: new Map() };
   const envs = liveEnvs(vault);
   const envById = new Map(envs.map((e) => [e.id, e]));
   for (const item of items) {
@@ -104,6 +124,7 @@ export function filterCounts(vault, now) {
     if (item.conflict !== null) counts.conflicts++; // KM-006 FR35: items only, projects and envs have no mark
     for (const e of new Set(here)) counts.envs.set(e.id, (counts.envs.get(e.id) ?? 0) + 1);
     for (const pid of new Set(here.map((e) => e.projectId))) counts.projects.set(pid, (counts.projects.get(pid) ?? 0) + 1);
+    for (const key of new Set(here.map((e) => envNameKey(e.name)))) counts.envNames.set(key, (counts.envNames.get(key) ?? 0) + 1);
   }
   return counts;
 }

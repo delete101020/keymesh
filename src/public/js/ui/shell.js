@@ -33,7 +33,8 @@ function buildMain() {
     placeholder: 'Tìm item, field, ghi chú…',
     autocomplete: 'off',
     fk: 'search',
-    on: { input: (e) => app.setQuery(e.target.value) },
+    // KM-015 FR16: typed on the phone home screen, the search covers the whole vault.
+    on: { input: (e) => app.setQuery(e.target.value, { everywhere: narrowQuery().matches && app.state.pane === 'nav' }) },
   });
   const header = h('header', { class: 'top' },
     h('button', { class: 'icon m-back', 'aria-label': 'Quay lại', fk: 'back', on: { click: () => app.back() } }, icon('back')),

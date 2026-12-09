@@ -16,7 +16,8 @@ after(async () => {
   assert.deepEqual(csp, [], 'AC45 no CSP violation in this file');
 });
 
-const navOrder = () => page.eval(`[...document.querySelectorAll('.side .nav-item')].map((b) => b.querySelector('.name').textContent)`);
+// The filters and the project/env tree; the KM-015 Môi trường group below the tree is not part of it.
+const navOrder = () => page.eval(`[...document.querySelectorAll('.side .nav-item:not(.envname)')].map((b) => b.querySelector('.name').textContent)`);
 const closeDialog = async () => {
   await page.click('Xong');
   await page.waitFor(`!document.querySelector('dialog[open]')`);

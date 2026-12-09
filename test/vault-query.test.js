@@ -17,6 +17,8 @@ import {
   itemLiveEnvs,
   recentItems,
   favoriteItems,
+  envNameKey,
+  envNameGroups,
 } from '../src/public/js/vault-query.js';
 
 function fixture() {
@@ -186,4 +188,54 @@ test('KM-006 AC45 FR35 conflict count: live items with a mark only, trashed ones
   trashItem(v, c.id, ctx());
   assert.equal(filterCounts(v, 0).conflicts, 1);
   assert.equal(b.conflict, null);
+});
+
+test('KM-015 AC17 FR15 Môi trường: same name across projects is one entry, in project then env order; deleted ones do not count', () => {
+  const v = createVault('00000000000000ab');
+  const a = addProject(v, { name: 'A' }, ctx());
+  const b = addProject(v, { name: 'B' }, ctx());
+  const gone = addProject(v, { name: 'Gone' }, ctx());
+  const aProd = addEnv(v, a.id, { name: 'prod' }, ctx());
+  addEnv(v, a.id, { name: 'uat' }, ctx());
+  const bProd = addEnv(v, b.id, { name: 'PROD ' }, ctx());
+  const bDev = addEnv(v, b.id, { name: 'dev' }, ctx());
+  const goneProd = addEnv(v, gone.id, { name: 'prod' }, ctx());
+  const bOld = addEnv(v, b.id, { name: 'old' }, ctx());
+  createItem(v, 'note', { title: 'both prods', scopes: [aProd.id, bProd.id] }, ctx());
+  createItem(v, 'note', { title: 'only dev', scopes: [bDev.id] }, ctx());
+  createItem(v, 'note', { title: 'gone prod', scopes: [goneProd.id] }, ctx());
+  createItem(v, 'note', { title: 'old', scopes: [bOld.id] }, ctx());
+  deleteProject(v, gone.id, ctx());
+  deleteEnv(v, bOld.id, ctx());
+
+  assert.deepEqual(envNameGroups(v).map((g) => [g.key, g.name, g.envIds.length]), [['prod', 'prod', 2], ['uat', 'uat', 1], ['dev', 'dev', 1]]);
+  const counts = filterCounts(v, NOW);
+  assert.deepEqual([...counts.envNames], [['prod', 1], ['dev', 1]]);
+  assert.deepEqual(titles(queryItems(v, { k: 'envname', id: 'prod' }, '', NOW)), ['both prods']);
+  assert.deepEqual(titles(queryItems(v, { k: 'envname', id: 'uat' }, '', NOW)), []);
+  assert.deepEqual(titles(queryItems(v, { k: 'envname', id: 'old' }, '', NOW)), []);
+  assert.equal(envNameKey('  PROD '), 'prod');
+  assert.equal(envNameKey('Nha\u0301'), envNameKey('Nh\u00e1'), 'NFD and NFC spellings are one name');
+});
+
+test('KM-015 AC18 FR15 a vault without envs has no Môi trường entry', () => {
+  const v = createVault('00000000000000ac');
+  addProject(v, { name: 'A' }, ctx());
+  assert.deepEqual(envNameGroups(v), []);
+});
+
+test('KM-015 AC19 AC20 FR16 search narrows within every filter; matching rules stay those of KM-003 FR44', () => {
+  const { v, pay, payUat, payStg, crmUat } = fixture();
+  createItem(v, 'note', { title: 'Mật khẩu VPN', scopes: [payUat.id], fields: [{ label: 'Nơi', kind: 'text', v: 'đà nẵng' }, { label: 'Key', kind: 'secret', v: 'zebra' }] }, ctx());
+  createItem(v, 'note', { title: 'Mật khẩu khác', scopes: [crmUat.id] }, ctx());
+  createItem(v, 'note', { title: 'Mật khẩu staging', scopes: [payStg.id] }, ctx());
+  createItem(v, 'note', { title: 'Mật khẩu trống' }, ctx());
+  const q = (filter, query) => titles(queryItems(v, filter, query, NOW));
+  assert.deepEqual(q({ k: 'all' }, 'mat khau'), ['Mật khẩu khác', 'Mật khẩu staging', 'Mật khẩu trống', 'Mật khẩu VPN']);
+  assert.deepEqual(q({ k: 'unassigned' }, 'mat khau'), ['Mật khẩu trống']);
+  assert.deepEqual(q({ k: 'project', id: pay.id }, 'mat khau'), ['Mật khẩu staging', 'Mật khẩu VPN']);
+  assert.deepEqual(q({ k: 'env', id: payUat.id }, 'mat khau'), ['Mật khẩu VPN']);
+  assert.deepEqual(q({ k: 'envname', id: 'uat' }, 'mat khau'), ['Mật khẩu khác', 'Mật khẩu VPN']);
+  assert.deepEqual(q({ k: 'envname', id: 'uat' }, 'da nang'), ['Mật khẩu VPN']);
+  assert.deepEqual(q({ k: 'envname', id: 'uat' }, 'zebra'), []);
 });
