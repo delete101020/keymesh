@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { startApp, setup } from '../../../../../testkit/e2e/driver.mjs';
+const app = await startApp();
+const page = await app.newPage();
+await page.waitText('Tạo tài khoản');
+await setup(page);
+await page.eval(`localStorage.setItem('keymesh.appearance', JSON.stringify({ theme: 'trial', mode: 'light' }))`);
+await page.reload();
+await page.waitFor(page.find('Mở khoá'));
+const r = { theme: await page.eval(`document.documentElement.dataset.theme`), mode: await page.eval(`document.documentElement.dataset.mode`), bg: await page.eval(`getComputedStyle(document.body).backgroundColor`), errors: page.errors.length };
+console.log('after removal, stored trial/light →', JSON.stringify(r));
+assert.deepEqual(r, { theme: 'galaxy', mode: 'light', bg: 'rgb(248, 246, 251)', errors: 0 });
+await app.stop();
+console.log('AC09 after trial removed: ok');

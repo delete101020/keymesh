@@ -1,0 +1,38 @@
+/* Trial theme "Biển" for KM-015 AC10 only: proves a theme is one file plus one <link>. Not kept. */
+[data-theme="trial"][data-mode="dark"]{
+  color-scheme:dark;
+  --chrome:#030308;
+  --scene-bg:#030308;--scene-deep:#0a0918;--scene-n1:#0f5f6e;--scene-n2:#1d7a74;--scene-n3:#164a7a;--scene-core:#f2cf9f;
+  --scene-lane:rgba(3,3,8,.75);--scene-star:rgba(255,255,255,.9);--scene-star2:#fff4e2;--scene-halo:rgba(190,180,255,.35);
+  --scene-dust:rgba(255,240,230,.55);--scene-grid:transparent;--scene-pl1:#c9bfdc;--scene-pl2:#6b5d8e;--scene-pl3:#1a1530;
+  --scene-plsh:rgba(0,0,0,.65);--scene-ring:rgba(225,215,240,.6);--scene-meteor:#ffffff;
+  --bg:#030308;--surface:rgba(12,11,20,.8);--surface-solid:#0c0b16;--scrim:rgba(3,3,8,.78);
+  --sub:rgba(255,255,255,.05);--sel:rgba(255,255,255,.1);--pill:rgba(5,4,12,.78);
+  --glass-line:rgba(214,216,236,.34);--hi:rgba(255,255,255,.4);--gloss:rgba(255,255,255,.45);--sh:rgba(0,0,0,.55);--line:rgba(220,220,240,.14);
+  --field-line:rgba(214,216,236,.6);--focus:#e9e7f3;
+  --text:#ffffff;--muted:#d8d5e8;--accent:#e9e7f3;--accent-text:#110f1d;
+  --info:#a9c6ff;--ok:#8fe0b0;--warn:#ffd08a;--danger:#ffadbe;
+  --warn-bg:rgba(255,208,138,.14);--danger-bg:rgba(255,159,178,.14);
+  --chip:rgba(255,255,255,.1);--chip-text:#ffffff;--shared:rgba(143,224,176,.14);--shared-text:#8fe0b0;
+  --env-gray:#c9c6d9;--env-red:#ffadbe;--env-orange:#ffd08a;--env-green:#8fe0b0;--env-blue:#a9c6ff;--env-purple:#cdb8ff;
+}
+[data-theme="trial"][data-mode="light"]{
+  color-scheme:light;
+  --chrome:#f8f6fb;
+  --scene-bg:#f8f6fb;--scene-deep:#e2daf1;--scene-n1:#cdb9ee;--scene-n2:#f0c7da;--scene-n3:#bfd0ec;--scene-core:#fff1db;
+  --scene-lane:rgba(255,255,255,.55);--scene-star:rgba(36,30,80,.5);--scene-star2:#241e4c;--scene-halo:rgba(70,50,150,.16);
+  --scene-dust:rgba(60,46,120,.35);--scene-grid:rgba(60,46,120,.07);--scene-pl1:#f2eefa;--scene-pl2:#c3b6e2;--scene-pl3:#8c7cbd;
+  --scene-plsh:rgba(60,40,120,.25);--scene-ring:rgba(50,40,110,.45);--scene-meteor:rgba(50,40,110,.6);
+  --bg:#f8f6fb;--surface:rgba(252,250,255,.8);--surface-solid:#f6f3fb;--scrim:rgba(248,246,251,.8);
+  --sub:rgba(255,255,255,.5);--sel:rgba(255,255,255,.7);--pill:rgba(255,255,255,.9);
+  --glass-line:rgba(255,255,255,.9);--hi:#ffffff;--gloss:rgba(255,255,255,.3);--sh:rgba(70,52,140,.16);--line:rgba(30,24,70,.12);
+  --field-line:rgba(30,24,70,.55);--focus:#3a2d8c;
+  --text:#15122e;--muted:#3b365e;--accent:#3a2d8c;--accent-text:#ffffff;
+  --info:#1d4793;--ok:#17603d;--warn:#6e4200;--danger:#931d38;
+  --warn-bg:rgba(127,76,0,.1);--danger-bg:rgba(166,34,63,.1);
+  --chip:rgba(58,45,140,.1);--chip-text:#2c2170;--shared:rgba(23,96,61,.08);--shared-text:#135434;
+  --env-gray:#4a4766;--env-red:#931d38;--env-orange:#6e4200;--env-green:#17603d;--env-blue:#1d4793;--env-purple:#5b30b8;
+}
+[data-theme="trial"] #scene{background:linear-gradient(170deg,var(--scene-bg) 0%,var(--scene-deep) 100%)}
+[data-theme="trial"] #scene>i:nth-child(1){position:absolute;inset:-20%;background:radial-gradient(ellipse 50% 35% at 30% 60%,var(--scene-n1) 0,transparent 70%),radial-gradient(ellipse 45% 30% at 70% 40%,var(--scene-n2) 0,transparent 70%),radial-gradient(ellipse 40% 30% at 50% 80%,var(--scene-n3) 0,transparent 70%)}
+.theme-preview[data-for="trial"]{background:radial-gradient(ellipse 60% 40% at 35% 60%,#0f5f6e 0,transparent 70%),radial-gradient(ellipse 50% 35% at 70% 40%,#1d7a74 0,transparent 70%),linear-gradient(160deg,#030308 0%,#0a0918 100%)}

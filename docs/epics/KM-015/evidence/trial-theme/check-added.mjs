@@ -1,0 +1,26 @@
+// KM-015 AC10: the trial theme in Cài đặt, chosen, applied without reload; then the change timing.
+import assert from 'node:assert/strict';
+import { startApp, setup } from '../../../../../testkit/e2e/driver.mjs';
+const app = await startApp();
+const page = await app.newPage();
+await page.waitText('Tạo tài khoản');
+await setup(page);
+await page.click('Cài đặt');
+const names = await page.eval(`[...document.querySelectorAll('dialog[open] .theme-name')].map((n) => n.textContent)`);
+console.log('choices:', names);
+const before = await page.eval(`getComputedStyle(document.querySelector('#scene>i')).backgroundImage.slice(0, 60)`);
+await page.eval(`window.__noReload = true`);
+const ms = await page.eval(`new Promise((resolve) => { const t0 = performance.now(); document.querySelector('dialog[open] input[value=trial]').click(); requestAnimationFrame(() => resolve(performance.now() - t0)); })`);
+const after = { theme: await page.eval(`document.documentElement.dataset.theme`), mode: await page.eval(`document.documentElement.dataset.mode`), scene: await page.eval(`getComputedStyle(document.querySelector('#scene>i')).backgroundImage.slice(0, 60)`), inUse: await page.eval(`document.querySelector('dialog[open] .theme-choice.on .theme-name').textContent`), stored: await page.eval(`localStorage.getItem('keymesh.appearance')`), noReload: await page.eval(`window.__noReload`) };
+console.log('before scene:', before);
+console.log('after:', JSON.stringify(after), `change ${ms.toFixed(0)} ms`);
+await page.shot('trial-settings');
+assert.deepEqual(names, ['Ngân hà', 'Biển (thử)']);
+assert.equal(after.theme, 'trial');
+assert.notEqual(after.scene, before);
+assert.equal(after.noReload, true);
+assert.ok(ms <= 200);
+const csp = await app.allCsp();
+await app.stop();
+assert.deepEqual(csp, []);
+console.log('AC10 trial: ok');
